@@ -1,0 +1,330 @@
+/* ==========================================================================
+   AQYRA: Base: fonts, design tokens, reset, typography, shared components
+   Mobile-first: wider breakpoints live in responsive.css.
+   ========================================================================== */
+
+/* Fonts (self-hosted, SIL Open Font License) ----------------------------- */
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("../fonts/inter-var-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Source Serif 4";
+    font-style: normal;
+    font-weight: 400 500;
+    font-display: swap;
+    src: url("../fonts/source-serif-4-var-latin.woff2") format("woff2");
+}
+
+/* Non-color design tokens ------------------------------------------------ */
+
+:root {
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+    --fs-xs: 0.75rem;     /* 12px */
+    --fs-sm: 0.875rem;    /* 14px */
+    --fs-base: 1rem;      /* 16px */
+    --fs-md: 1.0625rem;   /* 17px */
+    --fs-lg: 1.1875rem;   /* 19px */
+    --fs-h1: clamp(2.5rem, 1.55rem + 3.4vw, 3.375rem);
+    --fs-h2: clamp(1.875rem, 1.3rem + 2vw, 2.875rem);
+
+    --tracking-eyebrow: 0.18em;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 2.5rem;
+    --space-8: 3rem;
+    --space-9: 4rem;
+    --space-10: 5rem;
+    --space-11: 6.5rem;
+
+    --container-max: 83rem;   /* 1328px */
+    --container-pad: 1.25rem;
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-pill: 999px;
+
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --duration: 0.25s;
+}
+
+/* Reset ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body,
+h1, h2, h3, h4,
+p, ul, ol, figure {
+    margin: 0;
+}
+
+:where(ul[role="list"], ol[role="list"]) {
+    list-style: none;
+    padding: 0;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* Document --------------------------------------------------------------- */
+
+body {
+    min-height: 100vh;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+    font-weight: 400;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Layout helpers --------------------------------------------------------- */
+
+.container {
+    width: min(100% - (var(--container-pad) * 2), var(--container-max));
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 100;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-pill);
+    font-weight: 500;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* Typography components -------------------------------------------------- */
+
+.eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.eyebrow--lined {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+}
+
+.eyebrow--lined::before,
+.eyebrow--lined::after {
+    content: "";
+    flex: 0 0 clamp(2.25rem, 6vw, 3.875rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent));
+}
+
+.eyebrow--lined::after {
+    background: linear-gradient(90deg, var(--color-accent), transparent);
+}
+
+.text-accent {
+    color: var(--color-accent-strong);
+    background-image: var(--gradient-headline);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Buttons ---------------------------------------------------------------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease), filter var(--duration) var(--ease);
+}
+
+.btn--primary {
+    color: var(--color-on-accent);
+    background-image: var(--gradient-accent);
+    box-shadow: var(--shadow-button);
+}
+
+.btn--primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+
+.btn--primary:active {
+    transform: translateY(0);
+    filter: brightness(0.97);
+}
+
+.btn--sm {
+    padding: 0.75rem 1.375rem;
+    font-size: var(--fs-base);
+}
+
+.btn--lg {
+    padding: 1.125rem 2.25rem;
+    font-size: var(--fs-md);
+}
+
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--color-text);
+    background: var(--color-surface-glass);
+    box-shadow: var(--shadow-pill);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: color var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+
+.icon-button:hover {
+    color: var(--color-accent);
+}
+
+.icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+}
+
+/* Divider (red lines with a centered dot) ------------------------------- */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    width: min(100%, 40.625rem);
+    margin-inline: auto;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent) 55%, var(--color-line) 100%);
+    opacity: 0.85;
+}
+
+.divider::after {
+    background: linear-gradient(90deg, var(--color-line) 0%, var(--color-accent) 45%, var(--color-accent) 100%);
+}
+
+.divider__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-accent-soft);
+}
+
+/* Theme switching: transition colors only while the theme is changing ---- */
+
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+    transition-property: background-color, color, border-color, box-shadow, fill, stroke, opacity !important;
+    transition-duration: 0.4s !important;
+    transition-timing-function: ease !important;
+}
+
+/* Reduced motion --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
