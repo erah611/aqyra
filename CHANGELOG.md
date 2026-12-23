@@ -10,9 +10,12 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 ### Added
 - `README.md` covering setup, project structure, content editing, CSS architecture, theming, breakpoints, assets, adding pages and cPanel deployment.
 - `CHANGELOG.md` (this file).
-- `.cpanel.yml` for cPanel Git Version Control. It deploys only `index.php`, `.htaccess`, `includes/` and `assets/` to `public_html/testing/`.
+- `.cpanel.yml` for cPanel Git Version Control. It deploys only `index.php`, `.htaccess`, `includes/` and `assets/` to aqyra.com's testing folder.
 - Testing-copy detection (`$site['is_testing']`). When the site is served from a folder named `testing`, it sends `X-Robots-Tag: noindex, nofollow` and a robots meta tag, so the review copy at aqyra.com/testing/ isn't indexed. At the domain root it behaves as production automatically.
 - README deployment guide: testing setup (Git and manual upload), post-deploy checks, optional password protection, go-live steps and troubleshooting.
+
+### Fixed
+- Deployment target. aqyra.com is an addon domain whose web root is `$HOME/aqyra.com/`, not `$HOME/public_html/`. `.cpanel.yml` now deploys to `$HOME/aqyra.com/testing/`. Before this fix, aqyra.com/testing/ returned a 404 (the old site's 404 page showed an endless loading screen). README paths are corrected, and a "Where aqyra.com lives on the server" section is added.
 
 ## [0.1.0] - 2026-12-23
 

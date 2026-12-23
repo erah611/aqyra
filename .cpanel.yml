@@ -5,10 +5,13 @@
 # Copies only the files the website needs to the web folder.
 # Source files (images/, docs, .git) are never deployed.
 #
-# TESTING:  $HOME/public_html/testing/   → https://aqyra.com/testing/
-# GO LIVE:  change DEPLOYPATH to $HOME/public_html/  (see README → Deploying to cPanel)
+# aqyra.com is an addon domain: its web root is $HOME/aqyra.com/ (NOT public_html,
+# which belongs to the account's primary domain).
+#
+# TESTING:  $HOME/aqyra.com/testing/   → https://aqyra.com/testing/
+# GO LIVE:  change DEPLOYPATH to $HOME/aqyra.com/  (see README → Deploying to cPanel)
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/public_html/testing/
+    - export DEPLOYPATH=$HOME/aqyra.com/testing/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -R index.php .htaccess includes assets $DEPLOYPATH
