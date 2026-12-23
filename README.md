@@ -2,7 +2,7 @@
 
 The marketing website for **AQYRA Consulting**, built in plain PHP, HTML, CSS and JavaScript. It has no frameworks, build tools or Node.js dependencies, so it runs on any standard cPanel / shared hosting account.
 
-> **Status:** Homepage in progress: hero section and "How AQYRA Works" section are complete, with light and dark themes.
+> **Status:** Homepage in progress: hero section and "How AQYRA Works" section are complete, with light and dark themes. Deployed for review at **aqyra.com/testing/** (not yet live at the root).
 
 ---
 
@@ -44,6 +44,7 @@ The marketing website for **AQYRA Consulting**, built in plain PHP, HTML, CSS an
 - Self-hosted fonts and optimized logos (no third-party requests)
 - Cache-busting asset URLs (`?v=<file modified time>`)
 - cPanel-ready `.htaccess`: compression, caching, security headers, blocked include folder
+- One-click cPanel Git deployment (`.cpanel.yml`) to a testing folder (`aqyra.com/testing/`). Testing copies are automatically hidden from search engines.
 
 ## Requirements
 
@@ -69,6 +70,7 @@ Then open <http://localhost:8000>.
 aqyra/
 ├── index.php                  # Homepage: sets page meta, includes header, sections, footer
 ├── .htaccess                  # Apache config: caching, compression, security headers
+├── .cpanel.yml                # cPanel Git deployment: which files go to the web folder
 ├── .gitignore
 ├── LICENSE
 ├── README.md
@@ -275,19 +277,74 @@ The `-solid` logo files include a background colour and are not used on the site
 
 ## Deploying to cPanel
 
-1. Upload these to `public_html/` (or a sub-folder), keeping the folder structure:
-   - `index.php`
-   - `.htaccess`
-   - `includes/`
-   - `assets/`
-2. Do **not** upload `images/` (source files only), `README.md`, `CHANGELOG.md`, `.git/` or `.vscode/`.
-3. In cPanel, choose **PHP 7.4 or newer** (8.x recommended) under *Select PHP Version* or *MultiPHP Manager*.
-4. Open the site and check that the theme toggle, the mobile menu and both logos work.
+The site is first deployed to **https://aqyra.com/testing/** for review. The main site at aqyra.com is not touched. Once approved, it moves to the domain root.
 
-**Troubleshooting:**
+### Testing copy: what is different
 
-- **500 Internal Server Error right after upload:** the host may not allow `Options` in `.htaccess`. Remove the `Options -Indexes` line from the root `.htaccess`.
-- **Old CSS/JS still showing:** asset URLs are versioned by file modification time, so re-uploading a file busts the cache automatically. If you've just uploaded, hard-refresh the page.
+- When the site runs from a folder named `testing`, it automatically sends `X-Robots-Tag: noindex, nofollow` and a `<meta name="robots" content="noindex, nofollow">` tag, so search engines don't index it (see `$site['is_testing']` in `includes/config.php`).
+- Served from the domain root, the site behaves as production. Going live needs **no code change**.
+- All asset paths are relative, so the same code works in `/testing/` and at the root.
+- The `testing/` folder has its own `.htaccess`. Its rewrite rules replace the parent's, so the main site's `.htaccess` (e.g. a WordPress one) does not interfere. Real folders are served before any CMS routing.
+
+### Option A: cPanel Git Version Control (recommended)
+
+The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells cPanel which files to copy:
+
+- **Copied:** `index.php`, `.htaccess`, `includes/`, `assets/`
+- **Target folder:** `$HOME/public_html/testing/`
+- **Never copied:** `images/`, docs, `.git`
+
+**First-time setup**
+
+1. In cPanel, open **Git™ Version Control** and click **Create**.
+2. Fill in the form:
+   - turn **Clone a Repository** on
+   - **Clone URL:** `https://github.com/erah611/aqyra.git`
+   - **Repository Path:** `repositories/aqyra`. This must be outside `public_html`, so the source files are never public.
+   - **Repository Name:** `aqyra`
+3. Click **Create**.
+4. Click **Manage** next to the repository, open the **Pull or Deploy** tab, and click **Deploy HEAD Commit**. This creates `public_html/testing/` and copies the site into it.
+5. Visit **https://aqyra.com/testing/**.
+
+**Publishing later changes**
+
+1. Push to GitHub.
+2. In cPanel, go to **Git Version Control → Manage → Pull or Deploy**.
+3. Click **Update from Remote**, then **Deploy HEAD Commit**.
+
+> The deploy copies and overwrites files, but it does not delete files that were removed from the repository. If you delete or rename a file in the repo, delete the old copy in `public_html/testing/` with File Manager.
+
+### Option B: Manual upload (File Manager)
+
+1. On GitHub, click **Code → Download ZIP** and extract it on your computer.
+2. Make a ZIP containing only `index.php`, `.htaccess`, `includes/` and `assets/`. Make sure `.htaccess` is included, since hidden files are easy to miss.
+3. In cPanel **File Manager**, create `public_html/testing/`, upload the ZIP into it, then right-click it, choose **Extract**, and delete the ZIP.
+4. If you can't see `.htaccess`, open **Settings** and turn on **Show Hidden Files (dotfiles)**.
+
+### After deploying: checks
+
+- Use **PHP 7.4 or newer** (8.x recommended). `/testing/` uses the domain's PHP version (*MultiPHP Manager* or *Select PHP Version*).
+- Open https://aqyra.com/testing/ (cPanel adds the trailing slash automatically). Check:
+  - the theme toggle and both logos
+  - the mobile menu
+  - in the browser dev tools Network tab, the page response includes `X-Robots-Tag: noindex, nofollow`
+- **Optional, to keep the testing copy private:** use cPanel **Directory Privacy** on `public_html/testing` to add a password. Directory Privacy writes its rules into `testing/.htaccess`, and each deploy overwrites that file, so open Directory Privacy and save again after every deploy.
+
+### Going live on aqyra.com
+
+1. Back up the current contents of `public_html/` (cPanel **Backup**, or download a copy in File Manager).
+2. Remove or move the old main-site files that would conflict: `index.html` / `index.php`, the old `.htaccess`, and so on.
+3. In `.cpanel.yml`, change `DEPLOYPATH` to `$HOME/public_html/`, then commit and push.
+4. In cPanel, click **Update from Remote**, then **Deploy HEAD Commit**.
+5. Check https://aqyra.com/: no `X-Robots-Tag` header and no robots meta tag should be present.
+6. Delete `public_html/testing/`, or keep it as a staging copy. It stays hidden from search engines automatically.
+
+### Troubleshooting
+
+- **500 Internal Server Error right after upload:** the host may not allow `Options` in `.htaccess`. Remove the `Options -Indexes` line from the site's `.htaccess`.
+- **Deploy button greyed out in cPanel:** cPanel deploys only when the repository has a committed `.cpanel.yml` and a clean working tree. Click **Update from Remote** first.
+- **Old CSS/JS still showing:** asset URLs are versioned by file modification time, so a fresh deploy busts the cache automatically. If you've just deployed, hard-refresh the page.
+- **The main site's 404 page appears at /testing/:** check that `public_html/testing/index.php` exists (the deploy ran) and that `.htaccess` was copied.
 - PHP errors are logged, not displayed (`config.php`). Check *cPanel → Errors* or the `error_log` file in the site folder.
 
 ## Conventions
@@ -304,6 +361,7 @@ The `-solid` logo files include a background colour and are not used on the site
 - [ ] All navigation links, the "Let's Connect" buttons and the hero cards point to `#`. Update `$site['connect_url']` and `$navItems` once the pages exist.
 - [ ] No favicon yet.
 - [ ] The footer is minimal (logo + copyright). The full footer from the design is not built yet.
+- [ ] Go live at the domain root: see [Going live on aqyra.com](#going-live-on-aqyracom).
 - [ ] Other pages: About Us, Solutions, Global Talent, Alliances, Careers, Contact.
 
 ## Changelog

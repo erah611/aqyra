@@ -18,6 +18,9 @@ $pageDescription = $page['description'] ?? '';
 <?php if ($pageDescription !== ''): ?>
     <meta name="description" content="<?= e($pageDescription) ?>">
 <?php endif; ?>
+<?php if ($site['is_testing']): ?>
+    <meta name="robots" content="noindex, nofollow">
+<?php endif; ?>
     <meta name="theme-color" content="#f3f4f6">
 
     <!-- Apply the saved (or system) theme before first paint to avoid a flash. -->

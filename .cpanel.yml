@@ -1,0 +1,14 @@
+---
+# cPanel Git Version Control deployment
+# (cPanel → Git Version Control → Manage → Pull or Deploy → "Deploy HEAD Commit")
+#
+# Copies only the files the website needs to the web folder.
+# Source files (images/, docs, .git) are never deployed.
+#
+# TESTING:  $HOME/public_html/testing/   → https://aqyra.com/testing/
+# GO LIVE:  change DEPLOYPATH to $HOME/public_html/  (see README → Deploying to cPanel)
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/testing/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R index.php .htaccess includes assets $DEPLOYPATH

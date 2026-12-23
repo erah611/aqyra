@@ -23,6 +23,18 @@ $site = [
     'connect_url' => '#',
 ];
 
+/*
+ * Environment: the site counts as a "testing" copy when it is served from a
+ * folder named "testing" (e.g. aqyra.com/testing/). A testing copy asks search
+ * engines not to index it (header + meta tag). Served from the domain root, it
+ * is treated as production automatically: no code change is needed to go live.
+ */
+$site['is_testing'] = (bool) preg_match('#/testing(/|$)#i', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+
+if ($site['is_testing'] && !headers_sent()) {
+    header('X-Robots-Tag: noindex, nofollow', true);
+}
+
 // Primary navigation, taken from the homepage design reference.
 $navItems = [
     ['label' => 'About Us',      'url' => '#'],
