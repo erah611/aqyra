@@ -1,7 +1,7 @@
 /* ==========================================================================
    AQYRA: Theme tokens
    Light theme is the default; [data-theme="dark"] overrides the color tokens.
-   The theme attribute is set on <html> before first paint (see header.php).
+   The theme attribute is set on <html> before first paint (see the inline script in index.html <head>).
    ========================================================================== */
 
 :root {

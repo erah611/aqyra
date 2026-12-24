@@ -3,11 +3,21 @@
  *  1. Theme toggle (light / dark), persisted in localStorage,
  *     falling back to the system preference.
  *  2. Mobile navigation menu.
+ *  3. Current year in the footer.
  */
 (function () {
     'use strict';
 
     var root = document.documentElement;
+
+    /* ------------------------------------------------------------------
+       3. Footer year (static HTML fallback is the year it was written)
+       ------------------------------------------------------------------ */
+
+    var yearEls = document.querySelectorAll('[data-current-year]');
+    for (var i = 0; i < yearEls.length; i++) {
+        yearEls[i].textContent = String(new Date().getFullYear());
+    }
 
     /* ------------------------------------------------------------------
        1. Theme

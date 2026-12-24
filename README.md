@@ -1,6 +1,6 @@
 # AQYRA Consulting: Website
 
-The marketing website for **AQYRA Consulting**, built in plain PHP, HTML, CSS and JavaScript. It has no frameworks, build tools or Node.js dependencies, so it runs on any standard cPanel / shared hosting account.
+The marketing website for **AQYRA Consulting**, built as a **static site** in plain HTML, CSS and JavaScript. It needs no PHP, database, frameworks, build tools or Node.js, so it runs on any web host, including standard cPanel / shared hosting.
 
 > **Status:** Homepage in progress: hero section and "How AQYRA Works" section are complete, with light and dark themes. Deployed for review at **aqyra.com/testing/** (not yet live at the root).
 
@@ -12,8 +12,8 @@ The marketing website for **AQYRA Consulting**, built in plain PHP, HTML, CSS an
 - [Requirements](#requirements)
 - [Running locally](#running-locally)
 - [Project structure](#project-structure)
-- [How a page is assembled](#how-a-page-is-assembled)
 - [Editing content](#editing-content)
+- [Cache-busting versions](#cache-busting-versions)
 - [Styling and CSS architecture](#styling-and-css-architecture)
 - [Light and dark themes](#light-and-dark-themes)
 - [Responsive breakpoints](#responsive-breakpoints)
@@ -29,7 +29,7 @@ The marketing website for **AQYRA Consulting**, built in plain PHP, HTML, CSS an
 
 ## Features
 
-- Reusable PHP includes for the header, footer and each homepage section
+- Pure static HTML: one file per page, no server-side code
 - Light and dark themes:
   - follows the visitor's system preference on the first visit
   - remembers a manual choice in `localStorage`
@@ -42,49 +42,43 @@ The marketing website for **AQYRA Consulting**, built in plain PHP, HTML, CSS an
   - ARIA on the menu and theme toggle
   - respects `prefers-reduced-motion`
 - Self-hosted fonts and optimized logos (no third-party requests)
-- Cache-busting asset URLs (`?v=<file modified time>`)
-- cPanel-ready `.htaccess`: compression, caching, security headers, blocked include folder
+- Cache-busting asset URLs (`?v=` version strings)
+- cPanel-ready `.htaccess`: compression, caching, security headers
 - One-click cPanel Git deployment (`.cpanel.yml`) to a testing folder (`aqyra.com/testing/`). Testing copies are automatically hidden from search engines.
 
 ## Requirements
 
-- **PHP 7.4 or newer** (developed and tested on PHP 8.5)
-- Apache with `.htaccess` support for production (standard on cPanel)
-- No database, Composer or Node.js required
+- Any web server that can serve static files
+- For production: Apache with `.htaccess` support (standard on cPanel), which enables the caching, compression, security and `noindex` rules
+- No PHP, database, Composer or Node.js required
 
 ## Running locally
 
-From the project root:
+Use any static file server from the project root. For example:
 
 ```bash
+python -m http.server 8000
+# or, if PHP happens to be installed:
 php -S localhost:8000
 ```
 
 Then open <http://localhost:8000>.
 
-> PHP's built-in server ignores `.htaccess`, so the caching, compression and access rules only take effect on Apache. Everything else behaves the same.
+> Opening `index.html` directly from disk (`file://`) mostly works, but some browsers block web fonts and `localStorage` on `file://` pages. Use a local server for accurate testing.
+>
+> Local servers ignore `.htaccess`, so the caching, compression, security and `noindex` rules only take effect on Apache. Everything else behaves the same.
 
 ## Project structure
 
 ```text
 aqyra/
-├── index.php                  # Homepage: sets page meta, includes header, sections, footer
-├── .htaccess                  # Apache config: caching, compression, security headers
+├── index.html                 # Homepage: complete page (head, header, sections, footer)
+├── .htaccess                  # Apache config: caching, compression, security, testing noindex
 ├── .cpanel.yml                # cPanel Git deployment: which files go to the web folder
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 ├── CHANGELOG.md
-│
-├── includes/                  # PHP partials (not directly web-accessible)
-│   ├── .htaccess              # Denies direct HTTP access to this folder
-│   ├── config.php             # Site settings, navigation, helpers e() and asset()
-│   ├── icons.php              # Inline SVG icon helper: icon('name')
-│   ├── header.php             # <head>, theme bootstrap script, site header + nav
-│   ├── footer.php             # Site footer, scripts, closing tags
-│   └── sections/
-│       ├── hero.php           # Section 1: Hero (headline + 3 cards)
-│       └── how-it-works.php   # Section 2: How AQYRA Works (3 steps)
 │
 ├── assets/
 │   ├── css/
@@ -94,7 +88,7 @@ aqyra/
 │   │   ├── home.css           # Homepage sections (mobile-first base styles)
 │   │   └── responsive.css     # All min-width breakpoints
 │   ├── js/
-│   │   └── main.js            # Theme toggle + mobile menu
+│   │   └── main.js            # Theme toggle, mobile menu, footer year
 │   ├── fonts/                 # Self-hosted woff2 (Inter, Source Serif 4)
 │   └── images/
 │       └── logos/             # Web-optimized logos actually used by the site
@@ -104,50 +98,48 @@ aqyra/
     └── logos/                 # Original full-resolution logo files
 ```
 
-## How a page is assembled
+`index.html` is organised with comment markers, so each part is easy to find:
 
-`index.php` is intentionally small:
-
-```php
-define('AQYRA', true);                          // allows includes to run
-require __DIR__ . '/includes/config.php';       // settings + helpers
-
-$page = ['title' => '...', 'description' => '...'];
-
-require __DIR__ . '/includes/header.php';       // <head> + site header
-// <main> ... section includes ...
-require __DIR__ . '/includes/footer.php';       // footer + scripts
-```
-
-Every include file starts with `defined('AQYRA') || exit;`. If someone requests an include file directly, it outputs nothing. On Apache, `includes/.htaccess` also blocks the request outright.
-
-**Helpers (in `includes/config.php`):**
-
-| Helper | Purpose |
+| Marker | Contains |
 | --- | --- |
-| `e($string)` | Escapes text for safe HTML output. Use it for every dynamic value. |
-| `asset('assets/...')` | Returns a relative, escaped asset URL with a `?v=` cache-busting version. |
-| `icon('name', 'classes')` | Returns an inline SVG icon (`includes/icons.php`). Available icons: `compass`, `trend`, `target`, `arrow`, `sun`, `moon`, `menu`, `close`. |
+| `<head>` | Title, meta description, theme bootstrap script, font preloads, stylesheets |
+| `SITE HEADER (shared)` | Logo, navigation, theme toggle, mobile menu button |
+| `SECTION 1: HERO` | Headline, statement, "Let's Connect" button, the three cards |
+| `SECTION 2: HOW AQYRA WORKS` | Section heading, statement, the three steps |
+| `SITE FOOTER (shared)` | Divider, logo, copyright, script tag |
 
 ## Editing content
 
-Copy lives in plain PHP arrays near the top of each file, so you rarely need to touch markup:
+All content lives directly in `index.html`:
 
-| What | Where |
+| What | Where in `index.html` |
 | --- | --- |
-| Navigation links | `$navItems` in `includes/config.php` |
-| "Let's Connect" link target (nav, hero button, cards) | `$site['connect_url']` in `includes/config.php` |
-| Page title and meta description | `$page` in `index.php` |
-| Hero headline, statement, button | `includes/sections/hero.php` (markup) |
-| Hero cards (number, icon, title, text) | `$heroCards` in `includes/sections/hero.php` |
-| "How AQYRA Works" statement | `includes/sections/how-it-works.php` (markup) |
-| The three steps | `$steps` in `includes/sections/how-it-works.php` |
+| Page title and meta description | `<title>` and `<meta name="description">` in `<head>` |
+| Navigation links | `<ul class="site-nav__list">` in the site header |
+| "Let's Connect" link targets | The `href="#"` on the nav button, the hero button and each `hero-card__link` |
+| Hero headline, statement, button | `SECTION 1: HERO` |
+| Hero cards (number, icon, title, text) | `<li class="hero-card">` items in `SECTION 1: HERO` |
+| "How AQYRA Works" statement and steps | `SECTION 2: HOW AQYRA WORKS` (`<li class="step">` items) |
+| Footer copyright | `SITE FOOTER`. The year updates itself through `main.js`. |
 
-Titles are written in normal case in PHP. CSS (`text-transform: uppercase`) turns them into the letter-spaced capitals, so keep the source text readable.
+**Tips:**
+
+- Titles are written in normal case. CSS (`text-transform: uppercase`) turns them into letter-spaced capitals, so keep the source text readable.
+- Escape special characters in content: `&amp;` for `&`, `&lt;` for `<`. Apostrophes (`'`) are fine as they are.
+- Icons are inline SVGs. To change a card icon, replace its `<svg class="icon hero-card__icon">` element and keep the class names. All icons use a 24×24 `viewBox` with `stroke="currentColor"`, so they take on the text colour in both themes.
+
+## Cache-busting versions
+
+`index.html` loads CSS, JavaScript and logo files with a version string, e.g. `assets/css/home.css?v=0.2.0`. Browsers cache these files (see `.htaccess`), so:
+
+> **Whenever you change a CSS, JS or logo file, bump the `?v=` version in `index.html`** (search and replace, e.g. `?v=0.2.0` → `?v=0.2.1`). Otherwise returning visitors may see the old file for up to a week.
+
+- Use the same version on every asset, and keep it in step with the release number in `CHANGELOG.md`.
+- Font files have **no** version string, on purpose. Their `<link rel="preload">` URL must match the `@font-face` URL in `base.css` exactly, or the browser downloads each font twice.
 
 ## Styling and CSS architecture
 
-Stylesheets load in this order (see `includes/header.php`):
+Stylesheets load in this order (see `<head>` in `index.html`):
 
 1. **`themes.css`**: colour tokens only. The light theme sits on `:root` and the dark theme on `[data-theme="dark"]`.
 2. **`base.css`**:
@@ -171,10 +163,12 @@ Stylesheets load in this order (see `includes/header.php`):
 
 **How it works:**
 
-1. A tiny inline script in `<head>` (`includes/header.php`) runs before the page paints:
+1. A tiny inline script in `<head>` runs before the page paints:
    - it reads `localStorage['aqyra-theme']`
    - if nothing is saved, it falls back to `prefers-color-scheme`
    - it sets `data-theme="light|dark"` on `<html>`
+
+   It must stay inline in `<head>` (not moved into `main.js`), otherwise the wrong theme flashes on load.
 2. CSS switches all colours through the tokens in `themes.css`.
 3. Clicking the toggle (`main.js`):
    - flips the theme and saves the choice
@@ -217,12 +211,13 @@ The desktop-nav breakpoint (`1100px`) is defined in **two places**: `responsive.
   - focus moves to the first link when the menu opens
   - Escape closes it and returns focus to the button
   - it also closes on an outside click, when a link is followed, or when the viewport widens to desktop
+- **Footer year:** fills every `[data-current-year]` element with the current year. The year written in the HTML is the fallback when JavaScript is off.
 
 Without JavaScript, the theme toggle is hidden and the nav links are shown inline (the `no-js` / `js` classes on `<html>`).
 
 ## Assets: logos and fonts
 
-**Logos:** the originals in `images/logos/` are 4800×882 px (~600 KB). The site uses 960×176 px copies in `assets/images/logos/` (~45 KB each), with the same aspect ratio and transparency. If the originals change, regenerate the copies on Windows with PowerShell:
+**Logos:** the originals in `images/logos/` are 4800×882 px (~600 KB). The site uses 960×176 px copies in `assets/images/logos/` (~45 KB each), with the same aspect ratio and transparency. If the originals change, regenerate the copies on Windows with PowerShell (then bump the `?v=` version):
 
 ```powershell
 Add-Type -AssemblyName System.Drawing
@@ -250,30 +245,17 @@ The `-solid` logo files include a background colour and are not used on the site
 
 ## Adding a new page
 
-1. Create `about.php` (for example) in the project root:
+Pages are separate HTML files. The header and footer are **copied into each page**, since there are no server-side includes.
 
-   ```php
-   <?php
-   define('AQYRA', true);
-   require __DIR__ . '/includes/config.php';
+1. Copy `index.html` to the new page, e.g. `about.html`, in the project root.
+2. Update `<title>` and `<meta name="description">`.
+3. Replace everything inside `<main id="main">…</main>` with the new page's content. Keep the `SITE HEADER` and `SITE FOOTER` blocks unchanged.
+4. Put page-specific styles in a new stylesheet (e.g. `assets/css/about.css`) and link it only on that page. Breakpoint rules for the page go in `responsive.css`.
+5. Update the navigation link (e.g. `href="about.html"`) in the header of **every** page.
 
-   $page = [
-       'title'       => 'About Us | AQYRA Consulting',
-       'description' => '…',
-   ];
-
-   require __DIR__ . '/includes/header.php';
-   ?>
-       <main id="main">
-           <!-- page content -->
-       </main>
-   <?php require __DIR__ . '/includes/footer.php'; ?>
-   ```
-
-2. Put page-specific styles in a new stylesheet (e.g. `assets/css/about.css`) and load it only on that page. Breakpoint rules for the page go in `responsive.css`.
-3. Point the matching `$navItems` entry in `includes/config.php` to the new page.
-
-> Asset paths are relative to the site root, so new pages should live in the root folder. If pages ever move into sub-folders, introduce a base-path setting in `config.php` first.
+> **Keep shared blocks identical.** Any change to the header or footer (a nav link, the logo, the CTA) must be repeated in every HTML file. Search all `.html` files for the old text to make sure none are missed.
+>
+> Asset paths are relative, so new pages should live in the root folder. Pages in sub-folders would need `../` in front of every asset path.
 
 ## Deploying to cPanel
 
@@ -292,18 +274,19 @@ All deployment paths below use `aqyra.com/`, never `public_html/`. To confirm a 
 
 ### Testing copy: what is different
 
-- When the site runs from a folder named `testing`, it automatically sends `X-Robots-Tag: noindex, nofollow` and a `<meta name="robots" content="noindex, nofollow">` tag, so search engines don't index it (see `$site['is_testing']` in `includes/config.php`).
-- Served from the domain root, the site behaves as production. Going live needs **no code change**.
-- All asset paths are relative, so the same code works in `/testing/` and at the root.
-- The `testing/` folder has its own `.htaccess`. Its rewrite rules replace the parent's, so the main site's `.htaccess` (e.g. a WordPress one) does not interfere. Real folders are served before any CMS routing.
+- When the site is served under `/testing/`, `.htaccess` sends an `X-Robots-Tag: noindex, nofollow` header, so search engines don't index it. It uses an Apache `<If>` on the request path.
+- Served from the domain root, the header is not sent, so going live needs **no code change**.
+- All asset paths are relative, so the same files work in `/testing/` and at the root.
+- The `testing/` folder has its own `.htaccess`. Its rewrite rules replace the parent's, so the main site's `.htaccess` does not interfere.
 
 ### Option A: cPanel Git Version Control (recommended)
 
 The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells cPanel which files to copy:
 
-- **Copied:** `index.php`, `.htaccess`, `includes/`, `assets/`
+- **Copied:** `index.html`, `.htaccess`, `assets/`
 - **Target folder:** `$HOME/aqyra.com/testing/`
 - **Never copied:** `images/`, docs, `.git`
+- **Cleaned up:** each deploy also deletes `index.php` and `includes/` left in `aqyra.com/testing/` by the old PHP version. This step is hard-coded to the testing folder only.
 
 **First-time setup**
 
@@ -328,13 +311,13 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 ### Option B: Manual upload (File Manager)
 
 1. On GitHub, click **Code → Download ZIP** and extract it on your computer.
-2. Make a ZIP containing only `index.php`, `.htaccess`, `includes/` and `assets/`. Make sure `.htaccess` is included, since hidden files are easy to miss.
+2. Make a ZIP containing only `index.html`, `.htaccess` and `assets/`. Make sure `.htaccess` is included, since hidden files are easy to miss.
 3. In cPanel **File Manager**, create `aqyra.com/testing/`, upload the ZIP into it, then right-click it, choose **Extract**, and delete the ZIP.
 4. If you can't see `.htaccess`, open **Settings** and turn on **Show Hidden Files (dotfiles)**.
+5. If the folder still has `index.php` or `includes/` from the old PHP version, delete them.
 
 ### After deploying: checks
 
-- Use **PHP 7.4 or newer** (8.x recommended). `/testing/` uses the domain's PHP version (*MultiPHP Manager* or *Select PHP Version*).
 - Open https://aqyra.com/testing/ (cPanel adds the trailing slash automatically). Check:
   - the theme toggle and both logos
   - the mobile menu
@@ -347,29 +330,32 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 2. Remove or move the old main-site files that would conflict: `index.html` / `index.php`, the old `.htaccess`, and so on.
 3. In `.cpanel.yml`, change `DEPLOYPATH` to `$HOME/aqyra.com/`, then commit and push.
 4. In cPanel, click **Update from Remote**, then **Deploy HEAD Commit**.
-5. Check https://aqyra.com/: no `X-Robots-Tag` header and no robots meta tag should be present.
+5. Check https://aqyra.com/: no `X-Robots-Tag` header should be present.
 6. Delete `aqyra.com/testing/`, or keep it as a staging copy. It stays hidden from search engines automatically.
 
 ### Troubleshooting
 
-- **500 Internal Server Error right after upload:** the host may not allow `Options` in `.htaccess`. Remove the `Options -Indexes` line from the site's `.htaccess`.
+- **500 Internal Server Error right after upload:** the host may not allow some `.htaccess` directives:
+  - remove the `Options -Indexes` line first
+  - if the error continues, the server may be older than Apache 2.4 (no `<If>` support). Remove the `<If …> … </If>` block.
 - **Deploy button greyed out in cPanel:** cPanel deploys only when the repository has a committed `.cpanel.yml` and a clean working tree. Click **Update from Remote** first.
-- **Old CSS/JS still showing:** asset URLs are versioned by file modification time, so a fresh deploy busts the cache automatically. If you've just deployed, hard-refresh the page.
-- **aqyra.com/testing/ shows a 404 or an endless loading screen:** the files are not in aqyra.com's web root. The old site's 404 page loads its scripts with relative paths, which break under `/testing/`, so its loading screen never hides. Check that `aqyra.com/testing/index.php` exists. If the files ended up in `public_html/testing/` instead, that is the wrong domain's folder: delete it, check `DEPLOYPATH` in `.cpanel.yml`, and deploy again.
-- PHP errors are logged, not displayed (`config.php`). Check *cPanel → Errors* or the `error_log` file in the site folder.
+- **Old CSS/JS still showing:** check that the `?v=` version in `index.html` was bumped (see [Cache-busting versions](#cache-busting-versions)), then hard-refresh (Ctrl+F5).
+- **The old PHP site still appears:** `index.php` is still in the folder. Deploy again (the deploy removes it), or delete it in File Manager. `.htaccess` serves `index.html` first in any case.
+- **aqyra.com/testing/ shows a 404 or an endless loading screen:** the files are not in aqyra.com's web root. The old site's 404 page loads its scripts with relative paths, which break under `/testing/`, so its loading screen never hides. Check that `aqyra.com/testing/index.html` exists. If the files ended up in `public_html/testing/` instead, that is the wrong domain's folder: delete it, check `DEPLOYPATH` in `.cpanel.yml`, and deploy again.
 
 ## Conventions
 
 - Use the copy exactly as approved. Don't reword content in code.
-- Escape all dynamic output with `e()`, and reference assets with `asset()`.
 - Keep the site dependency-free: no frameworks, CDNs or build steps.
+- Keep the shared header and footer identical across all HTML files.
+- Bump the `?v=` version in every HTML file when CSS, JS or logo files change.
 - **Documentation is part of every change:**
   - update this README when structure, setup, conventions or behaviour change
   - add an entry to `CHANGELOG.md` for every change
 
 ## Known placeholders / to do
 
-- [ ] All navigation links, the "Let's Connect" buttons and the hero cards point to `#`. Update `$site['connect_url']` and `$navItems` once the pages exist.
+- [ ] All navigation links, the "Let's Connect" buttons and the hero cards point to `#`. Update the `href`s in `index.html` once the pages exist.
 - [ ] No favicon yet.
 - [ ] The footer is minimal (logo + copyright). The full footer from the design is not built yet.
 - [ ] Go live at the domain root: see [Going live on aqyra.com](#going-live-on-aqyracom).

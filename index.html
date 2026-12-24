@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+    AQYRA Consulting: Homepage
+    Static HTML. See README.md for how to edit content and deploy.
+    When CSS/JS/logo files change, bump every "?v=" version string in this file.
+-->
+<html lang="en" class="no-js" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AQYRA Consulting | Your business comes first. Everything else follows.</title>
+    <meta name="description" content="Every business can benefit from a fresh perspective. We bring clarity to complexity, direction to decisions, and accountability to execution.">
+    <meta name="theme-color" content="#f3f4f6">
+
+    <!-- Apply the saved (or system) theme before first paint to avoid a flash. -->
+    <script>
+        (function () {
+            var root = document.documentElement, theme = null;
+            try { theme = localStorage.getItem('aqyra-theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            root.setAttribute('data-theme', theme);
+            root.classList.remove('no-js');
+            root.classList.add('js');
+        })();
+    </script>
+
+    <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="assets/css/themes.css?v=0.2.0">
+    <link rel="stylesheet" href="assets/css/base.css?v=0.2.0">
+    <link rel="stylesheet" href="assets/css/layout.css?v=0.2.0">
+    <link rel="stylesheet" href="assets/css/home.css?v=0.2.0">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=0.2.0">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ============ SITE HEADER (shared: keep identical on every page) ============ -->
+    <header class="site-header" data-header>
+        <div class="container site-header__inner">
+            <a class="brand" href="./" aria-label="AQYRA Consulting, home">
+                <img class="brand__logo brand__logo--light"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.2.0"
+                     width="960" height="176" alt="AQYRA Consulting">
+                <img class="brand__logo brand__logo--dark"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.2.0"
+                     width="960" height="176" alt="AQYRA Consulting">
+            </a>
+
+            <div class="site-header__actions">
+                <nav class="site-nav" id="site-nav" aria-label="Primary">
+                    <ul class="site-nav__list" role="list">
+                        <li><a class="site-nav__link" href="#">About Us</a></li>
+                        <li><a class="site-nav__link" href="#">Solutions</a></li>
+                        <li><a class="site-nav__link" href="#">Global Talent</a></li>
+                        <li><a class="site-nav__link" href="#">Alliances</a></li>
+                        <li><a class="site-nav__link" href="#">Careers</a></li>
+                    </ul>
+                    <a class="btn btn--primary btn--sm site-nav__cta" href="#">Let's Connect</a>
+                </nav>
+
+                <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+                    <svg class="icon theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+
+                <button class="icon-button menu-toggle" type="button" data-menu-toggle
+                        aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+                    <svg class="icon menu-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <svg class="icon menu-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ============ SECTION 1: HERO ============ -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <h1 class="hero__title" id="hero-title">
+                        <span class="hero__title-line">Your business comes first.</span>
+                        <span class="hero__title-line">Everything <span class="text-accent">else follows.</span></span>
+                    </h1>
+
+                    <p class="hero__lead">Every business can benefit from a fresh perspective. We bring clarity to complexity, direction to decisions, and accountability to execution.</p>
+
+                    <div class="hero__actions">
+                        <a class="btn btn--primary btn--lg" href="#">Let's Connect</a>
+                    </div>
+                </div>
+
+                <div class="hero__panel">
+                    <h2 class="hero__panel-title eyebrow">Let's talk about what matters.</h2>
+
+                    <ul class="hero-cards" role="list">
+                        <li class="hero-card">
+                            <a class="hero-card__link" href="#">
+                                <span class="hero-card__number" aria-hidden="true">01</span>
+                                <h3 class="hero-card__title">
+                                    <svg class="icon hero-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg>
+                                    <span>Finding the Right Direction</span>
+                                    <svg class="icon hero-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                </h3>
+                                <p class="hero-card__text">We know where we want to go. We're just not sure how to get there.</p>
+                            </a>
+                        </li>
+                        <li class="hero-card">
+                            <a class="hero-card__link" href="#">
+                                <span class="hero-card__number" aria-hidden="true">02</span>
+                                <h3 class="hero-card__title">
+                                    <svg class="icon hero-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+                                    <span>Making More of What You Have</span>
+                                    <svg class="icon hero-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                </h3>
+                                <p class="hero-card__text">We want better results without starting all over again.</p>
+                            </a>
+                        </li>
+                        <li class="hero-card">
+                            <a class="hero-card__link" href="#">
+                                <span class="hero-card__number" aria-hidden="true">03</span>
+                                <h3 class="hero-card__title">
+                                    <svg class="icon hero-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+                                    <span>Turning Vision into Reality</span>
+                                    <svg class="icon hero-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                </h3>
+                                <p class="hero-card__text">We see the opportunity. We need help making it happen.</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SECTION 2: HOW AQYRA WORKS ============ -->
+        <section class="how" id="how-aqyra-works" aria-labelledby="how-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="eyebrow eyebrow--lined" id="how-title">How AQYRA Works</h2>
+                    <p class="section-header__statement">Every engagement begins with a conversation, not a predetermined solution.</p>
+                </header>
+
+                <ol class="steps" role="list">
+                    <li class="step">
+                        <span class="step__number" aria-hidden="true">01</span>
+                        <div class="step__body">
+                            <h3 class="step__title">Understand Before We Recommend</h3>
+                            <p class="step__text">We listen to what matters, understand how the business operates, and respect what's already in place.</p>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <span class="step__number" aria-hidden="true">02</span>
+                        <div class="step__body">
+                            <h3 class="step__title">Explore What Works Best</h3>
+                            <p class="step__text">We bring together the right perspectives, explore practical options, and identify the best way forward together.</p>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <span class="step__number" aria-hidden="true">03</span>
+                        <div class="step__body">
+                            <h3 class="step__title">Deliver with Accountability</h3>
+                            <p class="step__text">We turn decisions into action and take responsibility for what we deliver.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ SITE FOOTER (shared: keep identical on every page) ============ -->
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div class="divider" aria-hidden="true"><span class="divider__dot"></span></div>
+
+            <a class="site-footer__brand" href="./" aria-label="AQYRA Consulting, home">
+                <img class="brand__logo brand__logo--light"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.2.0"
+                     width="960" height="176" alt="AQYRA Consulting" loading="lazy">
+                <img class="brand__logo brand__logo--dark"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.2.0"
+                     width="960" height="176" alt="AQYRA Consulting" loading="lazy">
+            </a>
+
+            <p class="site-footer__copy">&copy; <span data-current-year>2026</span> AQYRA</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js?v=0.2.0" defer></script>
+</body>
+</html>

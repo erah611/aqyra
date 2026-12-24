@@ -7,6 +7,31 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+### Changed
+- **The site is now static HTML instead of PHP.** No PHP is needed on the server.
+  - `index.php` and all of `includes/` are replaced by a single, complete `index.html`. The rendered output is identical: same markup, content, styles and behaviour.
+  - The header and footer are inlined and marked as shared blocks to keep identical across pages.
+  - Content arrays and the `icon()` helper are rendered into plain markup and inline SVGs.
+- Cache-busting now uses a manual `?v=0.2.0` version string on CSS, JS and logo URLs. It used to be the PHP `asset()` helper's file-time version.
+- The testing-copy `noindex` rule moved from PHP to `.htaccess`. An Apache `<If>` sends `X-Robots-Tag: noindex, nofollow` only for URLs under `/testing/`, so it still switches off automatically at the domain root. The robots meta tag is no longer used, because static HTML can't add it conditionally.
+- `.htaccess`:
+  - `DirectoryIndex` is now `index.html`
+  - CSS/JS cache lifetime cut from 1 year to 1 week, and logos to 1 month, so a forgotten version bump has limited impact
+  - blocks a leftover `includes/` folder from the PHP version
+- `.cpanel.yml` deploys `index.html`, `.htaccess` and `assets/`. It also removes `index.php` and `includes/` left in `aqyra.com/testing/` by the PHP version; this cleanup is hard-coded to the testing folder, so it can never touch the domain root.
+- The footer year is set by `main.js` (`[data-current-year]`), with the static year as a fallback.
+- README rewritten for the static site: running locally, editing content in `index.html`, cache-busting versions, adding pages (copy and keep the shared blocks in sync), and deployment.
+
+### Fixed
+- Each web font was downloaded twice: the `<link rel="preload">` URL carried a `?v=` query, but the `@font-face` URL didn't. Font preloads now use the exact `@font-face` URLs.
+
+### Removed
+- `index.php`, `includes/config.php`, `includes/icons.php`, `includes/header.php`, `includes/footer.php`, `includes/sections/*.php` and `includes/.htaccess`.
+
+## [0.1.1] - 2026-12-23
+
 ### Added
 - `README.md` covering setup, project structure, content editing, CSS architecture, theming, breakpoints, assets, adding pages and cPanel deployment.
 - `CHANGELOG.md` (this file).

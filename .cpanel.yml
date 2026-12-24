@@ -14,4 +14,7 @@ deployment:
   tasks:
     - export DEPLOYPATH=$HOME/aqyra.com/testing/
     - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -R index.php .htaccess includes assets $DEPLOYPATH
+    # Remove files left over from the old PHP version of the testing copy.
+    # Deliberately hard-coded to the testing folder, so it can never touch the domain root.
+    - /bin/rm -rf $HOME/aqyra.com/testing/includes $HOME/aqyra.com/testing/index.php
+    - /bin/cp -R index.html .htaccess assets $DEPLOYPATH
