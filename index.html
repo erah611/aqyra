@@ -29,11 +29,11 @@
     <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="assets/css/themes.css?v=0.2.0">
-    <link rel="stylesheet" href="assets/css/base.css?v=0.2.0">
-    <link rel="stylesheet" href="assets/css/layout.css?v=0.2.0">
-    <link rel="stylesheet" href="assets/css/home.css?v=0.2.0">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=0.2.0">
+    <link rel="stylesheet" href="assets/css/themes.css?v=0.2.1">
+    <link rel="stylesheet" href="assets/css/base.css?v=0.2.1">
+    <link rel="stylesheet" href="assets/css/layout.css?v=0.2.1">
+    <link rel="stylesheet" href="assets/css/home.css?v=0.2.1">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=0.2.1">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -43,10 +43,10 @@
         <div class="container site-header__inner">
             <a class="brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.2.0"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.2.1"
                      width="960" height="176" alt="AQYRA Consulting">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.2.0"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.2.1"
                      width="960" height="176" alt="AQYRA Consulting">
             </a>
 
@@ -91,6 +91,11 @@
                     <div class="hero__actions">
                         <a class="btn btn--primary btn--lg" href="#">Let's Connect</a>
                     </div>
+
+                    <!-- Decorative star: zooms and wobbles on hover (see .hero__star in home.css) -->
+                    <span class="hero__star" aria-hidden="true">
+                        <img class="hero__star-img" src="assets/images/star-sparkle.png?v=0.2.1" width="320" height="320" alt="" decoding="async">
+                    </span>
                 </div>
 
                 <div class="hero__panel">
@@ -102,10 +107,10 @@
                                 <span class="hero-card__number" aria-hidden="true">01</span>
                                 <h3 class="hero-card__title">
                                     <svg class="icon hero-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg>
-                                    <span>Finding the Right Direction</span>
+                                    <span class="hero-card__title-text">Running a business comes with tough calls.</span>
                                     <svg class="icon hero-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
                                 </h3>
-                                <p class="hero-card__text">We know where we want to go. We're just not sure how to get there.</p>
+                                <p class="hero-card__text">Unresolved issues, competing priorities, difficult decisions, and uncertainty about the next move.</p>
                             </a>
                         </li>
                         <li class="hero-card">
@@ -113,10 +118,10 @@
                                 <span class="hero-card__number" aria-hidden="true">02</span>
                                 <h3 class="hero-card__title">
                                     <svg class="icon hero-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-                                    <span>Making More of What You Have</span>
+                                    <span class="hero-card__title-text">You see what's next. Making it happen is the hard part.</span>
                                     <svg class="icon hero-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
                                 </h3>
-                                <p class="hero-card__text">We want better results without starting all over again.</p>
+                                <p class="hero-card__text">Budget constraints, legacy systems, resistance to change, and the challenge of getting everyone on the same page.</p>
                             </a>
                         </li>
                         <li class="hero-card">
@@ -124,10 +129,10 @@
                                 <span class="hero-card__number" aria-hidden="true">03</span>
                                 <h3 class="hero-card__title">
                                     <svg class="icon hero-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-                                    <span>Turning Vision into Reality</span>
+                                    <span class="hero-card__title-text">A clear path forward.</span>
                                     <svg class="icon hero-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
                                 </h3>
-                                <p class="hero-card__text">We see the opportunity. We need help making it happen.</p>
+                                <p class="hero-card__text">Your environment. Your budget. Your priorities. Progress at your organization can manage. No pushed products, no unnecessary replacement.</p>
                             </a>
                         </li>
                     </ul>
@@ -177,10 +182,10 @@
 
             <a class="site-footer__brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.2.0"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.2.1"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.2.0"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.2.1"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
             </a>
 
@@ -188,6 +193,6 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=0.2.0" defer></script>
+    <script src="assets/js/main.js?v=0.2.1" defer></script>
 </body>
 </html>

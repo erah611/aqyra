@@ -1,8 +1,8 @@
 /* ==========================================================================
    AQYRA: Responsive layer (min-width breakpoints, mobile-first)
      640px   large phones / small tablets
-     900px   tablets (landscape)
-     1100px  laptops: desktop navigation and two-column hero
+     900px   tablets (landscape): two-column hero, horizontal steps
+     1100px  laptops: desktop navigation
      1280px  desktops
    ========================================================================== */
 
@@ -11,10 +11,7 @@
 @media (min-width: 640px) {
     :root {
         --container-pad: 2rem;
-    }
-
-    .site-header {
-        padding-block: var(--space-6);
+        --header-pad: clamp(1rem, 3vh, 2rem);
     }
 
     .site-nav {
@@ -23,7 +20,22 @@
     }
 
     .hero {
-        padding-block: var(--space-8) var(--space-10);
+        --hero-pad-top: clamp(1rem, 3vh, 2.5rem);
+        --hero-pad-bottom: clamp(1rem, 2.5vh, 3.5rem);
+
+        /* Single-column tablets stack copy + cards, so the cards are tighter
+           here; the normal values return at 900px (two-column layout). */
+        --hero-card-gap: clamp(0.625rem, 1.2vh, 1rem);
+        --hero-card-pad-y: clamp(0.875rem, 1.6vh, 1.25rem);
+    }
+
+    /* Single-column tablets: tighter gap between the copy and the cards */
+    .hero__inner {
+        gap: clamp(1.5rem, 3.5vh, 3rem);
+    }
+
+    .hero__star {
+        --star-size: 4.5rem;
     }
 
     .hero__lead {
@@ -36,18 +48,17 @@
 
     .hero-cards {
         --rail-offset: 2.25rem;
-        gap: var(--space-5);
     }
 
     .hero-card__link {
-        padding: var(--space-5) 6rem var(--space-5) var(--space-6);
+        padding: var(--hero-card-pad-y) 4.75rem var(--hero-card-pad-y) var(--space-6);
     }
 
     .hero-card__number {
         display: block;
         top: 50%;
-        right: var(--space-6);
-        font-size: 3.5rem;
+        right: var(--space-5);
+        font-size: 3rem;
         transform: translateY(-50%);
     }
 
@@ -59,6 +70,40 @@
 /* ---------- ≥ 900px: steps become a horizontal timeline ----------------- */
 
 @media (min-width: 900px) {
+    :root {
+        --fs-h1: clamp(2.5rem, min(0.5rem + 4vw, 9vh), 3rem);
+    }
+
+    .hero {
+        --hero-card-gap: clamp(0.625rem, 1.8vh, 1.25rem);
+        --hero-card-pad-y: clamp(0.875rem, 2.2vh, 1.5rem);
+    }
+
+    .hero::before {
+        left: -15%;
+        top: 30%;
+        width: 70%;
+        height: 80%;
+    }
+
+    .hero__inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+        align-items: center;
+        column-gap: clamp(2.5rem, 5vw, 6.5rem);
+    }
+
+    .hero__panel {
+        max-width: none;
+    }
+
+    .hero__lead {
+        font-size: var(--fs-md);
+    }
+
+    .hero__star {
+        --star-size: 5rem;
+    }
+
     .steps {
         --step-size: 4rem;
 
@@ -116,15 +161,12 @@
     }
 }
 
-/* ---------- ≥ 1100px: desktop navigation and two-column hero ------------ */
+/* ---------- ≥ 1100px: desktop navigation ------------------------------- */
 
 @media (min-width: 1100px) {
     :root {
-        --fs-h1: clamp(3.25rem, 0.9rem + 3.4vw, 4rem);
-    }
-
-    .site-header {
-        padding-block: 2rem;
+        --fs-h1: clamp(2.75rem, min(0.9rem + 3.4vw, 9vh), 4rem);
+        --header-bar: 3.5rem;   /* pill nav: 0.375rem padding x2 + 2.75rem CTA */
     }
 
     .brand {
@@ -181,25 +223,17 @@
         height: 3.375rem;
     }
 
-    .hero {
-        padding-block: var(--space-9) var(--space-11);
-    }
-
-    .hero::before {
-        left: -15%;
-        top: 30%;
-        width: 70%;
-        height: 80%;
-    }
-
     .hero__inner {
         grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
-        align-items: center;
         column-gap: clamp(3rem, 6vw, 6.5rem);
     }
 
-    .hero__panel {
-        max-width: none;
+    .hero__lead {
+        font-size: var(--fs-lg);
+    }
+
+    .hero__star {
+        --star-size: 5.5rem;
     }
 
     .how {

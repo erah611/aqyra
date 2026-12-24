@@ -21,14 +21,16 @@
 .site-header {
     position: relative;
     z-index: 50;
-    padding-block: var(--space-5);
+    padding-block: var(--header-pad);
 }
 
+/* Fixed bar height keeps the header's total height exact (see --header-h) */
 .site-header__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-5);
+    height: var(--header-bar);
 }
 
 .brand {
@@ -134,6 +136,12 @@
 .no-js .site-nav {
     display: flex;
     position: static;
+}
+
+/* The inline no-JS nav needs more than the fixed header bar height. */
+.no-js .site-header__inner {
+    flex-wrap: wrap;
+    height: auto;
 }
 
 /* Footer ----------------------------------------------------------------- */

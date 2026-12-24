@@ -91,10 +91,12 @@ aqyra/
 │   │   └── main.js            # Theme toggle, mobile menu, footer year
 │   ├── fonts/                 # Self-hosted woff2 (Inter, Source Serif 4)
 │   └── images/
-│       └── logos/             # Web-optimized logos actually used by the site
+│       ├── logos/             # Web-optimized logos actually used by the site
+│       └── star-sparkle.png   # Hero decorative star (320×320, transparent)
 │
 └── images/                    # Source material, NOT needed on the server
     ├── home-page-design.png   # Homepage design reference
+    ├── Crimson Glossy Star Sparkle.png  # Original star artwork (1536×1024)
     └── logos/                 # Original full-resolution logo files
 ```
 
@@ -118,21 +120,21 @@ All content lives directly in `index.html`:
 | Navigation links | `<ul class="site-nav__list">` in the site header |
 | "Let's Connect" link targets | The `href="#"` on the nav button, the hero button and each `hero-card__link` |
 | Hero headline, statement, button | `SECTION 1: HERO` |
-| Hero cards (number, icon, title, text) | `<li class="hero-card">` items in `SECTION 1: HERO` |
+| Hero cards (number, icon, heading, description) | `<li class="hero-card">` items in `SECTION 1: HERO`: heading in `hero-card__title-text`, description in `hero-card__text` |
 | "How AQYRA Works" statement and steps | `SECTION 2: HOW AQYRA WORKS` (`<li class="step">` items) |
 | Footer copyright | `SITE FOOTER`. The year updates itself through `main.js`. |
 
 **Tips:**
 
-- Titles are written in normal case. CSS (`text-transform: uppercase`) turns them into letter-spaced capitals, so keep the source text readable.
+- Small labels (eyebrows, step titles) are written in normal case. CSS (`text-transform: uppercase`) turns them into letter-spaced capitals, so keep the source text readable. Hero card headings are shown in sentence case, exactly as written.
 - Escape special characters in content: `&amp;` for `&`, `&lt;` for `<`. Apostrophes (`'`) are fine as they are.
 - Icons are inline SVGs. To change a card icon, replace its `<svg class="icon hero-card__icon">` element and keep the class names. All icons use a 24×24 `viewBox` with `stroke="currentColor"`, so they take on the text colour in both themes.
 
 ## Cache-busting versions
 
-`index.html` loads CSS, JavaScript and logo files with a version string, e.g. `assets/css/home.css?v=0.2.0`. Browsers cache these files (see `.htaccess`), so:
+`index.html` loads CSS, JavaScript and logo files with a version string, e.g. `assets/css/home.css?v=0.2.1`. Browsers cache these files (see `.htaccess`), so:
 
-> **Whenever you change a CSS, JS or logo file, bump the `?v=` version in `index.html`** (search and replace, e.g. `?v=0.2.0` → `?v=0.2.1`). Otherwise returning visitors may see the old file for up to a week.
+> **Whenever you change a CSS, JS or logo file, bump the `?v=` version in `index.html`** (search and replace, e.g. `?v=0.2.1` → `?v=0.2.2`). Otherwise returning visitors may see the old file for up to a week.
 
 - Use the same version on every asset, and keep it in step with the release number in `CHANGELOG.md`.
 - Font files have **no** version string, on purpose. Their `<link rel="preload">` URL must match the `@font-face` URL in `base.css` exactly, or the browser downloads each font twice.
@@ -193,13 +195,33 @@ localStorage.removeItem('aqyra-theme');
 
 | Breakpoint | Layout changes |
 | --- | --- |
-| **< 640px** (phones) | Compact header with a menu button. Hero text first, then cards stacked on a vertical timeline. Steps as a vertical timeline. |
+| **< 640px** (phones) | Compact header with a menu button. Hero text first, then cards stacked on a vertical timeline. Steps as a vertical timeline. The hero fills at least the full screen; the cards continue below it (see [Full-screen hero](#full-screen-hero)). |
 | **≥ 640px** | Wider gutters, larger lead text, card numbers (01/02/03) shown. |
-| **≥ 900px** | "How AQYRA Works" becomes a 3-column horizontal timeline. |
-| **≥ 1100px** | Desktop pill navigation (menu button hidden). Two-column hero. |
+| **≥ 900px** | Two-column hero (copy left, cards right), so landscape tablets fit on one screen. "How AQYRA Works" becomes a 3-column horizontal timeline. |
+| **≥ 1100px** | Desktop pill navigation (menu button hidden). Wider card column. |
 | **≥ 1280px** | Widest gutters and hero card column. |
 
 The desktop-nav breakpoint (`1100px`) is defined in **two places**: `responsive.css` and `desktopQuery` in `main.js`. Keep them in sync.
+
+### Full-screen hero
+
+The header and hero together fill exactly one screen height on desktops, laptops and tablets. It works like this:
+
+- **Exact header height.** The header's height is fixed: `--header-pad` (vertical padding) × 2 + `--header-bar` (bar height). That total is available as `--header-h` (see `base.css`; the bar is 2.75rem, or 3.5rem with the desktop pill nav from 1100px).
+- **Hero takes the rest.** `.hero` has `min-height: calc(100svh - var(--header-h))` and centres its content vertically. `svh` is the visible viewport height on mobile, and it doesn't resize while the browser toolbar shows or hides. `100vh` is the fallback.
+- **Height-aware sizing.** Spacing and card text scale with the viewport *height*, within readable limits. The custom properties on `.hero` in `home.css` are `--hero-card-gap`, `--hero-card-pad-y`, `--hero-card-title-size` and `--hero-card-text-size`, and `responsive.css` tunes them per breakpoint. Card text never drops below 15px (headings) or 13px (descriptions).
+- **Tested to fit exactly** at 1920×969, 1536×730, 1440×789, 1366×657, 1280×720, 1280×600, 1180×820, 1024×690, 1024×1300, 820×1100 and 768×950.
+- **Phones (portrait and landscape)** can't fit the full hero on one screen at readable text sizes: the content is about 1.5–2× the screen height. There, the hero fills at least the whole screen and the cards continue below, with no clipping or overlap. `min-height` (not `height`) is used deliberately, so very short screens scroll instead of clipping.
+- **Keep the bar height in sync.** If the header's content gets taller (e.g. a larger logo or button), update `--header-bar`, or the hero will slightly overflow the screen.
+
+### Hero star
+
+A decorative star (`assets/images/star-sparkle.png`) sits to the right of the "Let's Connect" button, vertically centred on the button row (`.hero__star` in `home.css`).
+
+- **Size:** `--star-size` is 3.5rem on phones, 4.5rem from 640px, 5rem from 900px and 5.5rem from 1100px.
+- **Hover:** the wrapper zooms to 118% with a soft spring and its glow strengthens. The image wobbles once (`@keyframes star-wobble`, 0.9s) and eases back when the mouse leaves.
+- **Accessibility:** it's purely decorative (`aria-hidden="true"`, empty `alt`). The animation is effectively disabled for visitors who prefer reduced motion.
+- **Updating the artwork:** the source is `images/Crimson Glossy Star Sparkle.png`. The web copy is a 960×960 crop around the star, scaled to 320×320 with transparency kept. Bump the `?v=` version after replacing it.
 
 ## JavaScript
 

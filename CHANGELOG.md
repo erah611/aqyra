@@ -7,6 +7,35 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-24
+
+### Changed
+- **Hero cards: revised content.** Each card now has a sentence heading and a description:
+  - **Card 01:** "Running a business comes with tough calls." / "Unresolved issues, competing priorities, difficult decisions, and uncertainty about the next move."
+  - **Card 02:** "You see what's next. Making it happen is the hard part." / "Budget constraints, legacy systems, resistance to change, and the challenge of getting everyone on the same page."
+  - **Card 03:** "A clear path forward." / "Your environment. Your budget. Your priorities. Progress at your organization can manage. No pushed products, no unnecessary replacement."
+- **Hero card styling, to suit sentence headings:**
+  - the heading is sentence case, semibold, in the main text colour (it used to be small red letter-spaced capitals)
+  - the red icon and arrow keep the accent
+  - the description is slightly smaller, in the body colour, and lines up under the heading text
+- From 640px up, the space reserved for the faded card numbers is narrower (6rem to 4.75rem; numbers 3.5rem to 3rem), so headings wrap less.
+- **Full-screen hero.** The header and hero together now fill exactly one viewport height on desktops, laptops and tablets:
+  - the header has an exact height (`--header-pad` × 2 + `--header-bar` = `--header-h`)
+  - the hero uses `min-height: calc(100svh - var(--header-h))` (with a `100vh` fallback) and centres its content vertically
+  - spacing and card text sizes now scale with the viewport height within readable limits (card headings 15–17px, descriptions 13–15px)
+  - verified to fit exactly at 11 desktop, laptop and tablet sizes, from 1920×969 down to 1280×600 and 768×950
+  - on phones the hero fills at least the full screen, and the cards continue below (they can't fit at readable sizes)
+- The two-column hero now starts at 900px (it was 1100px), so landscape tablets fit on one screen. The headline scales slightly between 900px and 1099px to suit the narrower column.
+- Single-column tablets (640–899px) use tighter card spacing so the hero fits portrait tablets.
+- Asset version bumped to `?v=0.2.1`.
+
+### Added
+- **Decorative hero star** (`assets/images/star-sparkle.png`), to the right of the "Let's Connect" button:
+  - the web copy is a 320×320 crop of `images/Crimson Glossy Star Sparkle.png`, with transparency kept (11 KB, down from 770 KB)
+  - a soft CSS glow, and sizes that scale per breakpoint
+  - on hover it zooms with a soft spring and wobbles once, then eases back when the mouse leaves
+  - verified not to overlap any text, button or card at any tested size
+
 ## [0.2.0] - 2026-12-24
 
 ### Changed

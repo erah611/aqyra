@@ -7,9 +7,25 @@
    ========================================================================== */
 
 .hero {
+    /* Height-aware sizing: spacing and card text scale with the viewport
+       height (within readable limits) so the hero fits on one screen. */
+    --hero-pad-top: clamp(1rem, 3vh, 2rem);
+    --hero-pad-bottom: clamp(2rem, 5vh, 3rem);
+    --hero-card-gap: clamp(0.625rem, 1.8vh, 1.25rem);
+    --hero-card-pad-y: clamp(0.875rem, 2.2vh, 1.5rem);
+    --hero-card-title-size: clamp(0.9375rem, 0.55rem + 0.9vh, 1.0625rem);
+    --hero-card-text-size: clamp(0.8125rem, 0.45rem + 0.85vh, 0.9375rem);
+
     position: relative;
     isolation: isolate;
-    padding-block: var(--space-6) var(--space-8);
+    display: flex;
+    align-items: center;
+
+    /* Fill the viewport below the header (svh = visible area on mobile,
+       without resizing while the browser toolbar shows/hides). */
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+    padding-block: var(--hero-pad-top) var(--hero-pad-bottom);
 }
 
 /* Soft brand glow behind the hero copy */
@@ -27,7 +43,7 @@
 
 .hero__inner {
     display: grid;
-    gap: var(--space-9);
+    gap: clamp(2rem, 5vh, 4rem);
 }
 
 .hero__content {
@@ -48,7 +64,7 @@
 }
 
 .hero__lead {
-    margin-top: var(--space-5);
+    margin-top: clamp(1rem, 2.5vh, 1.5rem);
     max-width: 33rem;
     font-size: var(--fs-md);
     line-height: 1.65;
@@ -59,13 +75,56 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
-    margin-top: var(--space-7);
+    margin-top: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+/* Decorative star --------------------------------------------------------
+   Sits to the right of the CTA, vertically centred on the button row.
+   Hover: the wrapper zooms (smooth in and out), the image wobbles. */
+
+.hero__star {
+    --star-size: 3.5rem;
+
+    position: absolute;
+    right: clamp(0.5rem, 8%, 5rem);
+    bottom: calc(1.75rem - var(--star-size) / 2);   /* 1.75rem = half the CTA height */
+    width: var(--star-size);
+    aspect-ratio: 1;
+    filter: drop-shadow(0 0 0.75rem rgba(200, 32, 58, 0.35));
+    transition:
+        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 0.5s ease;
+}
+
+.hero__star-img {
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.hero__star:hover {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 1.25rem rgba(200, 32, 58, 0.55));
+}
+
+.hero__star:hover .hero__star-img {
+    animation: star-wobble 0.9s ease-in-out;
+}
+
+@keyframes star-wobble {
+    0%   { transform: rotate(0deg); }
+    20%  { transform: rotate(-10deg); }
+    40%  { transform: rotate(7deg); }
+    60%  { transform: rotate(-4deg); }
+    80%  { transform: rotate(2deg); }
+    100% { transform: rotate(0deg); }
 }
 
 /* Right panel ------------------------------------------------------------ */
 
 .hero__panel-title {
-    margin-bottom: var(--space-5);
+    margin-bottom: clamp(0.75rem, 2vh, 1.5rem);
 }
 
 .hero-cards {
@@ -74,7 +133,7 @@
 
     position: relative;
     display: grid;
-    gap: var(--space-4);
+    gap: var(--hero-card-gap);
     padding-left: var(--rail-offset);
 }
 
@@ -123,7 +182,7 @@
     position: relative;
     display: block;
     overflow: hidden;
-    padding: var(--space-5);
+    padding: var(--hero-card-pad-y) var(--space-5);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     background: var(--color-surface);
@@ -152,27 +211,35 @@
     user-select: none;
 }
 
+/* Heading row: [icon] [sentence heading] [arrow] */
 .hero-card__title {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
+    --card-icon-size: 1.125rem;
+    --card-icon-gap: 0.75rem;
+
+    display: grid;
+    grid-template-columns: var(--card-icon-size) minmax(0, 1fr) auto;
+    column-gap: var(--card-icon-gap);
+    align-items: start;
     font-family: var(--font-sans);
-    font-size: 0.78125rem;
+    font-size: var(--hero-card-title-size);
     font-weight: 600;
     line-height: 1.4;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-accent);
+    letter-spacing: -0.005em;
+    color: var(--color-text);
 }
 
 .hero-card__icon {
-    width: 1rem;
-    height: 1rem;
+    width: var(--card-icon-size);
+    height: var(--card-icon-size);
+    margin-top: 0.1875rem;   /* centre on the first line of the heading */
+    color: var(--color-accent);
 }
 
 .hero-card__arrow {
     width: 0.875rem;
     height: 0.875rem;
+    margin-top: 0.3125rem;
+    color: var(--color-accent);
     transition: transform var(--duration) var(--ease);
 }
 
@@ -181,11 +248,13 @@
     transform: translateX(3px);
 }
 
+/* Description, aligned with the heading text (past the icon column) */
 .hero-card__text {
-    margin-top: var(--space-3);
-    font-size: var(--fs-md);
+    margin-top: var(--space-2);
+    padding-left: calc(1.125rem + 0.75rem);
+    font-size: var(--hero-card-text-size);
     line-height: 1.55;
-    color: var(--color-text);
+    color: var(--color-text-body);
 }
 
 /* ==========================================================================

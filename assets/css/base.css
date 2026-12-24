@@ -52,6 +52,12 @@
     --container-max: 83rem;   /* 1328px */
     --container-pad: 1.25rem;
 
+    /* Header height is exact (padding + fixed bar) so the hero can fill
+       the rest of the viewport: hero min-height = 100svh - --header-h. */
+    --header-pad: clamp(0.875rem, 2.5vh, 1.5rem);
+    --header-bar: 2.75rem;
+    --header-h: calc(var(--header-pad) * 2 + var(--header-bar));
+
     --radius-sm: 0.5rem;
     --radius-md: 0.875rem;
     --radius-lg: 1.25rem;
