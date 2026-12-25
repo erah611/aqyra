@@ -1,7 +1,9 @@
 /**
  * AQYRA: site scripts
  *  1. Theme toggle (light / dark), persisted in localStorage,
- *     falling back to the system preference.
+ *     falling back to the system preference. Switching plays a
+ *     "pulse + circular reveal": the button pulses, then the new theme
+ *     grows as a circle from the button until it covers the screen.
  *  2. Mobile navigation menu.
  *  3. Current year in the footer.
  */
@@ -77,11 +79,84 @@
     // Sync UI (labels, meta color) with the theme set in <head>.
     applyTheme(currentTheme(), false);
 
+    /* Pulse + circular reveal ------------------------------------------
+       Timing measured from the 60fps reference:
+         0ms      tap: the button pulses (press-in, spring back)
+         120ms    reveal starts at the centre of the button
+         +400ms   circle covers the farthest corner of the viewport
+       The radius uses a quadratic ease-in (slow start, fast finish), as in
+       the reference. Uses the View Transitions API, so the real new-theme
+       page is revealed inside the circle. Browsers without it get the
+       colour crossfade; reduced-motion visitors get an instant switch. */
+
+    var REVEAL_DELAY = 120;
+    var REVEAL_DURATION = 400;
+    var REVEAL_EASING = 'cubic-bezier(0.11, 0, 0.5, 0)';   // ease-in quad
+    var revealing = false;
+
+    function pulseToggle() {
+        toggle.classList.remove('is-pulsing');
+        void toggle.offsetWidth;   // restart the animation on quick repeat taps
+        toggle.classList.add('is-pulsing');
+    }
+
+    function switchTheme(next) {
+        var canReveal = typeof document.startViewTransition === 'function' &&
+            typeof root.animate === 'function' &&
+            !(reducedMotion && reducedMotion.matches);
+
+        if (!canReveal) {
+            applyTheme(next, true);
+            return;
+        }
+
+        revealing = true;
+        pulseToggle();
+
+        window.setTimeout(function () {
+            // Re-measure now: the page may have scrolled or resized.
+            var rect = toggle.getBoundingClientRect();
+            var x = rect.left + rect.width / 2;
+            var y = rect.top + rect.height / 2;
+            var w = window.innerWidth;
+            var h = window.innerHeight;
+            var radius = Math.ceil(Math.hypot(Math.max(x, w - x), Math.max(y, h - y)));
+
+            var transition = document.startViewTransition(function () {
+                applyTheme(next, false);
+            });
+
+            transition.ready.then(function () {
+                root.animate(
+                    { clipPath: [
+                        'circle(0px at ' + x + 'px ' + y + 'px)',
+                        'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'
+                    ] },
+                    { duration: REVEAL_DURATION, easing: REVEAL_EASING, fill: 'both',
+                      pseudoElement: '::view-transition-new(root)' }
+                );
+            }).catch(function () { /* transition skipped: theme is already applied */ });
+
+            transition.finished.then(done, done);
+        }, REVEAL_DELAY);
+
+        function done() {
+            revealing = false;
+        }
+    }
+
     if (toggle) {
         toggle.addEventListener('click', function () {
+            if (revealing) {
+                return;   // ignore taps while a reveal is running
+            }
             var next = currentTheme() === 'dark' ? 'light' : 'dark';
-            applyTheme(next, true);
             saveTheme(next);
+            switchTheme(next);
+        });
+
+        toggle.addEventListener('animationend', function () {
+            toggle.classList.remove('is-pulsing');
         });
     }
 

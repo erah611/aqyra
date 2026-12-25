@@ -380,6 +380,35 @@ p {
     transition-timing-function: ease !important;
 }
 
+/* Theme switch: pulse + circular reveal (driven by main.js) -------------- */
+
+/* The new theme is revealed by a clip-path circle on the new snapshot
+   (animated from main.js); the old snapshot stays still underneath. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 2;
+}
+
+/* Tap feedback on the theme button: quick press-in, springy release */
+.theme-toggle.is-pulsing {
+    animation: theme-toggle-pulse 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes theme-toggle-pulse {
+    0%   { transform: scale(1); }
+    35%  { transform: scale(0.86); }
+    100% { transform: scale(1); }
+}
+
 /* Reduced motion --------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {

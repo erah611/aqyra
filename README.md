@@ -197,7 +197,23 @@ Stylesheets load in this order (see `<head>` in `index.html`):
 3. Clicking the toggle (`main.js`):
    - flips the theme and saves the choice
    - updates the button's label and the `theme-color` meta tag
-   - briefly adds `.theme-transition` to `<html>` for a smooth fade (skipped when the visitor prefers reduced motion)
+   - plays the **pulse + circular reveal** animation (below). Browsers without the View Transitions API get a smooth colour fade instead (`.theme-transition` on `<html>`). Visitors who prefer reduced motion get an instant switch.
+
+#### Theme switch animation: pulse + circular reveal
+
+Modelled on a reference video, measured frame by frame at 60fps.
+
+| Step | Time | What happens |
+| --- | --- | --- |
+| Tap | 0ms | The theme button pulses: it presses in to 86% and springs back (`theme-toggle-pulse`, 320ms, `base.css`). |
+| Pause | 0–120ms | Nothing else moves, as in the reference. |
+| Reveal | 120–520ms | The new theme grows as a hard-edged circle from the centre of the button. Its radius goes from 0 to the distance to the farthest corner of the screen, so it covers every viewport exactly. 400ms, quadratic ease-in `cubic-bezier(0.11, 0, 0.5, 0)`: slow start, fast finish. |
+
+- **How it works:** `document.startViewTransition()` takes a snapshot of the current page, applies the new theme, then `main.js` animates a `clip-path: circle()` on `::view-transition-new(root)`. The real new-theme page appears inside the circle, not a flat colour. The `::view-transition-*` rules in `base.css` turn off the browser's default crossfade.
+- **Tuning:** `REVEAL_DELAY`, `REVEAL_DURATION` and `REVEAL_EASING` at the top of the reveal code in `main.js`.
+- **Repeated taps** during a reveal are ignored, so the animation can't stack.
+- **Support:** Chrome/Edge 111+, Safari 18+ and Firefox 144+ (View Transitions API). Other browsers fall back to the colour fade.
+- Changes that follow the system theme (no saved choice) use the colour fade, not the reveal.
 4. Until the visitor picks a theme manually, the site follows changes to their system theme live.
 
 **Logos:** both logo variants are in the markup, and CSS shows the one that matches the theme:

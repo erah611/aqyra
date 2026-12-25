@@ -7,6 +7,20 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-25
+
+### Added
+- **Theme switch animation (pulse + circular reveal),** modelled on the reference video measured frame by frame at 60fps:
+  - the theme button pulses on tap (presses in, springs back)
+  - after a 120ms beat, the new theme grows as a hard-edged circle from the button until it covers the whole screen (400ms, quadratic ease-in)
+  - the real new-theme page is revealed inside the circle, using the View Transitions API
+  - the circle's size is worked out from the button's position and the screen size, so it covers every viewport exactly (tested on phone, tablet and desktop)
+  - taps during a reveal are ignored
+  - browsers without View Transitions keep the colour fade; reduced-motion visitors get an instant switch
+
+### Changed
+- Asset version bumped to `?v=0.3.2`.
+
 ## [0.3.1] - 2026-12-25
 
 ### Changed
