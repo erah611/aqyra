@@ -7,6 +7,13 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-25
+
+### Changed
+- **Homepage hero on phones:** the first screen now shows everything from the eyebrow down to the "Start a conversation" button, filling exactly the screen below the header and centred vertically. The "Let's talk about what matters." cards follow when you scroll. Tested at 8 phone sizes from 320×568 to 430×932. Tablets and desktops are unchanged: the whole hero, cards included, still fits one screen.
+- The hero star now sits inside the button row (`.hero__actions`), so it stays centred on the button whatever the layout.
+- Asset version bumped to `?v=0.3.1`.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added

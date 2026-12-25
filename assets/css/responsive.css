@@ -53,6 +53,12 @@
         --hero-card-pad-y: clamp(0.875rem, 1.6vh, 1.25rem);
     }
 
+    /* The copy no longer fills the screen on its own: the whole hero does */
+    .hero__content {
+        display: block;
+        min-height: 0;
+    }
+
     /* Single-column tablets: tighter gap between the copy and the cards */
     .hero__inner {
         gap: clamp(1.25rem, 2.5vh, 3rem);

@@ -217,7 +217,7 @@ localStorage.removeItem('aqyra-theme');
 
 | Breakpoint | Layout changes |
 | --- | --- |
-| **< 640px** (phones) | Compact header with a menu button. Hero text first, then cards stacked on a vertical timeline. Steps as a vertical timeline. The hero fills at least the full screen; the cards continue below it (see [Full-screen hero](#full-screen-hero)). |
+| **< 640px** (phones) | Compact header with a menu button. The hero copy (eyebrow → "Start a conversation") fills exactly the first screen; the cards follow below on a vertical timeline (see [Full-screen hero](#full-screen-hero)). Steps as a vertical timeline. |
 | **≥ 640px** | Wider gutters, larger lead text, roomier card padding. |
 | **≥ 900px** | Two-column hero (copy left, cards right), so landscape tablets fit on one screen. "How AQYRA Works" becomes a 3-column horizontal timeline. Inner pages: `.split` sections go side by side (2 : 3, with a dividing line on the Alliances models), values become 4 columns, and the page-hero star moves to the right of the text. |
 | **≥ 1100px** | Desktop pill navigation (menu button hidden). Wider card column. |
@@ -233,12 +233,13 @@ The header and hero together fill exactly one screen height on desktops, laptops
 - **Hero takes the rest.** `.hero` has `min-height: calc(100svh - var(--header-h))` and centres its content vertically. `svh` is the visible viewport height on mobile, and it doesn't resize while the browser toolbar shows or hides. `100vh` is the fallback.
 - **Height-aware sizing.** Spacing and card text scale with the viewport *height*, within readable limits. The custom properties on `.hero` in `home.css` are `--hero-card-gap`, `--hero-card-pad-y`, `--hero-card-title-size` and `--hero-card-text-size`, and `responsive.css` tunes them per breakpoint. Card text never drops below 15px (headings) or 13px (descriptions).
 - **Tested to fit exactly** at 1920×969, 1536×730, 1440×789, 1366×657, 1280×720, 1280×600, 1180×820, 1024×690, 1024×1300, 820×1100 and 768×950.
-- **Phones (portrait and landscape)** can't fit the full hero on one screen at readable text sizes: the content is about 1.5–2× the screen height. There, the hero fills at least the whole screen and the cards continue below, with no clipping or overlap. `min-height` (not `height`) is used deliberately, so very short screens scroll instead of clipping.
+- **Phones (below 640px):** the full hero with cards is about 1.5–2× a phone screen, so on phones the copy block (`.hero__content`: eyebrow, headline, statement, "Start a conversation" button and star) fills exactly the screen below the header (`min-height: calc(100svh - var(--header-h))`), centred vertically. The cards start just below the fold. From 640px `.hero__content` goes back to normal height and the whole hero fits one screen.
+- **Landscape phones** are too short for even the copy block; the hero grows to fit its content and scrolls. `min-height` (not `height`) is used deliberately, so very short screens scroll instead of clipping.
 - **Keep the bar height in sync.** If the header's content gets taller (e.g. a larger logo or button), update `--header-bar`, or the hero will slightly overflow the screen.
 
 ### Hero star
 
-A decorative star (`assets/images/star-sparkle.png`) sits to the right of the "Let's Connect" button, vertically centred on the button row (`.hero__star` in `home.css`).
+A decorative star (`assets/images/star-sparkle.png`) sits to the right of the "Start a conversation" button, vertically centred on the button row. It lives inside `.hero__actions` in the HTML and is positioned by `.hero__star` in `home.css`.
 
 The star's look and hover animation live in the shared `.sparkle` component in `base.css`, so every page uses the same star. Each placement only sets its position and `--star-size`: `.hero__star` on the homepage, and `.page-hero__star` on inner pages (centred below the lead on phones, 2.75rem; to the right of the text from 900px, 3.5rem).
 

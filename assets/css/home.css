@@ -9,7 +9,7 @@
 .hero {
     /* Height-aware sizing: spacing and card text scale with the viewport
        height (within readable limits) so the hero fits on one screen. */
-    --hero-pad-top: clamp(1rem, 3vh, 2rem);
+    --hero-pad-top: 0;   /* phones: the copy block itself fills the first screen */
     --hero-pad-bottom: clamp(2rem, 5vh, 3rem);
     --hero-card-gap: clamp(0.625rem, 1.8vh, 1.25rem);
     --hero-card-pad-y: clamp(0.875rem, 2.2vh, 1.5rem);
@@ -46,8 +46,16 @@
     gap: clamp(2rem, 5vh, 4rem);
 }
 
+/* Phones: the copy (eyebrow → "Start a conversation") fills exactly the
+   first screen below the header, centred vertically; the cards follow below.
+   From 640px the whole hero (copy + cards) fits one screen (responsive.css). */
 .hero__content {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
 }
 
 /* Eyebrow above the headline: short red rule + letter-spaced label */
@@ -93,6 +101,7 @@
 }
 
 .hero__actions {
+    position: relative;   /* anchors the star */
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
@@ -100,7 +109,8 @@
 }
 
 /* Decorative star: positioning only (look + hover live in .sparkle, base.css).
-   Sits to the right of the CTA, vertically centred on the button row. */
+   Sits inside .hero__actions, to the right of the CTA, vertically centred
+   on the button row. */
 
 .hero__star {
     --star-size: 2rem;   /* smallest phones; grows at 350px, 640px, 900px, 1100px */
