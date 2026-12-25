@@ -261,6 +261,13 @@ The star's look and hover animation live in the shared `.sparkle` component in `
 
 - **Size:** `--star-size` is 2rem below 350px, 2.45rem on other phones, 3.15rem from 640px, 3.5rem from 900px and 3.85rem from 1100px. These are 30% smaller than the first version.
 - **Small phones:** below 400px the star moves to the right edge and the button's side padding shrinks a little, so the star never touches the wider "Start a conversation →" button (rules at 350px and 400px in `responsive.css`).
+- **Continuous sparkle** (all hero stars, from the shared `.sparkle` component):
+  - **twinkle:** the star grows to 116% and its glow brightens, then settles, every 2.8s (`star-twinkle`, using the `scale` and `filter` properties)
+  - the star itself never rotates (only the hover wobble tilts it briefly)
+  - **glints:** two small white-cored star glints (`.sparkle::before` / `::after`) pop in and out beside it, half a cycle apart (`star-glint`)
+  - change the speed with `--sparkle-cycle` on `.sparkle`
+  - the hover wobble uses `transform`, so it combines with the sparkle without restarting it
+  - tested at a steady 60fps
 - **Hover:** the wrapper zooms to 118% with a soft spring and its glow strengthens. The image wobbles once (`@keyframes star-wobble`, 0.9s) and eases back when the mouse leaves.
 - **Accessibility:** it's purely decorative (`aria-hidden="true"`, empty `alt`). The animation is effectively disabled for visitors who prefer reduced motion.
 - **Updating the artwork:** the source is `images/Crimson Glossy Star Sparkle.png`. The web copy is a 960×960 crop around the star, scaled to 320×320 with transparency kept. Bump the `?v=` version after replacing it.

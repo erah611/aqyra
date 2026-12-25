@@ -7,6 +7,19 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-25
+
+### Added
+- **Continuous sparkle on the hero star** (homepage, About Us and Alliances):
+  - the star twinkles (grows to 116% with a brighter glow, every 2.8s); it doesn't rotate
+  - two small glints pop in and out beside it, taking turns
+  - runs at a steady 60fps and is clearly visible in both themes
+  - the hover zoom and wobble still work on top of it, without restarting it
+  - switched off for visitors who prefer reduced motion
+
+### Changed
+- Asset version bumped to `?v=0.3.3`.
+
 ## [0.3.2] - 2026-12-25
 
 ### Added

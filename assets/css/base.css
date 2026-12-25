@@ -302,7 +302,9 @@ p {
 
 .sparkle {
     --star-size: 3.5rem;
+    --sparkle-cycle: 2.8s;   /* one twinkle (grow, brighten, settle) */
 
+    position: relative;      /* anchors the glints; placements may override */
     display: block;
     width: var(--star-size);
     aspect-ratio: 1;
@@ -312,11 +314,49 @@ p {
         filter 0.5s ease;
 }
 
+/* Continuous sparkle (the star itself never rotates):
+   - the image twinkles with the `scale` + `filter` properties
+   - two small glints (::before / ::after) pop in and out around it
+   - the hover wobble uses `transform`, so it combines with the twinkle */
 .sparkle__img {
     width: 100%;
     height: 100%;
     user-select: none;
     -webkit-user-drag: none;
+    will-change: scale, filter;
+    animation: star-twinkle var(--sparkle-cycle) ease-in-out infinite;
+}
+
+.sparkle::before,
+.sparkle::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    aspect-ratio: 1;
+    pointer-events: none;
+    /* four-point star shape with a bright core */
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    background: radial-gradient(circle, #fff 0 14%, #ff6b7f 32%, var(--color-accent) 70%);
+    scale: 0;
+    opacity: 0;
+    will-change: scale, opacity, rotate;
+    animation: star-glint var(--sparkle-cycle) ease-in-out infinite;
+}
+
+/* Glint 1: upper left, larger */
+.sparkle::before {
+    width: 34%;
+    top: 2%;
+    left: -10%;
+    animation-delay: calc(var(--sparkle-cycle) * 0.15);
+}
+
+/* Glint 2: lower right, smaller, half a cycle later */
+.sparkle::after {
+    width: 24%;
+    right: -6%;
+    bottom: 8%;
+    animation-delay: calc(var(--sparkle-cycle) * 0.65);
 }
 
 .sparkle:hover {
@@ -324,8 +364,36 @@ p {
     filter: drop-shadow(0 0 1.25rem rgba(200, 32, 58, 0.55));
 }
 
+/* Hover: wobble once. The twinkle keeps running (same name, same position
+   in the list), so it doesn't restart or jump. */
 .sparkle:hover .sparkle__img {
-    animation: star-wobble 0.9s ease-in-out;
+    animation:
+        star-twinkle var(--sparkle-cycle) ease-in-out infinite,
+        star-wobble 0.9s ease-in-out;
+}
+
+@keyframes star-twinkle {
+    0%, 100% {
+        scale: 1;
+        filter: brightness(1) drop-shadow(0 0 0 rgba(255, 70, 95, 0));
+    }
+    50% {
+        scale: 1.16;
+        filter: brightness(1.3) drop-shadow(0 0 0.6rem rgba(255, 70, 95, 0.75));
+    }
+}
+
+@keyframes star-glint {
+    0%, 55%, 100% {
+        scale: 0;
+        opacity: 0;
+        rotate: 0deg;
+    }
+    25% {
+        scale: 1;
+        opacity: 1;
+        rotate: 45deg;
+    }
 }
 
 @keyframes star-wobble {
@@ -419,5 +487,12 @@ p {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    /* Keep the star still (the glints stay hidden) */
+    .sparkle__img,
+    .sparkle::before,
+    .sparkle::after {
+        animation: none !important;
     }
 }
