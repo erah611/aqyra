@@ -7,6 +7,57 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-25
+
+### Added
+- **About Us page** (`about.html`), matching the design:
+  - hero "We bring a fresh perspective. / You stay in control." with a sunset-over-sea background and the star
+  - Who we are, What makes us different (4 values), What drives us
+  - closing call to action
+- **Alliances page** (`alliances.html`), matching the design:
+  - hero "Different strengths. / Shared opportunities." with a mountain background and the star
+  - Three models to work together (Model A, B, C, each with a tagline, intro and bullet list)
+  - call to action with "Let's Connect →" and "Request Our Partner Agreement" buttons
+- **`assets/css/pages.css`:** reusable inner-page components, including the page hero, scene backgrounds, two-column split sections, model blocks, diamond bullet lists, value columns, the CTA band and an outline button.
+- **Same footer on every page:** About Us and Alliances use the homepage footer (divider, logo, links, "Connect with us" social links, copyright, Disclaimer, Privacy Policy).
+- **Current-page state:** the active link carries `aria-current="page"` and is shown in red, in both the header and the footer.
+- **Arrow on the homepage hero button** ("Start a conversation →"). It's the same right-pointing arrow as on the Alliances "Let's Connect →" button, and it nudges right on hover. On phones narrower than 400px, the star moves to the right edge and the button is a little narrower, so the two never touch.
+- **Full-screen page heroes:** the About Us and Alliances heroes fill exactly the screen below the header, with the text centred vertically, the same way as the homepage hero. Tested at 11 sizes from 360×640 to 1920×969. The sea horizon and mountain ridges stay below the text.
+- Scene colour tokens (`--scene-*`) for both themes in `themes.css`.
+
+### Changed
+- **Footer links now match the header navigation** on every page: About Us, Solutions, Global Talent, Alliances, Careers, Let's Connect. These replace the earlier footer links: Business Consulting, Data & Business Insight, Technology & Delivery and Our Focus Area.
+- **Header and footer links:** About Us and Alliances now link to their pages on every page.
+- The star's look and hover animation moved into a shared `.sparkle` component in `base.css`. The homepage star looks and behaves the same as before.
+- The Source Serif 4 `@font-face` now declares weights 400–700 (it's already a variable font), so semibold headings render with the real weight.
+- `.cpanel.yml` also deploys `about.html` and `alliances.html`.
+- Homepage hero button text is now "Start a conversation" (it was "Let's Connect").
+- The button arrow style (`.btn__arrow`) moved from `pages.css` to `base.css` so any page can use it.
+- Asset version bumped to `?v=0.3.0`.
+
+### Notes
+- The sea and mountain backgrounds are CSS/SVG stand-ins for photography and can be swapped for images later.
+
+## [0.2.2] - 2026-12-25
+
+### Added
+- **Hero eyebrow:** "Business consulting, built around you." above the headline. A short red rule is followed by red letter-spaced capitals, as in the design reference.
+- **Full footer, matching the design:**
+  - divider and logo
+  - footer links: Business Consulting, Data & Business Insight, Technology & Delivery, Our Focus Area, Global Talent, Alliances, Careers
+  - "Connect with us" with LinkedIn, Instagram, Facebook and X, each with an inline SVG icon that follows the theme colours
+  - bottom row: copyright, Disclaimer, Privacy Policy
+  - links wrap onto centred lines on small screens
+
+### Changed
+- **Hero card 03** has new copy: "A clear path forward." / "Your environment, your budget, your priorities — progress at a pace your organization can manage. No pushed products, no unnecessary replacement."
+- The decorative hero star is 30% smaller at every breakpoint (it's now 62px on desktop instead of 88px).
+- Spacing is tightened slightly below the eyebrow and between the copy and the cards on single-column tablets, so the hero still fits exactly on one screen at all 11 tested desktop, laptop and tablet sizes.
+- Asset version bumped to `?v=0.2.2`.
+
+### Removed
+- **The faded 01/02/03 numbers on the hero cards**, along with their CSS and the right-hand space reserved for them. The card text now uses the full card width.
+
 ## [0.2.1] - 2026-12-24
 
 ### Changed

@@ -1,0 +1,398 @@
+/* ==========================================================================
+   AQYRA: Inner pages (About Us, Alliances, …), mobile-first base styles
+   Shared building blocks: page hero, scenic backgrounds, sections, split
+   layouts, model rows, values grid, CTA band. Breakpoints: responsive.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Page hero: centred serif headline, lead, decorative star, scenery
+   ========================================================================== */
+
+.page-hero {
+    /* Equal top/bottom padding keeps the copy optically centred; the bottom
+       padding also reserves room for the sea horizon / mountain foreground. */
+    --page-hero-pad: clamp(3rem, 11vh, 6.5rem);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    /* Fill the viewport below the header, exactly like the homepage hero
+       (svh = visible area on mobile; vh is the fallback). min-height, so
+       content taller than the screen scrolls instead of clipping. */
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+    padding-block: var(--page-hero-pad);
+    text-align: center;
+}
+
+.page-hero__inner {
+    position: relative;
+    width: 100%;
+}
+
+.page-hero__title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 1.35rem + 3.2vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--color-text);
+}
+
+.page-hero__title-line {
+    display: block;
+}
+
+.page-hero__lead {
+    max-width: 44rem;
+    margin: clamp(1.25rem, 3vh, 2rem) auto 0;
+    font-size: var(--fs-md);
+    line-height: 1.65;
+    color: var(--color-text-body);
+}
+
+/* Phones: centred below the lead. From 900px: to the right (responsive.css) */
+.page-hero__star {
+    --star-size: 2.75rem;
+
+    margin: clamp(1.5rem, 4vh, 2.25rem) auto 0;
+}
+
+/* Accent line in serif headings (second line / last words in red) */
+.heading-accent {
+    color: var(--color-accent-strong);
+}
+
+/* ==========================================================================
+   Scenic backgrounds (CSS + inline SVG, theme-aware)
+   To use a photo instead, give .scene a background-image and remove its
+   inline SVG / child elements.
+   ========================================================================== */
+
+.scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Mountains: warm haze above layered, misty ridges ---------------------- */
+
+.scene--mountains {
+    background:
+        radial-gradient(ellipse 45% 35% at 12% 48%, var(--scene-glow), transparent 70%),
+        radial-gradient(ellipse 40% 32% at 88% 42%, var(--scene-glow), transparent 70%),
+        linear-gradient(180deg, transparent 22%, var(--scene-glow-soft) 48%, transparent 85%);
+}
+
+.scene__ridges {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: clamp(10rem, 45%, 26rem);  /* stays in the lower part of a full-screen hero */
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+
+.scene__ridge--far  { fill: var(--scene-ridge-far); }
+.scene__ridge--mid  { fill: var(--scene-ridge-mid); opacity: 0.75; }
+.scene__ridge--near { fill: var(--scene-ridge-near); opacity: 0.55; }
+
+/* Sea: sunset glow on the horizon over streaked water -------------------- */
+
+.scene--sea {
+    --horizon: 66%;
+
+    background:
+        radial-gradient(ellipse 18% 9% at 30% var(--horizon), var(--scene-sun), transparent 75%),
+        radial-gradient(ellipse 70% 28% at 50% var(--horizon), var(--scene-glow), transparent 72%),
+        linear-gradient(180deg, transparent 25%, var(--scene-glow-soft) calc(var(--horizon) - 6%), transparent var(--horizon));
+}
+
+/* In the page hero the horizon sits at the top of the bottom padding, so it is
+   always just below the text, however tall the text wraps */
+.page-hero .scene--sea {
+    --horizon: calc(100% - var(--page-hero-pad) + 0.75rem);
+}
+
+.scene__water {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--horizon);
+    bottom: 0;
+    background:
+        repeating-linear-gradient(180deg, var(--scene-water-line) 0 1px, transparent 1px 5px),
+        linear-gradient(180deg, var(--scene-water) 0%, transparent 100%);
+    filter: blur(0.6px);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+}
+
+/* Sun glint on the water, under the glow */
+.scene__water::before {
+    content: "";
+    position: absolute;
+    left: 30%;
+    top: 0;
+    width: 16%;
+    height: 40%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse 50% 60% at 50% 0%, var(--scene-sun), transparent 70%);
+    opacity: 0.7;
+}
+
+/* ==========================================================================
+   Sections: separated by a thin rule inside the container
+   ========================================================================== */
+
+.page-section__inner {
+    padding-block: clamp(3rem, 7vw, 5rem);
+    border-top: 1px solid var(--color-line);
+}
+
+.section-intro {
+    max-width: 48rem;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.875rem, 1.35rem + 1.8vw, 2.625rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.section-intro__sub {
+    margin-top: var(--space-3);
+    font-size: var(--fs-md);
+    color: var(--color-text-body);
+}
+
+/* Small red label with a leading rule ("MODEL A", "WHO WE ARE") */
+.kicker {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.kicker::before {
+    content: "";
+    flex: 0 0 1.5rem;
+    height: 1px;
+    background: var(--color-accent);
+}
+
+/* ==========================================================================
+   Split layout: heading block left, body copy right (stacks on mobile)
+   ========================================================================== */
+
+.split {
+    display: grid;
+    gap: var(--space-6);
+}
+
+.split__heading {
+    font-family: var(--font-serif);
+    font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.125rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.split__heading-line {
+    display: block;
+}
+
+.split__body > * + * {
+    margin-top: var(--space-4);
+}
+
+.split__body p {
+    font-size: var(--fs-base);
+    line-height: 1.7;
+    color: var(--color-text-body);
+}
+
+.split__body .split__emphasis {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* ==========================================================================
+   Alliances: partnership model rows
+   ========================================================================== */
+
+.models {
+    margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.model {
+    padding-block: clamp(2rem, 5vw, 2.75rem);
+    border-top: 1px solid var(--color-line);
+}
+
+.model__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 1.15rem + 1.1vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.model__tagline {
+    margin-top: var(--space-3);
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-accent-strong);
+}
+
+.model__intro {
+    font-size: var(--fs-base);
+    line-height: 1.65;
+    color: var(--color-text);
+}
+
+/* Red diamond bullets */
+.bullet-list {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+}
+
+.bullet-list li {
+    position: relative;
+    padding-left: 1.125rem;
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--color-text-body);
+}
+
+.bullet-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 0.375rem;
+    height: 0.375rem;
+    background: var(--color-accent);
+    transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   About: "What makes us different" values grid
+   ========================================================================== */
+
+.values {
+    display: grid;
+    gap: var(--space-7);
+    margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.value {
+    text-align: center;
+}
+
+.value::before {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 2px;
+    margin: 0 auto var(--space-5);
+    background: var(--color-accent);
+}
+
+.value__title {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-text);
+}
+
+.value__text {
+    max-width: 17rem;
+    margin: var(--space-3) auto 0;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--color-text-body);
+}
+
+/* ==========================================================================
+   CTA band: centred heading + buttons over scenery
+   ========================================================================== */
+
+.cta-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    text-align: center;
+}
+
+.cta-band__inner {
+    padding-block: clamp(3rem, 7vw, 4.5rem) clamp(7rem, 16vw, 10rem);
+    border-top: 1px solid var(--color-line);
+}
+
+.cta-band__sub {
+    margin-top: var(--space-3);
+    font-size: var(--fs-md);
+    color: var(--color-text-body);
+}
+
+.cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+}
+
+.cta-band .scene--mountains .scene__ridges {
+    height: 55%;
+}
+
+.cta-band .scene--sea {
+    --horizon: 72%;
+}
+
+/* ==========================================================================
+   Buttons used on inner pages
+   ========================================================================== */
+
+.btn--md {
+    padding: 0.875rem 1.625rem;
+    font-size: 0.9375rem;
+}
+
+/* Outline button: red border + text on the page background */
+.btn--outline {
+    color: var(--color-accent-strong);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.btn--outline:hover {
+    transform: translateY(-1px);
+    background: var(--color-accent-soft);
+}

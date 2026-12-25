@@ -50,6 +50,27 @@
     position: relative;
 }
 
+/* Eyebrow above the headline: short red rule + letter-spaced label */
+.hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: clamp(0.75rem, 2vh, 1.5rem);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.hero__eyebrow::before {
+    content: "";
+    flex: 0 0 clamp(2rem, 4vw, 2.75rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent));
+}
+
 .hero__title {
     font-family: var(--font-serif);
     font-size: var(--fs-h1);
@@ -78,47 +99,20 @@
     margin-top: clamp(1.5rem, 4vh, 2.5rem);
 }
 
-/* Decorative star --------------------------------------------------------
-   Sits to the right of the CTA, vertically centred on the button row.
-   Hover: the wrapper zooms (smooth in and out), the image wobbles. */
+/* Decorative star: positioning only (look + hover live in .sparkle, base.css).
+   Sits to the right of the CTA, vertically centred on the button row. */
 
 .hero__star {
-    --star-size: 3.5rem;
+    --star-size: 2rem;   /* smallest phones; grows at 350px, 640px, 900px, 1100px */
 
     position: absolute;
-    right: clamp(0.5rem, 8%, 5rem);
+    right: 0;
     bottom: calc(1.75rem - var(--star-size) / 2);   /* 1.75rem = half the CTA height */
-    width: var(--star-size);
-    aspect-ratio: 1;
-    filter: drop-shadow(0 0 0.75rem rgba(200, 32, 58, 0.35));
-    transition:
-        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-        filter 0.5s ease;
 }
 
-.hero__star-img {
-    width: 100%;
-    height: 100%;
-    user-select: none;
-    -webkit-user-drag: none;
-}
-
-.hero__star:hover {
-    transform: scale(1.18);
-    filter: drop-shadow(0 0 1.25rem rgba(200, 32, 58, 0.55));
-}
-
-.hero__star:hover .hero__star-img {
-    animation: star-wobble 0.9s ease-in-out;
-}
-
-@keyframes star-wobble {
-    0%   { transform: rotate(0deg); }
-    20%  { transform: rotate(-10deg); }
-    40%  { transform: rotate(7deg); }
-    60%  { transform: rotate(-4deg); }
-    80%  { transform: rotate(2deg); }
-    100% { transform: rotate(0deg); }
+/* Smallest phones: slightly narrower CTA so the star fits beside it */
+.hero__actions .btn--lg {
+    padding-inline: 1rem;
 }
 
 /* Right panel ------------------------------------------------------------ */
@@ -197,18 +191,6 @@
 
 .hero-card__link:focus-visible {
     border-radius: var(--radius-md);
-}
-
-.hero-card__number {
-    display: none;   /* shown from 640px up */
-    position: absolute;
-    top: var(--space-4);
-    right: var(--space-5);
-    font-family: var(--font-serif);
-    font-size: 1.75rem;
-    line-height: 1;
-    color: var(--color-text-faint);
-    user-select: none;
 }
 
 /* Heading row: [icon] [sentence heading] [arrow] */

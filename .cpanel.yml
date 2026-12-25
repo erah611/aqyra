@@ -17,4 +17,5 @@ deployment:
     # Remove files left over from the old PHP version of the testing copy.
     # Deliberately hard-coded to the testing folder, so it can never touch the domain root.
     - /bin/rm -rf $HOME/aqyra.com/testing/includes $HOME/aqyra.com/testing/index.php
-    - /bin/cp -R index.html .htaccess assets $DEPLOYPATH
+    # Every page must be listed here, or it will not be deployed.
+    - /bin/cp -R index.html about.html alliances.html .htaccess assets $DEPLOYPATH

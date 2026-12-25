@@ -72,7 +72,9 @@ Then open <http://localhost:8000>.
 
 ```text
 aqyra/
-├── index.html                 # Homepage: complete page (head, header, sections, footer)
+├── index.html                 # Homepage: complete page (head, header, sections, full footer)
+├── about.html                 # About Us page
+├── alliances.html             # Alliances page
 ├── .htaccess                  # Apache config: caching, compression, security, testing noindex
 ├── .cpanel.yml                # cPanel Git deployment: which files go to the web folder
 ├── .gitignore
@@ -86,13 +88,14 @@ aqyra/
 │   │   ├── base.css           # Fonts, non-colour tokens, reset, typography, buttons
 │   │   ├── layout.css         # Header, navigation, theme toggle, footer
 │   │   ├── home.css           # Homepage sections (mobile-first base styles)
+│   │   ├── pages.css          # Inner-page components (About Us, Alliances, future pages)
 │   │   └── responsive.css     # All min-width breakpoints
 │   ├── js/
 │   │   └── main.js            # Theme toggle, mobile menu, footer year
 │   ├── fonts/                 # Self-hosted woff2 (Inter, Source Serif 4)
 │   └── images/
 │       ├── logos/             # Web-optimized logos actually used by the site
-│       └── star-sparkle.png   # Hero decorative star (320×320, transparent)
+│       └── star-sparkle.png   # Decorative star used in the hero of every page (320×320, transparent)
 │
 └── images/                    # Source material, NOT needed on the server
     ├── home-page-design.png   # Homepage design reference
@@ -108,7 +111,20 @@ aqyra/
 | `SITE HEADER (shared)` | Logo, navigation, theme toggle, mobile menu button |
 | `SECTION 1: HERO` | Headline, statement, "Let's Connect" button, the three cards |
 | `SECTION 2: HOW AQYRA WORKS` | Section heading, statement, the three steps |
-| `SITE FOOTER (shared)` | Divider, logo, copyright, script tag |
+| `SITE FOOTER (shared)` | Divider, logo, footer links, "Connect with us" social links, copyright + legal links, script tag |
+
+### Inner pages: `about.html` and `alliances.html`
+
+Both use the same header and the same footer as the homepage, but load `pages.css` instead of `home.css`. **Every page has an identical header and footer**: copy any change to every `.html` file.
+
+The page hero (`.page-hero`) fills the screen below the header and centres its text vertically, just like the homepage hero. It uses `min-height: calc(100svh - var(--header-h))` with equal top and bottom padding (`--page-hero-pad`). The sea horizon sits at the top of the bottom padding, so it's always below the text.
+
+| Page | Sections (in order) |
+| --- | --- |
+| `about.html` | `PAGE HERO` (sea scene + star) · `WHO WE ARE` · `WHAT MAKES US DIFFERENT` (4 values) · `WHAT DRIVES US` · `CTA` (sea scene) |
+| `alliances.html` | `PAGE HERO` (mountain scene + star) · `THREE MODELS` (Model A, B, C) · `CTA` (mountain scene, two buttons) |
+
+The current page's link carries `aria-current="page"`, which shows it in red, in both the header and the footer.
 
 ## Editing content
 
@@ -119,10 +135,15 @@ All content lives directly in `index.html`:
 | Page title and meta description | `<title>` and `<meta name="description">` in `<head>` |
 | Navigation links | `<ul class="site-nav__list">` in the site header |
 | "Let's Connect" link targets | The `href="#"` on the nav button, the hero button and each `hero-card__link` |
-| Hero headline, statement, button | `SECTION 1: HERO` |
-| Hero cards (number, icon, heading, description) | `<li class="hero-card">` items in `SECTION 1: HERO`: heading in `hero-card__title-text`, description in `hero-card__text` |
+| Hero eyebrow, headline, statement, button ("Start a conversation →") | `SECTION 1: HERO`. The eyebrow is `<p class="hero__eyebrow">` above the `<h1>`. |
+| Hero cards (icon, heading, description) | `<li class="hero-card">` items in `SECTION 1: HERO`: heading in `hero-card__title-text`, description in `hero-card__text` |
 | "How AQYRA Works" statement and steps | `SECTION 2: HOW AQYRA WORKS` (`<li class="step">` items) |
-| Footer copyright | `SITE FOOTER`. The year updates itself through `main.js`. |
+| Footer links | `<ul class="footer-nav__list">` in `SITE FOOTER`. These are the same links as the header navigation; keep the two in sync. |
+| About Us / Alliances text | Directly in `about.html` / `alliances.html`, under the section comment markers. Red phrases in headings are wrapped in `<span class="heading-accent">`. |
+| Alliances models | `<article class="model">` items in `THREE MODELS`: kicker, title, tagline, intro and `bullet-list` |
+| About values | `<li class="value">` items in `WHAT MAKES US DIFFERENT` |
+| Social media links | `<ul class="footer-social__list">` in `SITE FOOTER`. Replace each `href="#"` with the profile URL. For an external link, add `target="_blank" rel="noopener"`. |
+| Footer copyright, Disclaimer, Privacy Policy | `site-footer__bottom` in `SITE FOOTER`. The year updates itself through `main.js`. |
 
 **Tips:**
 
@@ -132,9 +153,9 @@ All content lives directly in `index.html`:
 
 ## Cache-busting versions
 
-`index.html` loads CSS, JavaScript and logo files with a version string, e.g. `assets/css/home.css?v=0.2.1`. Browsers cache these files (see `.htaccess`), so:
+Every HTML page loads CSS, JavaScript and image files with a version string, e.g. `assets/css/home.css?v=0.3.0`. Browsers cache these files (see `.htaccess`), so:
 
-> **Whenever you change a CSS, JS or logo file, bump the `?v=` version in `index.html`** (search and replace, e.g. `?v=0.2.1` → `?v=0.2.2`). Otherwise returning visitors may see the old file for up to a week.
+> **Whenever you change a CSS, JS or image file, bump the `?v=` version in every `.html` file** (search and replace across all pages, e.g. `?v=0.3.0` → `?v=0.3.1`). Otherwise returning visitors may see the old file for up to a week.
 
 - Use the same version on every asset, and keep it in step with the release number in `CHANGELOG.md`.
 - Font files have **no** version string, on purpose. Their `<link rel="preload">` URL must match the `@font-face` URL in `base.css` exactly, or the browser downloads each font twice.
@@ -148,9 +169,10 @@ Stylesheets load in this order (see `<head>` in `index.html`):
    - `@font-face`
    - non-colour tokens (type scale, spacing, radii, easing)
    - reset and base typography
-   - shared components: `.btn`, `.icon-button`, `.eyebrow`, `.divider`, `.text-accent`
-3. **`layout.css`**: site header, nav, theme toggle, mobile menu, footer.
-4. **`home.css`**: homepage sections, written mobile-first.
+   - shared components: `.btn` (add an arrow after the label with `<svg class="btn__arrow">`, as on the hero button), `.icon-button`, `.eyebrow`, `.divider`, `.text-accent`, `.sparkle` (the decorative star)
+3. **`layout.css`**: site header, nav (including the current-page state), theme toggle, mobile menu, footer.
+4. **`home.css`** (homepage only) or **`pages.css`** (inner pages): page sections, written mobile-first.
+   - `pages.css` holds reusable inner-page pieces: `.page-hero`, `.scene` backgrounds, `.section-title`, `.kicker`, `.split` (heading left, text right), `.model`, `.bullet-list`, `.values`, `.cta-band`, `.btn--outline`.
 5. **`responsive.css`**: every `@media (min-width: …)` rule, grouped by breakpoint.
 
 **Rules of thumb:**
@@ -196,8 +218,8 @@ localStorage.removeItem('aqyra-theme');
 | Breakpoint | Layout changes |
 | --- | --- |
 | **< 640px** (phones) | Compact header with a menu button. Hero text first, then cards stacked on a vertical timeline. Steps as a vertical timeline. The hero fills at least the full screen; the cards continue below it (see [Full-screen hero](#full-screen-hero)). |
-| **≥ 640px** | Wider gutters, larger lead text, card numbers (01/02/03) shown. |
-| **≥ 900px** | Two-column hero (copy left, cards right), so landscape tablets fit on one screen. "How AQYRA Works" becomes a 3-column horizontal timeline. |
+| **≥ 640px** | Wider gutters, larger lead text, roomier card padding. |
+| **≥ 900px** | Two-column hero (copy left, cards right), so landscape tablets fit on one screen. "How AQYRA Works" becomes a 3-column horizontal timeline. Inner pages: `.split` sections go side by side (2 : 3, with a dividing line on the Alliances models), values become 4 columns, and the page-hero star moves to the right of the text. |
 | **≥ 1100px** | Desktop pill navigation (menu button hidden). Wider card column. |
 | **≥ 1280px** | Widest gutters and hero card column. |
 
@@ -218,7 +240,10 @@ The header and hero together fill exactly one screen height on desktops, laptops
 
 A decorative star (`assets/images/star-sparkle.png`) sits to the right of the "Let's Connect" button, vertically centred on the button row (`.hero__star` in `home.css`).
 
-- **Size:** `--star-size` is 3.5rem on phones, 4.5rem from 640px, 5rem from 900px and 5.5rem from 1100px.
+The star's look and hover animation live in the shared `.sparkle` component in `base.css`, so every page uses the same star. Each placement only sets its position and `--star-size`: `.hero__star` on the homepage, and `.page-hero__star` on inner pages (centred below the lead on phones, 2.75rem; to the right of the text from 900px, 3.5rem).
+
+- **Size:** `--star-size` is 2rem below 350px, 2.45rem on other phones, 3.15rem from 640px, 3.5rem from 900px and 3.85rem from 1100px. These are 30% smaller than the first version.
+- **Small phones:** below 400px the star moves to the right edge and the button's side padding shrinks a little, so the star never touches the wider "Start a conversation →" button (rules at 350px and 400px in `responsive.css`).
 - **Hover:** the wrapper zooms to 118% with a soft spring and its glow strengthens. The image wobbles once (`@keyframes star-wobble`, 0.9s) and eases back when the mouse leaves.
 - **Accessibility:** it's purely decorative (`aria-hidden="true"`, empty `alt`). The animation is effectively disabled for visitors who prefer reduced motion.
 - **Updating the artwork:** the source is `images/Crimson Glossy Star Sparkle.png`. The web copy is a 960×960 crop around the star, scaled to 320×320 with transparency kept. Bump the `?v=` version after replacing it.
@@ -269,11 +294,12 @@ The `-solid` logo files include a background colour and are not used on the site
 
 Pages are separate HTML files. The header and footer are **copied into each page**, since there are no server-side includes.
 
-1. Copy `index.html` to the new page, e.g. `about.html`, in the project root.
+1. Copy an existing **inner page** (`about.html` or `alliances.html`) to the new page, e.g. `careers.html`, in the project root. It already links `pages.css`.
 2. Update `<title>` and `<meta name="description">`.
-3. Replace everything inside `<main id="main">…</main>` with the new page's content. Keep the `SITE HEADER` and `SITE FOOTER` blocks unchanged.
-4. Put page-specific styles in a new stylesheet (e.g. `assets/css/about.css`) and link it only on that page. Breakpoint rules for the page go in `responsive.css`.
-5. Update the navigation link (e.g. `href="about.html"`) in the header of **every** page.
+3. Replace everything inside `<main id="main">…</main>` with the new page's content. Reuse the `pages.css` components (`page-hero`, `split`, `values`, `cta-band`…) before writing new CSS. Keep the `SITE HEADER` and `SITE FOOTER` blocks unchanged.
+4. Move `aria-current="page"` to the new page's link, in both the header and the footer.
+5. Update the link (e.g. `href="careers.html"`) in the header **and** the footer of **every** page.
+6. **Add the file to the `cp` line in `.cpanel.yml`**, or it won't be deployed.
 
 > **Keep shared blocks identical.** Any change to the header or footer (a nav link, the logo, the CTA) must be repeated in every HTML file. Search all `.html` files for the old text to make sure none are missed.
 >
@@ -333,7 +359,7 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 ### Option B: Manual upload (File Manager)
 
 1. On GitHub, click **Code → Download ZIP** and extract it on your computer.
-2. Make a ZIP containing only `index.html`, `.htaccess` and `assets/`. Make sure `.htaccess` is included, since hidden files are easy to miss.
+2. Make a ZIP containing only the `.html` pages (`index.html`, `about.html`, `alliances.html`), `.htaccess` and `assets/`. Make sure `.htaccess` is included, since hidden files are easy to miss.
 3. In cPanel **File Manager**, create `aqyra.com/testing/`, upload the ZIP into it, then right-click it, choose **Extract**, and delete the ZIP.
 4. If you can't see `.htaccess`, open **Settings** and turn on **Show Hidden Files (dotfiles)**.
 5. If the folder still has `index.php` or `includes/` from the old PHP version, delete them.
@@ -377,11 +403,13 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 
 ## Known placeholders / to do
 
-- [ ] All navigation links, the "Let's Connect" buttons and the hero cards point to `#`. Update the `href`s in `index.html` once the pages exist.
+- [ ] Navigation links other than About Us and Alliances, the "Let's Connect" buttons, "Request Our Partner Agreement", the hero cards, most footer links and the Disclaimer / Privacy Policy links point to `#`. Update the `href`s in every page once the targets exist.
+- [ ] The About Us (sea) and Alliances (mountain) backgrounds are CSS/SVG drawings standing in for photos. To use photos, replace the `scene` element in each hero and CTA with an image and keep text contrast in both themes.
+- [ ] Social media links (LinkedIn, Instagram, Facebook, X) point to `#`. Add the real profile URLs.
 - [ ] No favicon yet.
-- [ ] The footer is minimal (logo + copyright). The full footer from the design is not built yet.
 - [ ] Go live at the domain root: see [Going live on aqyra.com](#going-live-on-aqyracom).
-- [ ] Other pages: About Us, Solutions, Global Talent, Alliances, Careers, Contact.
+- [x] About Us and Alliances pages.
+- [ ] Other pages: Solutions, Global Talent, Careers, Contact.
 
 ## Changelog
 

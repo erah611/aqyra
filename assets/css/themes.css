@@ -43,6 +43,16 @@
 
     /* Focus */
     --color-focus: #b81d33;
+
+    /* Scenic backgrounds (inner-page heroes + CTA bands, see pages.css) */
+    --scene-glow: rgba(250, 200, 165, 0.55);
+    --scene-glow-soft: rgba(250, 214, 190, 0.35);
+    --scene-sun: rgba(255, 236, 205, 0.95);
+    --scene-ridge-far: #dde1e9;
+    --scene-ridge-mid: #c9d0dc;
+    --scene-ridge-near: #b5bfcf;
+    --scene-water: #c3ccda;
+    --scene-water-line: rgba(255, 255, 255, 0.55);
 }
 
 [data-theme="dark"] {
@@ -78,4 +88,13 @@
     --shadow-step: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 10px 24px -12px rgba(0, 0, 0, 0.7);
 
     --color-focus: #ef5468;
+
+    --scene-glow: rgba(190, 92, 70, 0.22);
+    --scene-glow-soft: rgba(170, 85, 70, 0.14);
+    --scene-sun: rgba(240, 150, 110, 0.55);
+    --scene-ridge-far: #1a1e26;
+    --scene-ridge-mid: #20252f;
+    --scene-ridge-near: #272d39;
+    --scene-water: #1d222c;
+    --scene-water-line: rgba(255, 255, 255, 0.06);
 }

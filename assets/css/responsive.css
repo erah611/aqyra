@@ -6,6 +6,30 @@
      1280px  desktops
    ========================================================================== */
 
+/* ---------- ≥ 350px / ≥ 400px: hero CTA + star on small phones ---------- */
+/* The hero button ("Start a conversation →") and the star share one row;
+   these steps keep them apart on the narrowest screens. */
+
+@media (min-width: 350px) {
+    .hero__star {
+        --star-size: 2.45rem;
+    }
+
+    .hero__actions .btn--lg {
+        padding-inline: 1.75rem;
+    }
+}
+
+@media (min-width: 400px) {
+    .hero__star {
+        right: clamp(0.5rem, 8%, 5rem);
+    }
+
+    .hero__actions .btn--lg {
+        padding-inline: 2.25rem;
+    }
+}
+
 /* ---------- ≥ 640px ------------------------------------------------------ */
 
 @media (min-width: 640px) {
@@ -31,11 +55,11 @@
 
     /* Single-column tablets: tighter gap between the copy and the cards */
     .hero__inner {
-        gap: clamp(1.5rem, 3.5vh, 3rem);
+        gap: clamp(1.25rem, 2.5vh, 3rem);
     }
 
     .hero__star {
-        --star-size: 4.5rem;
+        --star-size: 3.15rem;
     }
 
     .hero__lead {
@@ -51,19 +75,26 @@
     }
 
     .hero-card__link {
-        padding: var(--hero-card-pad-y) 4.75rem var(--hero-card-pad-y) var(--space-6);
+        padding: var(--hero-card-pad-y) var(--space-6);
     }
 
-    .hero-card__number {
-        display: block;
-        top: 50%;
-        right: var(--space-5);
-        font-size: 3rem;
-        transform: translateY(-50%);
-    }
 
     .how {
         padding-block: var(--space-10) var(--space-9);
+    }
+
+    .footer-social__list {
+        column-gap: var(--space-5);
+    }
+
+    /* Inner pages */
+    .values {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--space-6);
+    }
+
+    .page-hero__lead {
+        font-size: var(--fs-lg);
     }
 }
 
@@ -101,7 +132,7 @@
     }
 
     .hero__star {
-        --star-size: 5rem;
+        --star-size: 3.5rem;
     }
 
     .steps {
@@ -158,6 +189,41 @@
 
     .step__text {
         margin-inline: auto;
+    }
+
+    /* Inner pages: side-by-side splits with a vertical divider */
+    .split {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        column-gap: clamp(3rem, 6vw, 5rem);
+    }
+
+    .split--divided .split__body {
+        padding-left: clamp(2rem, 3.5vw, 2.5rem);
+        border-left: 1px solid var(--color-line);
+    }
+
+    .values {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        column-gap: 0;
+    }
+
+    .value {
+        padding-inline: var(--space-5);
+    }
+
+    .value + .value {
+        border-left: 1px solid var(--color-line);
+    }
+
+    /* Star sits to the right of the centred hero copy */
+    .page-hero__star {
+        --star-size: 3.5rem;
+
+        position: absolute;
+        top: 50%;
+        right: clamp(0rem, 4vw, 4rem);
+        margin: 0;
+        translate: 0 -50%;   /* separate from transform, so the hover zoom still works */
     }
 }
 
@@ -233,7 +299,7 @@
     }
 
     .hero__star {
-        --star-size: 5.5rem;
+        --star-size: 3.85rem;
     }
 
     .how {
