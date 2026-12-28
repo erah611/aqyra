@@ -185,6 +185,7 @@
 .hero-card__link {
     position: relative;
     display: block;
+    container-type: inline-size;   /* lets the heading size itself to the card (responsive.css) */
     overflow: hidden;
     padding: var(--hero-card-pad-y) var(--space-5);
     border: 1px solid var(--color-border);
@@ -213,24 +214,25 @@
     column-gap: var(--card-icon-gap);
     align-items: start;
     font-family: var(--font-sans);
-    font-size: var(--hero-card-title-size);
+    font-size: calc(var(--hero-card-title-size) * 0.8);   /* 20% smaller: uppercase headings */
     font-weight: 600;
     line-height: 1.4;
-    letter-spacing: -0.005em;
-    color: var(--color-text);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;    /* written in sentence case in the HTML */
+    color: var(--color-accent);   /* card headings in brand red */
 }
 
 .hero-card__icon {
     width: var(--card-icon-size);
     height: var(--card-icon-size);
-    margin-top: 0.1875rem;   /* centre on the first line of the heading */
+    margin-top: calc((1.4em - var(--card-icon-size)) / 2);   /* centre on the first line of the heading */
     color: var(--color-accent);
 }
 
 .hero-card__arrow {
     width: 0.875rem;
     height: 0.875rem;
-    margin-top: 0.3125rem;
+    margin-top: calc((1.4em - 0.875rem) / 2);   /* centre on the first line */
     color: var(--color-accent);
     transition: transform var(--duration) var(--ease);
 }

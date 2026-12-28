@@ -7,6 +7,28 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-28
+
+### Added
+- **About Us hero: alpine sunrise landscape,** replacing the sea scene in the hero (the closing CTA keeps the sea). It's an inline SVG in the site palette:
+  - a warm peach sunrise glow behind pale, snow-capped distant peaks
+  - sunlit mid-range peaks, a mist band, rolling hills and a pine-tree line
+  - its own dark-mode colours (new `--alp-*` tokens)
+  - stays in proportion and anchored to the bottom on every screen
+  - the distant peaks are pale enough to keep the text readable
+
+### Changed
+- **Alliances mountain ridges are clearer:** stronger colours, full opacity (they were 55–75%), a light crest line on each ridge and a shorter fade at the bottom, so the layers read as distinct waves instead of a blur. New `--scene-ridge-crest` token for both themes.
+- **Hero card headings restyled:** "Running a business comes with tough calls.", "You see what's next. Making it happen is the hard part." and "A clear path forward."
+  - brand red (`--color-accent`), the same red as the card icons and arrows: #b81d33 in light, #ef5468 in dark
+  - shown in capitals with slight letter-spacing, via CSS (`text-transform: uppercase`); the HTML keeps sentence case
+  - 20% smaller than before, with the icon and arrow re-centred on the first line
+  - **on one line** from 640px (tablets and desktops). The card column is wider: 33rem from 900px and 36rem from 1100px (it was 26 / 28 / 30.5rem). If a card is still too narrow for its longest heading, the heading size steps down just enough to fit, never below 12px. It's measured with a CSS container query on each card. On phones the headings still wrap, since one line would need unreadably small text.
+  - between about 900px and 1000px wide, the wider cards leave no room for the star beside the "Start a conversation" button, so the star is hidden there (a container query on the button row)
+  - the card descriptions are unchanged
+- Single-column tablets (640–899px) have slightly tighter card spacing. With the smaller headings, the whole hero now fits one screen at every tested tablet and desktop size, including 640×900, which didn't fit before.
+- Asset version bumped to `?v=0.3.4`.
+
 ## [0.3.3] - 2026-12-25
 
 ### Added

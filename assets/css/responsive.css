@@ -49,8 +49,8 @@
 
         /* Single-column tablets stack copy + cards, so the cards are tighter
            here; the normal values return at 900px (two-column layout). */
-        --hero-card-gap: clamp(0.625rem, 1.2vh, 1rem);
-        --hero-card-pad-y: clamp(0.875rem, 1.6vh, 1.25rem);
+        --hero-card-gap: clamp(0.5rem, 0.9vh, 1rem);
+        --hero-card-pad-y: clamp(0.75rem, 1.1vh, 1.25rem);
     }
 
     /* The copy no longer fills the screen on its own: the whole hero does */
@@ -61,7 +61,7 @@
 
     /* Single-column tablets: tighter gap between the copy and the cards */
     .hero__inner {
-        gap: clamp(1.25rem, 2.5vh, 3rem);
+        gap: clamp(1rem, 2vh, 3rem);
     }
 
     .hero__star {
@@ -82,6 +82,20 @@
 
     .hero-card__link {
         padding: var(--hero-card-pad-y) var(--space-6);
+    }
+
+    /* Card headings on ONE line from 640px. Normally 80% of the title size;
+       if a card is too narrow for its longest heading (about 32.5em of
+       uppercase text), the size steps down just enough to fit.
+       100cqi = card content width; 3.75rem = icon + arrow + their gaps.
+       Phones keep wrapping: one line would need unreadably small text. */
+    .hero-card__title {
+        letter-spacing: 0.01em;
+        font-size: min(calc(var(--hero-card-title-size) * 0.8), calc((100cqi - 3.75rem) / 32.5));
+    }
+
+    .hero-card__title-text {
+        white-space: nowrap;
     }
 
 
@@ -124,13 +138,24 @@
     }
 
     .hero__inner {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 33rem);   /* wide enough for one-line card headings */
         align-items: center;
         column-gap: clamp(2.5rem, 5vw, 6.5rem);
     }
 
     .hero__panel {
         max-width: none;
+    }
+
+    .hero-card__link {
+        padding-inline: 1.25rem;   /* a little more room for one-line headings */
+    }
+
+    /* With the wider card column, the copy column can be too narrow for the
+       CTA and the star side by side (roughly 900–1000px). The button row is a
+       size container, so the star hides only when it would touch the button. */
+    .hero__actions {
+        container-type: inline-size;
     }
 
     .hero__lead {
@@ -235,6 +260,14 @@
 
 /* ---------- ≥ 1100px: desktop navigation ------------------------------- */
 
+/* Star hidden when the button row is narrower than button + star (only
+   reachable from 900px, where .hero__actions becomes a container) */
+@container (max-width: 23rem) {
+    .hero__star {
+        display: none;
+    }
+}
+
 @media (min-width: 1100px) {
     :root {
         --fs-h1: clamp(2.75rem, min(0.9rem + 3.4vw, 9vh), 4rem);
@@ -296,7 +329,7 @@
     }
 
     .hero__inner {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
         column-gap: clamp(3rem, 6vw, 6.5rem);
     }
 
@@ -321,7 +354,7 @@
     }
 
     .hero__inner {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 30.5rem);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
     }
 
     .site-nav__link {

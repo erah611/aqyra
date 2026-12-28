@@ -48,9 +48,20 @@
     --scene-glow: rgba(250, 200, 165, 0.55);
     --scene-glow-soft: rgba(250, 214, 190, 0.35);
     --scene-sun: rgba(255, 236, 205, 0.95);
-    --scene-ridge-far: #dde1e9;
-    --scene-ridge-mid: #c9d0dc;
-    --scene-ridge-near: #b5bfcf;
+    --scene-ridge-far: #d6dce6;
+    --scene-ridge-mid: #c0c9d7;
+    --scene-ridge-near: #a9b5c7;
+    --scene-ridge-crest: rgba(255, 255, 255, 0.8);
+    /* Alpine landscape (About Us hero) */
+    --alp-sun-core: rgba(255, 226, 196, 0.95);
+    --alp-sun-mid: rgba(250, 196, 160, 0.45);
+    --alp-far: #e2e0e9;
+    --alp-snow: #f9f8fb;
+    --alp-mid: #c7cdda;
+    --alp-lit: #d7dce6;
+    --alp-near: #adb7c8;
+    --alp-trees: #8592a8;
+    --alp-mist: rgba(243, 244, 246, 0.85);
     --scene-water: #c3ccda;
     --scene-water-line: rgba(255, 255, 255, 0.55);
 }
@@ -92,9 +103,19 @@
     --scene-glow: rgba(190, 92, 70, 0.22);
     --scene-glow-soft: rgba(170, 85, 70, 0.14);
     --scene-sun: rgba(240, 150, 110, 0.55);
-    --scene-ridge-far: #1a1e26;
-    --scene-ridge-mid: #20252f;
-    --scene-ridge-near: #272d39;
+    --scene-ridge-far: #1a1e27;
+    --scene-ridge-mid: #212733;
+    --scene-ridge-near: #29303e;
+    --scene-ridge-crest: rgba(255, 255, 255, 0.08);
+    --alp-sun-core: rgba(240, 140, 100, 0.55);
+    --alp-sun-mid: rgba(190, 90, 70, 0.2);
+    --alp-far: #1a1e27;
+    --alp-snow: #2a303c;
+    --alp-mid: #212733;
+    --alp-lit: #272e3b;
+    --alp-near: #282f3d;
+    --alp-trees: #13161c;
+    --alp-mist: rgba(13, 14, 17, 0.7);
     --scene-water: #1d222c;
     --scene-water-line: rgba(255, 255, 255, 0.06);
 }

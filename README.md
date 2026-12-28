@@ -115,13 +115,21 @@ aqyra/
 
 ### Inner pages: `about.html` and `alliances.html`
 
+**Scenic backgrounds** (`.scene` in `pages.css`, colours in `themes.css` so both themes work):
+
+| Scene | Used in | What it is |
+| --- | --- | --- |
+| `scene--alpine` | About Us hero | An inline SVG landscape: a warm sunrise glow, pale snow-capped distant peaks, sunlit mid-range peaks, a mist band, rolling hills and a pine-tree line. `preserveAspectRatio="xMidYMax slice"` keeps the shapes in proportion and anchored to the bottom on every screen; the distant peaks are pale so the text stays readable. Colours: the `--alp-*` tokens. |
+| `scene--mountains` | Alliances hero and CTA | Three solid layered ridges with light crest lines (`--scene-ridge-*` tokens). |
+| `scene--sea` | About Us CTA | A sunset glow over streaked water. |
+
 Both use the same header and the same footer as the homepage, but load `pages.css` instead of `home.css`. **Every page has an identical header and footer**: copy any change to every `.html` file.
 
 The page hero (`.page-hero`) fills the screen below the header and centres its text vertically, just like the homepage hero. It uses `min-height: calc(100svh - var(--header-h))` with equal top and bottom padding (`--page-hero-pad`). The sea horizon sits at the top of the bottom padding, so it's always below the text.
 
 | Page | Sections (in order) |
 | --- | --- |
-| `about.html` | `PAGE HERO` (sea scene + star) · `WHO WE ARE` · `WHAT MAKES US DIFFERENT` (4 values) · `WHAT DRIVES US` · `CTA` (sea scene) |
+| `about.html` | `PAGE HERO` (alpine sunrise scene + star) · `WHO WE ARE` · `WHAT MAKES US DIFFERENT` (4 values) · `WHAT DRIVES US` · `CTA` (sea scene) |
 | `alliances.html` | `PAGE HERO` (mountain scene + star) · `THREE MODELS` (Model A, B, C) · `CTA` (mountain scene, two buttons) |
 
 The current page's link carries `aria-current="page"`, which shows it in red, in both the header and the footer.
@@ -136,7 +144,7 @@ All content lives directly in `index.html`:
 | Navigation links | `<ul class="site-nav__list">` in the site header |
 | "Let's Connect" link targets | The `href="#"` on the nav button, the hero button and each `hero-card__link` |
 | Hero eyebrow, headline, statement, button ("Start a conversation →") | `SECTION 1: HERO`. The eyebrow is `<p class="hero__eyebrow">` above the `<h1>`. |
-| Hero cards (icon, heading, description) | `<li class="hero-card">` items in `SECTION 1: HERO`: heading in `hero-card__title-text`, description in `hero-card__text` |
+| Hero cards (icon, heading, description) | `<li class="hero-card">` items in `SECTION 1: HERO`: heading in `hero-card__title-text` (shown in red capitals at 80% of `--hero-card-title-size`, on one line from 640px), description in `hero-card__text` |
 | "How AQYRA Works" statement and steps | `SECTION 2: HOW AQYRA WORKS` (`<li class="step">` items) |
 | Footer links | `<ul class="footer-nav__list">` in `SITE FOOTER`. These are the same links as the header navigation; keep the two in sync. |
 | About Us / Alliances text | Directly in `about.html` / `alliances.html`, under the section comment markers. Red phrases in headings are wrapped in `<span class="heading-accent">`. |
@@ -147,7 +155,7 @@ All content lives directly in `index.html`:
 
 **Tips:**
 
-- Small labels (eyebrows, step titles) are written in normal case. CSS (`text-transform: uppercase`) turns them into letter-spaced capitals, so keep the source text readable. Hero card headings are shown in sentence case, exactly as written.
+- Small labels (eyebrows, step titles) are written in normal case. CSS (`text-transform: uppercase`) turns them into letter-spaced capitals, so keep the source text readable. Hero card headings are written in sentence case but shown in red capitals (CSS `text-transform: uppercase`).
 - Escape special characters in content: `&amp;` for `&`, `&lt;` for `<`. Apostrophes (`'`) are fine as they are.
 - Icons are inline SVGs. To change a card icon, replace its `<svg class="icon hero-card__icon">` element and keep the class names. All icons use a 24×24 `viewBox` with `stroke="currentColor"`, so they take on the text colour in both themes.
 
@@ -236,7 +244,7 @@ localStorage.removeItem('aqyra-theme');
 | **< 640px** (phones) | Compact header with a menu button. The hero copy (eyebrow → "Start a conversation") fills exactly the first screen; the cards follow below on a vertical timeline (see [Full-screen hero](#full-screen-hero)). Steps as a vertical timeline. |
 | **≥ 640px** | Wider gutters, larger lead text, roomier card padding. |
 | **≥ 900px** | Two-column hero (copy left, cards right), so landscape tablets fit on one screen. "How AQYRA Works" becomes a 3-column horizontal timeline. Inner pages: `.split` sections go side by side (2 : 3, with a dividing line on the Alliances models), values become 4 columns, and the page-hero star moves to the right of the text. |
-| **≥ 1100px** | Desktop pill navigation (menu button hidden). Wider card column. |
+| **≥ 1100px** | Desktop pill navigation (menu button hidden). Card column 36rem. |
 | **≥ 1280px** | Widest gutters and hero card column. |
 
 The desktop-nav breakpoint (`1100px`) is defined in **two places**: `responsive.css` and `desktopQuery` in `main.js`. Keep them in sync.
@@ -253,6 +261,15 @@ The header and hero together fill exactly one screen height on desktops, laptops
 - **Landscape phones** are too short for even the copy block; the hero grows to fit its content and scrolls. `min-height` (not `height`) is used deliberately, so very short screens scroll instead of clipping.
 - **Keep the bar height in sync.** If the header's content gets taller (e.g. a larger logo or button), update `--header-bar`, or the hero will slightly overflow the screen.
 
+### One-line card headings
+
+From 640px, the three red card headings stay on one line (`white-space: nowrap`).
+
+- The card column is wide enough for the longest heading: 33rem from 900px and 36rem from 1100px.
+- As a safety net, each card is a size container (`container-type: inline-size`), and the heading's font size is `min(80% of --hero-card-title-size, (100cqi - 3.75rem) / 32.5)`. 32.5em is the width of the longest heading in capitals, and 3.75rem covers the icon, the arrow and their gaps. If a card is too narrow, the text shrinks just enough to fit instead of overflowing. In testing it never dropped below 12px.
+- **If you change a heading's text** to something longer than "You see what's next. Making it happen is the hard part.", raise the `32.5` divisor to match, or widen the card column.
+- Phones (below 640px) keep wrapping the headings.
+
 ### Hero star
 
 A decorative star (`assets/images/star-sparkle.png`) sits to the right of the "Start a conversation" button, vertically centred on the button row. It lives inside `.hero__actions` in the HTML and is positioned by `.hero__star` in `home.css`.
@@ -268,6 +285,7 @@ The star's look and hover animation live in the shared `.sparkle` component in `
   - change the speed with `--sparkle-cycle` on `.sparkle`
   - the hover wobble uses `transform`, so it combines with the sparkle without restarting it
   - tested at a steady 60fps
+- **Narrow two-column layouts:** between about 900px and 1000px wide, the star is hidden because it can't fit beside the button. This uses `@container (max-width: 23rem)` on `.hero__actions` in `responsive.css`.
 - **Hover:** the wrapper zooms to 118% with a soft spring and its glow strengthens. The image wobbles once (`@keyframes star-wobble`, 0.9s) and eases back when the mouse leaves.
 - **Accessibility:** it's purely decorative (`aria-hidden="true"`, empty `alt`). The animation is effectively disabled for visitors who prefer reduced motion.
 - **Updating the artwork:** the source is `images/Crimson Glossy Star Sparkle.png`. The web copy is a 960×960 crop around the star, scaled to 320×320 with transparency kept. Bump the `?v=` version after replacing it.
@@ -428,7 +446,7 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 ## Known placeholders / to do
 
 - [ ] Navigation links other than About Us and Alliances, the "Let's Connect" buttons, "Request Our Partner Agreement", the hero cards, most footer links and the Disclaimer / Privacy Policy links point to `#`. Update the `href`s in every page once the targets exist.
-- [ ] The About Us (sea) and Alliances (mountain) backgrounds are CSS/SVG drawings standing in for photos. To use photos, replace the `scene` element in each hero and CTA with an image and keep text contrast in both themes.
+- [ ] The scenic backgrounds are inline SVG/CSS illustrations, not photos: About Us hero (alpine sunrise), About Us CTA (sea), Alliances hero and CTA (mountain ridges). To use photos, replace the `scene` element with an image and keep text contrast in both themes.
 - [ ] Social media links (LinkedIn, Instagram, Facebook, X) point to `#`. Add the real profile URLs.
 - [ ] No favicon yet.
 - [ ] Go live at the domain root: see [Going live on aqyra.com](#going-live-on-aqyracom).

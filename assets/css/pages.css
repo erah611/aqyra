@@ -96,13 +96,52 @@
     bottom: 0;
     width: 100%;
     height: clamp(10rem, 45%, 26rem);  /* stays in the lower part of a full-screen hero */
-    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+/* Solid, clearly separated layers, each with a light crest line */
+.scene__ridges path {
+    stroke: var(--scene-ridge-crest);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;   /* even line despite the stretched viewBox */
 }
 
 .scene__ridge--far  { fill: var(--scene-ridge-far); }
-.scene__ridge--mid  { fill: var(--scene-ridge-mid); opacity: 0.75; }
-.scene__ridge--near { fill: var(--scene-ridge-near); opacity: 0.55; }
+.scene__ridge--mid  { fill: var(--scene-ridge-mid); }
+.scene__ridge--near { fill: var(--scene-ridge-near); }
+
+/* Alpine sunrise (About Us hero): snow-capped peaks, mist, pine line ------ */
+
+.scene--alpine {
+    background:
+        radial-gradient(ellipse 55% 38% at 70% 66%, var(--scene-glow), transparent 70%),
+        linear-gradient(180deg, transparent 28%, var(--scene-glow-soft) 62%, transparent 92%);
+}
+
+.scene__alpine {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 74%;
+    /* soft top (sky) and a short fade into the next section */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%);
+}
+
+.alp-sun-core { stop-color: var(--alp-sun-core); }
+.alp-sun-mid  { stop-color: var(--alp-sun-mid); }
+.alp-sun-edge { stop-color: var(--alp-sun-mid); stop-opacity: 0; }
+.alp-mist-core { stop-color: var(--alp-mist); }
+.alp-mist-edge { stop-color: var(--alp-mist); stop-opacity: 0; }
+.alp-far   { fill: var(--alp-far); }
+.alp-snow  { fill: var(--alp-snow); }
+.alp-snow--mid { opacity: 0.8; }
+.alp-mid   { fill: var(--alp-mid); }
+.alp-lit   { fill: var(--alp-lit); }
+.alp-near  { fill: var(--alp-near); }
+.alp-trees { fill: var(--alp-trees); }
 
 /* Sea: sunset glow on the horizon over streaked water -------------------- */
 
@@ -113,12 +152,6 @@
         radial-gradient(ellipse 18% 9% at 30% var(--horizon), var(--scene-sun), transparent 75%),
         radial-gradient(ellipse 70% 28% at 50% var(--horizon), var(--scene-glow), transparent 72%),
         linear-gradient(180deg, transparent 25%, var(--scene-glow-soft) calc(var(--horizon) - 6%), transparent var(--horizon));
-}
-
-/* In the page hero the horizon sits at the top of the bottom padding, so it is
-   always just below the text, however tall the text wraps */
-.page-hero .scene--sea {
-    --horizon: calc(100% - var(--page-hero-pad) + 0.75rem);
 }
 
 .scene__water {
