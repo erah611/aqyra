@@ -111,37 +111,238 @@
 .scene__ridge--mid  { fill: var(--scene-ridge-mid); }
 .scene__ridge--near { fill: var(--scene-ridge-near); }
 
-/* Alpine sunrise (About Us hero): snow-capped peaks, mist, pine line ------ */
+/* Dawn scenes: the inner-page hero backgrounds ---------------------------
+   One family of crisp vector landscapes at sunrise (About: alpine peaks,
+   Alliances: rolling ridges, Let's Connect: misty range, Careers: pine
+   hills). Each layer fades from its colour into morning mist at its base,
+   so the edges stay crisp while the scene stays faded. A soft veil behind
+   the headline keeps the statement in front. Colours: --dawn-* tokens.
+   Set --sun-x / --sun-y on the scene to match the SVG sun position. */
 
-.scene--alpine {
+.scene--dawn {
+    --sun-x: 70%;
+    --sun-y: 62%;
+
     background:
-        radial-gradient(ellipse 55% 38% at 70% 66%, var(--scene-glow), transparent 70%),
-        linear-gradient(180deg, transparent 28%, var(--scene-glow-soft) 62%, transparent 92%);
+        radial-gradient(ellipse 46% 30% at 50% 46%, var(--dawn-veil), transparent 72%),
+        radial-gradient(ellipse 38% 30% at var(--sun-x) var(--sun-y), var(--dawn-sky), transparent 70%),
+        linear-gradient(180deg, transparent 22%, var(--dawn-sky-soft) 55%, transparent 88%);
 }
 
-.scene__alpine {
+.dawn {
     position: absolute;
     left: 0;
     bottom: 0;
     width: 100%;
-    height: 74%;
-    /* soft top (sky) and a short fade into the next section */
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%);
+    height: clamp(14rem, 60%, 34rem);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%);
 }
 
-.alp-sun-core { stop-color: var(--alp-sun-core); }
-.alp-sun-mid  { stop-color: var(--alp-sun-mid); }
-.alp-sun-edge { stop-color: var(--alp-sun-mid); stop-opacity: 0; }
-.alp-mist-core { stop-color: var(--alp-mist); }
-.alp-mist-edge { stop-color: var(--alp-mist); stop-opacity: 0; }
-.alp-far   { fill: var(--alp-far); }
-.alp-snow  { fill: var(--alp-snow); }
-.alp-snow--mid { opacity: 0.8; }
-.alp-mid   { fill: var(--alp-mid); }
-.alp-lit   { fill: var(--alp-lit); }
-.alp-near  { fill: var(--alp-near); }
-.alp-trees { fill: var(--alp-trees); }
+.dawn-l1 { stop-color: var(--dawn-l1); }
+.dawn-l2 { stop-color: var(--dawn-l2); }
+.dawn-l3 { stop-color: var(--dawn-l3); }
+.dawn-l4 { stop-color: var(--dawn-l4); }
+.dawn-l5 { stop-color: var(--dawn-l5); }
+.dawn-l6 { stop-color: var(--dawn-l6); }
+.dawn-mist { stop-color: var(--color-bg); stop-opacity: 0.9; }
+.dawn-sun-core { stop-color: var(--dawn-sun-core); }
+.dawn-sun-glow { stop-color: var(--dawn-sun-glow); }
+.dawn-stop--clear { stop-opacity: 0; }
+.dawn-snow { fill: var(--dawn-snow); }
+.dawn-snow--2 { opacity: 0.75; }
+
+/* ==========================================================================
+   Let's Connect: form card + contact details
+   ========================================================================== */
+
+.contact {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+}
+
+.contact-card {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.contact-card__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.contact-card__intro {
+    margin-top: var(--space-2);
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    color: var(--color-text-body);
+}
+
+.contact-form {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+}
+
+.field {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+}
+
+.field__label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.field__control {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    font: inherit;
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease), background-color var(--duration) var(--ease);
+}
+
+.field__control::placeholder {
+    color: var(--color-text-muted);
+}
+
+.field__control:hover {
+    border-color: var(--color-text-muted);
+}
+
+.field__control:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    background: var(--color-surface);
+}
+
+.field__control[aria-invalid="true"] {
+    border-color: var(--color-accent);
+}
+
+.field__control--textarea {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+/* Select with a custom chevron (follows the text colour in both themes) */
+.field__select {
+    position: relative;
+}
+
+.field__select select {
+    appearance: none;
+    padding-right: 2.75rem;
+    cursor: pointer;
+}
+
+.field__select select:invalid {
+    color: var(--color-text-body);
+}
+
+.field__select::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 1.1rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 1.5px solid var(--color-text);
+    border-bottom: 1.5px solid var(--color-text);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+.field__error {
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--color-accent);
+}
+
+.field__error:empty {
+    display: none;
+}
+
+.contact-form__legal {
+    font-size: var(--fs-sm);
+    color: var(--color-text-body);
+}
+
+.contact-form__legal a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.contact-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.contact-form__status {
+    font-size: var(--fs-sm);
+    color: var(--color-text-body);
+}
+
+.contact-form__status:empty {
+    display: none;
+}
+
+/* Contact details ------------------------------------------------------- */
+
+.contact-info__list {
+    margin-top: var(--space-6);
+}
+
+.contact-info__item {
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-line);
+}
+
+.contact-info__label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.contact-info__value {
+    margin: var(--space-2) 0 0;   /* no default <dd> indent */
+    font-size: var(--fs-md);
+    line-height: 1.65;
+    color: var(--color-text);
+}
+
+.contact-info__value a {
+    transition: color var(--duration) var(--ease);
+}
+
+.contact-info__value a:hover {
+    color: var(--color-accent);
+}
+
+.contact-info__value address {
+    font-style: normal;
+}
 
 /* Sea: sunset glow on the horizon over streaked water -------------------- */
 
@@ -428,4 +629,473 @@
 .btn--outline:hover {
     transform: translateY(-1px);
     background: var(--color-accent-soft);
+}
+
+/* ==========================================================================
+   Careers: hero button, "What you can expect" cards, profile form
+   (the form reuses the Let's Connect form styles above)
+   ========================================================================== */
+
+.page-hero__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(1.25rem, 3vh, 2rem);
+}
+
+.expect-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+}
+
+.expect-card {
+    padding: var(--space-5) var(--space-5) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+
+.expect-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.expect-card__title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-text);
+}
+
+.expect-card__text {
+    margin-top: var(--space-2);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--color-text-body);
+}
+
+/* Form section: no top rule, just space before the footer */
+.page-section--form {
+    padding-block: var(--space-4) clamp(3rem, 7vw, 5rem);
+}
+
+.contact-card--narrow {
+    max-width: 42rem;
+    margin-inline: auto;
+}
+
+/* File input: same box as the other fields, styled "Choose file" button */
+.field__control--file {
+    padding: 0.5rem;
+    cursor: pointer;
+}
+
+.field__control--file::file-selector-button {
+    margin-right: var(--space-3);
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+.field__control--file:hover::file-selector-button {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Global Talent: dawn birds, service cards, plain CTA band
+   ========================================================================== */
+
+/* Small gull flocks in the dawn sky (thin strokes, slow drift) */
+.dawn-birds {
+    position: absolute;
+    height: auto;
+    fill: none;
+    stroke: var(--dawn-bird);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: birds-drift 9s ease-in-out infinite alternate;
+}
+
+.dawn-birds path {
+    vector-effect: non-scaling-stroke;
+}
+
+/* Phones: one flock in the open sky above the headline */
+.dawn-birds--left {
+    top: 7%;
+    left: 6%;
+    width: clamp(8rem, 30vw, 18rem);
+}
+
+.dawn-birds--right {
+    display: none;
+    animation-delay: -4s;
+}
+
+/* Short phones: no free sky above the headline */
+@media (max-width: 639px) and (max-height: 700px) {
+    .dawn-birds--left {
+        display: none;
+    }
+}
+
+@keyframes birds-drift {
+    from { translate: 0 0; }
+    to   { translate: 1.25rem -0.5rem; }
+}
+
+/* Four service cards (2 × 2 from 900px) */
+.service-grid {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+}
+
+.service-card {
+    padding: var(--space-6) clamp(1.25rem, 3vw, 2rem) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.service-card__kicker {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.service-card__title {
+    margin-top: var(--space-3);
+    font-family: var(--font-serif);
+    font-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.625rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.service-card__tagline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-2);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-accent-strong);
+}
+
+/* Soft red pill ("Potential 60–70% lower talent costs") */
+.pill-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-soft);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-accent-strong);
+}
+
+/* Small red dot bullets */
+.dot-list {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+}
+
+.dot-list li {
+    position: relative;
+    padding-left: 1.125rem;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--color-text-body);
+}
+
+.dot-list li::before {
+    content: "";
+    position: absolute;
+    left: 0.125rem;
+    top: 0.62em;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+}
+
+/* CTA band without scenery: even padding, no top rule */
+.cta-band--plain .cta-band__inner {
+    padding-block: var(--space-4) clamp(3.5rem, 8vw, 5.5rem);
+    border-top: 0;
+}
+
+/* ==========================================================================
+   Solutions pages: hero kicker
+   ========================================================================== */
+
+/* Page name above the hero title, in red ("BUSINESS CONSULTING") */
+.page-hero__kicker {
+    margin-bottom: clamp(1rem, 2.5vh, 1.5rem);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Business Consulting: wave scene, intro split, practice rows, cycle rows,
+   red CTA card
+   ========================================================================== */
+
+/* Fine contour lines that follow each wave */
+.dawn-contour {
+    fill: none;
+    stroke: var(--dawn-contour);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Kicker without the leading rule */
+.kicker--plain::before {
+    display: none;
+}
+
+.split__heading--sm {
+    font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+    line-height: 1.3;
+}
+
+/* Section title with a short red bar under it */
+.section-title--barred::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    margin: var(--space-4) auto 0;
+    background: var(--color-accent);
+}
+
+/* "How we make it real.": title left, bullets right */
+.practice-list {
+    max-width: 52rem;
+    margin: var(--space-7) auto 0;
+    border-top: 1px solid var(--color-line);
+}
+
+.practice-row {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-line);
+}
+
+.practice-row__title {
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-accent-strong);
+}
+
+/* Alternate red / dark titles, as in the design */
+.practice-row:nth-child(even) .practice-row__title {
+    color: var(--color-text);
+}
+
+.practice-row__list {
+    margin-top: 0;
+}
+
+/* "Understand. Shape. Deliver. Improve.": red title left, text right */
+.cycle-list {
+    --cycle-line: var(--color-line);
+    --cycle-line: color-mix(in srgb, var(--color-accent) 22%, transparent);
+
+    max-width: 52rem;
+    margin: var(--space-7) auto 0;
+    border-top: 1px solid var(--cycle-line);
+}
+
+.cycle-row {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--cycle-line);
+}
+
+.cycle-row__title {
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-accent-strong);
+}
+
+.cycle-row__text {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--color-text-body);
+}
+
+/* Red CTA card before the footer */
+.page-section--cta {
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.cta-card {
+    padding: clamp(2.25rem, 5vw, 3.25rem) clamp(1.5rem, 4vw, 3rem);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(115deg, #b81d33 0%, #9a1628 55%, #730f1e 100%);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    color: #fff;
+}
+
+.cta-card__title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.cta-card__sub {
+    margin-top: var(--space-3);
+    font-size: var(--fs-md);
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.cta-card .btn {
+    margin-top: var(--space-6);
+}
+
+/* White button with red text (on red backgrounds) */
+.btn--light {
+    color: #8e1526;
+    background: #fff;
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45);
+}
+
+.btn--light:hover {
+    transform: translateY(-1px);
+    background: #fff5f6;
+}
+
+/* ==========================================================================
+   Data & Clear Insight: dune shading, two-line section title
+   ========================================================================== */
+
+/* Shaded slip face on the lee side of each dune */
+.dawn-shade {
+    fill: var(--dawn-shade);
+}
+
+.section-title__line {
+    display: block;
+}
+
+/* Bold lead-in inside body copy ("Our first conversation is complimentary.") */
+.split__body strong {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* Data & Clear Insight: lake reflection (mirrored ranges) and ripple lines */
+.dawn-reflection {
+    opacity: 0.45;
+}
+
+.dawn-ripple {
+    fill: none;
+    stroke: var(--dawn-contour);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    opacity: 0.7;
+    vector-effect: non-scaling-stroke;
+}
+
+/* The sun's broken reflection on the water */
+.dawn-glint {
+    fill: none;
+    stroke: var(--dawn-sun-glow);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Our Focus Area: sun rays, and a small pill under each practice title */
+.dawn-ray {
+    opacity: 0.4;
+}
+
+.practice-row__badge {
+    margin-top: var(--space-2);
+    padding: 0.1875rem 0.625rem;
+    font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   legal.html: Privacy Policy and Disclaimer as a page (no-JS fallback and
+   direct visits; document styles are in layout.css)
+   ========================================================================== */
+
+.legal-page {
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
+}
+
+.legal-page__nav {
+    display: flex;
+    gap: var(--space-5);
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-line);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+}
+
+.legal-page__nav a {
+    color: var(--color-accent);
+}
+
+.legal-page__docs {
+    max-width: 48rem;
+    margin-inline: auto;
+}
+
+.legal-page .legal-doc {
+    padding-top: clamp(2rem, 5vw, 3rem);
+    scroll-margin-top: var(--space-4);
+}
+
+.legal-page .legal-doc + .legal-doc {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    border-top: 1px solid var(--color-line);
 }

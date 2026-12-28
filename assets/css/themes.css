@@ -52,18 +52,25 @@
     --scene-ridge-mid: #c0c9d7;
     --scene-ridge-near: #a9b5c7;
     --scene-ridge-crest: rgba(255, 255, 255, 0.8);
-    /* Alpine landscape (About Us hero) */
-    --alp-sun-core: rgba(255, 226, 196, 0.95);
-    --alp-sun-mid: rgba(250, 196, 160, 0.45);
-    --alp-far: #e2e0e9;
-    --alp-snow: #f9f8fb;
-    --alp-mid: #c7cdda;
-    --alp-lit: #d7dce6;
-    --alp-near: #adb7c8;
-    --alp-trees: #8592a8;
-    --alp-mist: rgba(243, 244, 246, 0.85);
     --scene-water: #c3ccda;
     --scene-water-line: rgba(255, 255, 255, 0.55);
+    /* Dawn scenes (inner-page heroes): far → near. Far layers are paler and
+       warmer (lit by the sunrise), near layers cooler; all stay faded. */
+    --dawn-sky: rgba(250, 206, 172, 0.5);
+    --dawn-sky-soft: rgba(250, 218, 196, 0.32);
+    --dawn-sun-core: rgba(255, 246, 232, 1);
+    --dawn-sun-glow: rgba(255, 206, 160, 0.55);
+    --dawn-l1: #e9e2e6;
+    --dawn-l2: #dedce5;
+    --dawn-l3: #d2d5e0;
+    --dawn-l4: #c7ccd9;
+    --dawn-l5: #bcc3d2;
+    --dawn-l6: #b1bacb;
+    --dawn-snow: #f9f6f6;
+    --dawn-veil: rgba(243, 244, 246, 0.6);
+    --dawn-bird: rgba(72, 76, 92, 0.55);
+    --dawn-contour: rgba(255, 255, 255, 0.75);
+    --dawn-shade: rgba(120, 106, 140, 0.12);
 }
 
 [data-theme="dark"] {
@@ -107,15 +114,21 @@
     --scene-ridge-mid: #212733;
     --scene-ridge-near: #29303e;
     --scene-ridge-crest: rgba(255, 255, 255, 0.08);
-    --alp-sun-core: rgba(240, 140, 100, 0.55);
-    --alp-sun-mid: rgba(190, 90, 70, 0.2);
-    --alp-far: #1a1e27;
-    --alp-snow: #2a303c;
-    --alp-mid: #212733;
-    --alp-lit: #272e3b;
-    --alp-near: #282f3d;
-    --alp-trees: #13161c;
-    --alp-mist: rgba(13, 14, 17, 0.7);
     --scene-water: #1d222c;
     --scene-water-line: rgba(255, 255, 255, 0.06);
+    --dawn-sky: rgba(196, 96, 72, 0.22);
+    --dawn-sky-soft: rgba(170, 85, 70, 0.12);
+    --dawn-sun-core: rgba(240, 160, 120, 0.6);
+    --dawn-sun-glow: rgba(200, 96, 72, 0.24);
+    --dawn-l1: #2a252d;
+    --dawn-l2: #25252e;
+    --dawn-l3: #20232c;
+    --dawn-l4: #1c2029;
+    --dawn-l5: #191d25;
+    --dawn-l6: #161a21;
+    --dawn-snow: #3a3238;
+    --dawn-veil: rgba(13, 14, 17, 0.55);
+    --dawn-bird: rgba(206, 206, 216, 0.32);
+    --dawn-contour: rgba(255, 255, 255, 0.07);
+    --dawn-shade: rgba(0, 0, 0, 0.22);
 }

@@ -74,7 +74,16 @@ Then open <http://localhost:8000>.
 aqyra/
 ├── index.html                 # Homepage: complete page (head, header, sections, full footer)
 ├── about.html                 # About Us page
+├── contact.html               # Let's Connect page (contact form + details)
+├── legal.html                 # Privacy Policy + Disclaimer (also loaded into the pop-up)
+├── docs/                      # Source .docx files for the legal text (not deployed)
+├── careers.html               # Careers page (expectations + candidate profile form)
 ├── alliances.html             # Alliances page
+├── global-talent.html         # Global Talent page (four service cards + CTA)
+├── business-consulting.html   # Solutions 01: full page
+├── data-insight.html          # Solutions 02: full page
+├── technology-delivery.html   # Solutions 03: full page
+├── focus-area.html            # Solutions 04: full page
 ├── .htaccess                  # Apache config: caching, compression, security, testing noindex
 ├── .cpanel.yml                # cPanel Git deployment: which files go to the web folder
 ├── .gitignore
@@ -91,7 +100,7 @@ aqyra/
 │   │   ├── pages.css          # Inner-page components (About Us, Alliances, future pages)
 │   │   └── responsive.css     # All min-width breakpoints
 │   ├── js/
-│   │   └── main.js            # Theme toggle, mobile menu, footer year
+│   │   └── main.js            # Theme toggle, mobile menu, Solutions menu, footer year, email forms
 │   ├── fonts/                 # Self-hosted woff2 (Inter, Source Serif 4)
 │   └── images/
 │       ├── logos/             # Web-optimized logos actually used by the site
@@ -119,9 +128,30 @@ aqyra/
 
 | Scene | Used in | What it is |
 | --- | --- | --- |
-| `scene--alpine` | About Us hero | An inline SVG landscape: a warm sunrise glow, pale snow-capped distant peaks, sunlit mid-range peaks, a mist band, rolling hills and a pine-tree line. `preserveAspectRatio="xMidYMax slice"` keeps the shapes in proportion and anchored to the bottom on every screen; the distant peaks are pale so the text stays readable. Colours: the `--alp-*` tokens. |
-| `scene--mountains` | Alliances hero and CTA | Three solid layered ridges with light crest lines (`--scene-ridge-*` tokens). |
+| `scene--dawn` | All four inner-page heroes | A family of crisp vector landscapes at sunrise (details below). |
+| `scene--mountains` | Alliances CTA | Three solid layered ridges with light crest lines (`--scene-ridge-*` tokens). |
 | `scene--sea` | About Us CTA | A sunset glow over streaked water. |
+
+**Dawn hero scenes** (`.scene--dawn` + `svg.dawn`, `--dawn-*` tokens):
+
+| Page | Landscape | Sun |
+| --- | --- | --- |
+| About Us | Snow-capped alpine peaks, then lower ridges | right |
+| Alliances | Six rolling ridge layers | left |
+| Let's Connect | A rugged, misty range | right |
+| Careers | Pine-forest hills (trees along the ridgelines) | centre, below "Get Started" |
+| Business Consulting | Sand dunes with shaded slip faces (`.dawn-shade`, `--dawn-shade`) | right |
+| Data & Clear Insight | Misty ranges mirrored in a still lake: reflection (`.dawn-reflection`), sun glints (`.dawn-glint`) and ripples (`.dawn-ripple`) | left |
+| Technology & Delivery | Rolling waves with fine contour lines (`.dawn-contour`, `--dawn-contour`) | right |
+| Our Focus Area | Sunburst (short rays, `.dawn-ray`) beside snow-capped mountains | left |
+| Global Talent | Wide, low hazy ranges, with two small flocks of birds (`svg.dawn-birds`, `--dawn-bird`) | low on the left |
+
+- **Crisp but faded:** vector shapes with sharp edges, and each layer fades from its colour into morning mist at its base. Distant layers are paler and warmer (sunlit), nearer ones cooler.
+- **Statements stay in front:** a soft veil of the page colour (`--dawn-veil`) sits behind the headline, and the suns are placed beside the text, not behind it.
+- **Every screen:** `preserveAspectRatio="xMidYMax slice"` keeps the shapes in proportion and anchored to the bottom; the scene fills the lower 60% of the hero.
+- **Birds (Global Talent):** two thin-stroke flocks drift slowly beside the headline from 1100px. Below that they move into the open sky above the text, and on short phones (under 700px tall) the left flock is hidden so nothing touches the headline. Reduced motion stops the drift.
+- **Sun glow:** set `--sun-x` / `--sun-y` on the scene element (inline style) to line the sky glow up with the SVG sun.
+- **Regenerating:** the shapes came from a small script (midpoint-displacement ridges, generated pines). To change a scene, edit its `<svg class="dawn">` in the page, or swap it for a photo by giving `.scene` a background image.
 
 Both use the same header and the same footer as the homepage, but load `pages.css` instead of `home.css`. **Every page has an identical header and footer**: copy any change to every `.html` file.
 
@@ -131,8 +161,38 @@ The page hero (`.page-hero`) fills the screen below the header and centres its t
 | --- | --- |
 | `about.html` | `PAGE HERO` (alpine sunrise scene + star) · `WHO WE ARE` · `WHAT MAKES US DIFFERENT` (4 values) · `WHAT DRIVES US` · `CTA` (sea scene) |
 | `alliances.html` | `PAGE HERO` (mountain scene + star) · `THREE MODELS` (Model A, B, C) · `CTA` (mountain scene, two buttons) |
+| `contact.html` | `PAGE HERO` (dawn: misty range + star) · `CONTACT`: form card ("What would you like to achieve?") and contact details ("Reach AQYRA": email, phone, headquarters) |
+| `global-talent.html` | `PAGE HERO` (dawn: hazy ranges, birds + star) · `FOUR WAYS WE HELP YOU BUILD` (4 service cards: kicker, title, red tagline, dot list; 2 × 2 from 900px; the Remote & offshore card has a pill badge) · `CTA` ("Talk to Us →", opens Let's Connect with Global Talent preselected) |
+| `technology-delivery.html` | `PAGE HERO` (red page name "TECHNOLOGY & DELIVERY", "Build on what works. / Change what needs to.", wave scene + star) · `BUILT FOR YOUR ENVIRONMENT` (even split: heading left, copy right) · `HOW WE MAKE IT REAL` (5 practice rows: title left, alternating red / dark; red-dot bullets right) · `UNDERSTAND. SHAPE. DELIVER. IMPROVE.` (4 rows: red title, text) · `CTA` (red gradient card, white "Start a Conversation →" button to the form with Technology & Delivery preselected) |
+| `business-consulting.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Start with your business. / Then shape the path forward.", dune scene + star) · `NO PRESET ANSWERS` · `FIVE WAYS` (5 practice rows) · `ADVICE / EXECUTION` (two-line title, 3 rows) · `CTA` (red card, form opens with Business Consulting preselected) |
+| `data-insight.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Your data should help you / decide what to do next.", lake scene + star) · `START WITH THE DECISION` · `FIVE PLACES WE HELP` (5 practice rows) · `FROM QUESTION TO ACTION` (4 rows) · `CTA` (red card, form opens with the Data option preselected) |
+| `focus-area.html` | Same layout as the other Solutions pages: `PAGE HERO` (red page name, "More capability. More control. / A smarter way forward.", sunburst scene + star) · `CLOSE GUIDANCE. DISTRIBUTED DELIVERY.` · `FOUR PRACTICAL WAYS` (4 practice rows, each with a small pill under its title) · `TALK. ASSESS. RECOMMEND. DECIDE.` (4 rows) · `CTA` (red card, "Talk Through the Work →" opens Let's Connect, no area preselected) |
+| `careers.html` | `PAGE HERO` (dawn: pine hills + star + "Get Started" button to the form) · `WHAT YOU CAN EXPECT` (4 cards with a red top edge) · `INTRODUCE YOURSELF` (centred profile form) |
+
+**Email forms** (Let's Connect and Careers, handled by section 4 of `main.js`):
+
+- **Configured in the HTML:** `data-mailto-form` turns the handler on, and `data-mailto` sets the recipient. The subject is built from `data-subject-prefix` / `data-subject-tag` / `data-subject-field`. Each required field carries its own message in `data-error="…"`.
+- **Careers form:** first and last name, email, phone, primary skill, preferred location and résumé. Required: names, email, primary skill. The subject is "Candidate profile: <primary skill>". A file can't travel in a `mailto:` link, so if a résumé is chosen the confirmation asks the visitor to attach it in their email app.
+
+**Let's Connect form** (`contact.html`):
+
+- **Fields:** first name, last name, work email, phone, "How can we help?" (area), subject, message. Required: names, email, area, message.
+- **Validation:** submitting shows a red message under each missing or invalid field (`.field__error`), marks it `aria-invalid`, and moves focus to the first problem. Messages clear as the visitor fixes each field.
+- **Sending:** the site is static, so a valid form opens the visitor's **email app** with a message to `hello@aqyra.com` already filled in (subject `[Area] Subject`, plus name, email, phone and message), and a confirmation note appears. Without JavaScript, the form's `mailto:` action does the same, unformatted. To send straight from the page instead, point the form's `action` at a form service or a server script and remove the handler in `main.js`.
+- **Preselected area:** `contact.html?area=alliances` (used by "Request Our Partner Agreement") preselects "Alliances & Partnerships" and fills the subject. `contact.html?area=talent` (used by "Talk to Us" on Global Talent) preselects "Global Talent". The Solutions pages use `?area=business`, `?area=data` and `?area=technology` (Our Focus Area has no matching option, so it opens the form without one).
+- **Area options** live in the `<select id="area">` in `contact.html`. If you change an option's text, update the `AREA_PRESETS` mapping in `main.js` too.
+- Every "Let's Connect" and "Start a conversation" link on the site points to `contact.html`.
 
 The current page's link carries `aria-current="page"`, which shows it in red, in both the header and the footer.
+
+**Solutions menu** (in the shared header of every page):
+
+- **Desktop (from 1100px):** hovering "Solutions" (or clicking it, or pressing Enter on it) opens a four-column panel under the header with a red top edge: number, title, short text and "Explore →" for Business Consulting, Data & Clear Insight, Technology & Delivery and Our Focus Area. The caret flips and "Solutions" turns red with an underline while it's open. It closes shortly after the pointer leaves, on Escape, on a click outside or when focus moves away. On touch screens a tap toggles it.
+- **Mobile menu:** "Solutions" expands a numbered sub-list (number + title).
+- **Without JavaScript:** the panel opens on hover / focus on desktop, and the sub-list is always shown in the mobile menu.
+- **Markup:** `<li class="site-nav__item site-nav__item--menu" data-submenu>` with the `data-submenu-toggle` button and `div.mega-menu`. Styles: `layout.css` (mobile) and the 1100px block of `responsive.css` (panel). On a Solutions page, the button gets `site-nav__toggle--current` and that page's menu link `aria-current="page"`.
+- **Footer:** the "Solutions" footer link points to `business-consulting.html` (the first solution).
+- The desktop nav pill no longer uses `backdrop-filter`: it would make the pill the containing block and trap the panel inside it. Nothing scrolls under the header, so there's no visible change.
 
 ## Editing content
 
@@ -151,7 +211,15 @@ All content lives directly in `index.html`:
 | Alliances models | `<article class="model">` items in `THREE MODELS`: kicker, title, tagline, intro and `bullet-list` |
 | About values | `<li class="value">` items in `WHAT MAKES US DIFFERENT` |
 | Social media links | `<ul class="footer-social__list">` in `SITE FOOTER`. Replace each `href="#"` with the profile URL. For an external link, add `target="_blank" rel="noopener"`. |
-| Footer copyright, Disclaimer, Privacy Policy | `site-footer__bottom` in `SITE FOOTER`. The year updates itself through `main.js`. |
+| Footer copyright, Disclaimer, Privacy Policy | `site-footer__bottom` in `SITE FOOTER`. The year updates itself through `main.js`. The two legal links open the pop-up (see [Legal pop-up](#legal-pop-up-privacy-policy-and-disclaimer)). |
+
+### Legal pop-up (Privacy Policy and Disclaimer)
+
+- **Where the text lives:** only in `legal.html`, as two `<article data-legal-doc="privacy|disclaimer">` blocks. They were converted word for word from `docs/Privacy Policy CONTENT.docx` and `docs/Disclaimer CONTENT.docx` (headings, sub-headings, bullet lists, the contact block). To change the text, edit those articles; every page picks the change up.
+- **Links:** any link with `data-legal-open="privacy"` or `data-legal-open="disclaimer"` and `href="legal.html#privacy-policy"` / `#disclaimer`. Today: the footer links on every page and the note under the Let's Connect form.
+- **Pop-up (section 5 of `main.js`):** on the first click (prefetched on hover / focus) `legal.html` is fetched and both documents go into a `<dialog>`: company name, title and "Last updated" in the header, **Privacy Policy | Disclaimer** tabs side by side (arrow keys switch), a scrolling body with the collapsible "In this document" contents, and a Close button. Escape, the ✕, Close or a click on the dimmed backdrop close it, and focus returns to the link. The page behind doesn't scroll. The Privacy Policy link inside the Disclaimer switches tabs; "Section 17" links jump to the contact section.
+- **Fallback:** without JavaScript, or if the fetch fails, the links open `legal.html`, a normal page with both documents.
+- **Styles:** document and pop-up styles in `layout.css` (loaded on every page, including the homepage); the `legal.html` page layout in `pages.css`.
 
 **Tips:**
 
@@ -300,7 +368,10 @@ The star's look and hover animation live in the shared `.sparkle` component in `
   - focus moves to the first link when the menu opens
   - Escape closes it and returns focus to the button
   - it also closes on an outside click, when a link is followed, or when the viewport widens to desktop
+- **Solutions menu:** hover / click / keyboard / touch behaviour described in [Inner pages](#inner-pages-abouthtml-and-allianceshtml); it toggles `.is-open` on the item and `aria-expanded` on the button.
 - **Footer year:** fills every `[data-current-year]` element with the current year. The year written in the HTML is the fallback when JavaScript is off.
+- **Legal pop-up:** see [Legal pop-up](#legal-pop-up-privacy-policy-and-disclaimer).
+- **Email forms (Let's Connect, Careers):** validation, pre-filled email, résumé reminder and the `?area=` preselection (see [Inner pages](#inner-pages-abouthtml-and-allianceshtml)).
 
 Without JavaScript, the theme toggle is hidden and the nav links are shown inline (the `no-js` / `js` classes on `<html>`).
 
@@ -401,7 +472,7 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 ### Option B: Manual upload (File Manager)
 
 1. On GitHub, click **Code → Download ZIP** and extract it on your computer.
-2. Make a ZIP containing only the `.html` pages (`index.html`, `about.html`, `alliances.html`), `.htaccess` and `assets/`. Make sure `.htaccess` is included, since hidden files are easy to miss.
+2. Make a ZIP containing only the `.html` pages (all `.html` pages in the project root), `.htaccess` and `assets/`. Make sure `.htaccess` is included, since hidden files are easy to miss.
 3. In cPanel **File Manager**, create `aqyra.com/testing/`, upload the ZIP into it, then right-click it, choose **Extract**, and delete the ZIP.
 4. If you can't see `.htaccess`, open **Settings** and turn on **Show Hidden Files (dotfiles)**.
 5. If the folder still has `index.php` or `includes/` from the old PHP version, delete them.
@@ -445,13 +516,18 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 
 ## Known placeholders / to do
 
-- [ ] Navigation links other than About Us and Alliances, the "Let's Connect" buttons, "Request Our Partner Agreement", the hero cards, most footer links and the Disclaimer / Privacy Policy links point to `#`. Update the `href`s in every page once the targets exist.
-- [ ] The scenic backgrounds are inline SVG/CSS illustrations, not photos: About Us hero (alpine sunrise), About Us CTA (sea), Alliances hero and CTA (mountain ridges). To use photos, replace the `scene` element with an image and keep text contrast in both themes.
+- [ ] The hero cards point to `#`. Update the `href`s in every page once the targets exist.
+- [ ] The scenic backgrounds are inline SVG/CSS illustrations, not photos: the dawn scenes in the four inner-page heroes, the About Us CTA (sea) and the Alliances CTA (mountain ridges). To use photos, replace the `scene` element with an image and keep text contrast in both themes.
 - [ ] Social media links (LinkedIn, Instagram, Facebook, X) point to `#`. Add the real profile URLs.
 - [ ] No favicon yet.
 - [ ] Go live at the domain root: see [Going live on aqyra.com](#going-live-on-aqyracom).
-- [x] About Us and Alliances pages.
-- [ ] Other pages: Solutions, Global Talent, Careers, Contact.
+- [x] About Us, Alliances, Global Talent, Let's Connect and Careers pages.
+- [x] Solutions menu and the four Solutions pages; all four are complete.
+- [ ] Confirm the "How can we help?" option "Data & Business Insight" vs the menu's "Data & Clear Insight".
+- [x] Privacy Policy and Disclaimer (pop-up + `legal.html`).
+- [ ] Both forms send through the visitor's email app, and the Careers résumé has to be attached by hand. For direct sending and file uploads, connect a form service or a server script.
+- [ ] Confirm the email address for candidate profiles. The Careers form uses `hello@aqyra.com`, as the design gave none.
+- [ ] Confirm the "How can we help?" options. They weren't in the design, so they currently use the site's service areas.
 
 ## Changelog
 

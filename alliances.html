@@ -29,11 +29,11 @@
     <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.4">
-    <link rel="stylesheet" href="assets/css/base.css?v=0.3.4">
-    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.4">
-    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.4">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.4">
+    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/base.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.5">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -43,10 +43,10 @@
         <div class="container site-header__inner">
             <a class="brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.4"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.5"
                      width="960" height="176" alt="AQYRA Consulting">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.4"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.5"
                      width="960" height="176" alt="AQYRA Consulting">
             </a>
 
@@ -54,12 +54,51 @@
                 <nav class="site-nav" id="site-nav" aria-label="Primary">
                     <ul class="site-nav__list" role="list">
                         <li><a class="site-nav__link" href="about.html">About Us</a></li>
-                        <li><a class="site-nav__link" href="#">Solutions</a></li>
-                        <li><a class="site-nav__link" href="#">Global Talent</a></li>
+                        <li class="site-nav__item site-nav__item--menu" data-submenu>
+                            <button class="site-nav__link site-nav__toggle" type="button" aria-expanded="false" aria-controls="solutions-menu" data-submenu-toggle>Solutions <svg class="site-nav__caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M0 0h10L5 6z"/></svg></button>
+                            <!-- Solutions menu: a panel under the header from 1100px (opens on hover / click), a sub-list in the mobile menu -->
+                            <div class="mega-menu" id="solutions-menu" data-submenu-panel>
+                                <ul class="mega-menu__list" role="list">
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="business-consulting.html">
+                                        <span class="mega-menu__num">01</span>
+                                        <span class="mega-menu__title">Business Consulting</span>
+                                        <span class="mega-menu__text">Understand the challenge first. Then build the right path forward.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="data-insight.html">
+                                        <span class="mega-menu__num">02</span>
+                                        <span class="mega-menu__title">Data &amp; Clear Insight</span>
+                                        <span class="mega-menu__text">Turn the information you have into better business decisions.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="technology-delivery.html">
+                                        <span class="mega-menu__num">03</span>
+                                        <span class="mega-menu__title">Technology &amp; Delivery</span>
+                                        <span class="mega-menu__text">Make the technology your business depends on work better.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="focus-area.html">
+                                        <span class="mega-menu__num">04</span>
+                                        <span class="mega-menu__title">Our Focus Area</span>
+                                        <span class="mega-menu__text">The emerging challenges we&rsquo;re helping businesses prepare for.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a class="site-nav__link" href="global-talent.html">Global Talent</a></li>
                         <li><a class="site-nav__link" href="alliances.html" aria-current="page">Alliances</a></li>
-                        <li><a class="site-nav__link" href="#">Careers</a></li>
+                        <li><a class="site-nav__link" href="careers.html">Careers</a></li>
                     </ul>
-                    <a class="btn btn--primary btn--sm site-nav__cta" href="#">Let's Connect</a>
+                    <a class="btn btn--primary btn--sm site-nav__cta" href="contact.html">Let's Connect</a>
                 </nav>
 
                 <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
@@ -79,11 +118,25 @@
     <main id="main">
         <!-- ============ PAGE HERO ============ -->
         <section class="page-hero" aria-labelledby="page-title">
-            <div class="scene scene--mountains" aria-hidden="true">
-                <svg class="scene__ridges" viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
-                    <path class="scene__ridge--far" d="M0 170C120 120 200 150 300 110C380 80 460 120 560 95C660 70 740 115 840 90C960 60 1040 105 1140 80C1240 58 1340 95 1440 75V320H0Z"/>
-                    <path class="scene__ridge--mid" d="M0 215C90 180 180 205 280 170C360 145 450 190 560 160C680 128 760 182 880 150C990 122 1080 170 1190 140C1290 115 1370 150 1440 132V320H0Z"/>
-                    <path class="scene__ridge--near" d="M0 260C110 230 220 255 340 222C450 195 560 240 690 210C810 184 920 232 1050 205C1170 182 1290 222 1440 196V320H0Z"/>
+            <!-- Dawn scene (rolling ridges at sunrise): crisp, faded vector landscape; colours from --dawn-* tokens -->
+            <div class="scene scene--dawn" style="--sun-x: 16%; --sun-y: 70%;" aria-hidden="true">
+                <svg class="dawn" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" focusable="false">
+                    <defs>
+                        <radialGradient id="al-sun"><stop offset="0" class="dawn-sun-core"/><stop offset="0.18" class="dawn-sun-core"/><stop offset="0.24" class="dawn-sun-glow"/><stop offset="1" class="dawn-sun-glow dawn-stop--clear"/></radialGradient>
+                        <linearGradient id="al-l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l1"/><stop offset="1" class="dawn-mist"/></linearGradient>
+                        <linearGradient id="al-l2" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l2"/><stop offset="1" class="dawn-mist"/></linearGradient>
+                        <linearGradient id="al-l3" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l3"/><stop offset="1" class="dawn-mist"/></linearGradient>
+                        <linearGradient id="al-l4" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l4"/><stop offset="1" class="dawn-mist"/></linearGradient>
+                        <linearGradient id="al-l5" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l5"/><stop offset="1" class="dawn-mist"/></linearGradient>
+                        <linearGradient id="al-l6" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l6"/><stop offset="1" class="dawn-mist"/></linearGradient>
+                    </defs>
+                    <circle cx="230" cy="270" r="240" fill="url(#al-sun)"/>
+                    <path fill="url(#al-l1)" d="M-30 560L-30 228L-18 231L-7 234L5 233L17 235L29 237L40 241L52 244L64 248L75 251L87 251L99 251L111 253L122 255L134 256L146 261L158 263L169 268L181 270L193 271L204 272L216 273L228 274L240 274L251 274L263 276L275 277L286 275L298 275L310 276L322 275L333 274L345 271L357 268L368 264L380 260L392 259L404 259L415 256L427 254L439 255L450 254L462 254L474 255L486 256L497 256L509 252L521 252L532 252L544 252L556 249L568 250L579 251L591 252L603 253L615 255L626 257L638 258L650 260L661 260L673 262L685 260L697 260L708 262L720 264L732 264L743 262L755 258L767 258L779 256L790 257L802 260L814 259L825 258L837 256L849 256L861 256L872 258L884 262L896 263L908 263L919 265L931 266L943 267L954 268L966 266L978 265L990 264L1001 265L1013 266L1025 264L1036 261L1048 262L1060 264L1072 265L1083 266L1095 265L1107 262L1118 262L1130 263L1142 263L1154 267L1165 268L1177 268L1189 267L1200 268L1212 267L1224 268L1236 272L1247 271L1259 271L1271 267L1282 267L1294 267L1306 265L1318 261L1329 259L1341 254L1353 249L1365 248L1376 244L1388 245L1400 244L1411 243L1423 240L1435 239L1447 239L1458 239L1470 240L1470 560Z"/>
+                    <path fill="url(#al-l2)" d="M-30 560L-30 315L-18 314L-7 311L5 313L17 312L29 307L40 308L52 301L64 299L75 297L87 296L99 297L111 295L122 292L134 292L146 289L158 283L169 284L181 283L193 278L204 279L216 278L228 277L240 272L251 269L263 267L275 270L286 269L298 273L310 271L322 272L333 267L345 267L357 265L368 267L380 262L392 262L404 263L415 266L427 263L439 262L450 266L462 269L474 274L486 278L497 281L509 286L521 289L532 287L544 281L556 281L568 274L579 267L591 264L603 264L615 259L626 256L638 255L650 258L661 255L673 249L685 249L697 251L708 244L720 242L732 246L743 249L755 250L767 256L779 257L790 258L802 258L814 259L825 258L837 257L849 262L861 261L872 264L884 262L896 259L908 256L919 258L931 256L943 252L954 247L966 246L978 246L990 244L1001 246L1013 245L1025 243L1036 240L1048 236L1060 233L1072 225L1083 220L1095 209L1107 213L1118 216L1130 216L1142 218L1154 219L1165 216L1177 215L1189 221L1200 223L1212 230L1224 232L1236 234L1247 237L1259 239L1271 239L1282 243L1294 245L1306 245L1318 246L1329 243L1341 246L1353 252L1365 256L1376 262L1388 261L1400 264L1411 262L1423 262L1435 266L1447 264L1458 262L1470 260L1470 560Z"/>
+                    <path fill="url(#al-l3)" d="M-30 560L-30 345L-18 345L-7 344L5 345L17 346L29 345L40 345L52 344L64 343L75 343L87 341L99 341L111 340L122 340L134 341L146 341L158 342L169 341L181 340L193 340L204 340L216 339L228 339L240 338L251 338L263 338L275 338L286 338L298 337L310 337L322 338L333 338L345 339L357 340L368 340L380 341L392 342L404 342L415 342L427 340L439 340L450 342L462 342L474 343L486 343L497 343L509 341L521 342L532 343L544 341L556 341L568 342L579 341L591 341L603 341L615 342L626 342L638 344L650 345L661 345L673 345L685 346L697 348L708 349L720 350L732 350L743 349L755 349L767 349L779 349L790 349L802 351L814 352L825 353L837 355L849 355L861 355L872 354L884 354L896 353L908 353L919 353L931 353L943 353L954 354L966 354L978 356L990 357L1001 357L1013 358L1025 359L1036 360L1048 360L1060 360L1072 361L1083 362L1095 363L1107 362L1118 363L1130 362L1142 361L1154 361L1165 360L1177 361L1189 360L1200 360L1212 360L1224 360L1236 361L1247 362L1259 362L1271 361L1282 361L1294 360L1306 359L1318 359L1329 358L1341 358L1353 356L1365 355L1376 354L1388 354L1400 353L1411 351L1423 349L1435 347L1447 344L1458 343L1470 342L1470 560Z"/>
+                    <path fill="url(#al-l4)" d="M-30 560L-30 398L-18 395L-7 392L5 390L17 388L29 387L40 384L52 382L64 382L75 382L87 384L99 384L111 385L122 383L134 382L146 381L158 381L169 378L181 375L193 373L204 370L216 367L228 367L240 369L251 368L263 366L275 366L286 364L298 360L310 358L322 355L333 352L345 348L357 345L368 343L380 340L392 335L404 333L415 333L427 332L439 331L450 331L462 331L474 329L486 327L497 328L509 328L521 328L532 330L544 330L556 331L568 330L579 332L591 330L603 329L615 326L626 325L638 327L650 329L661 332L673 331L685 331L697 332L708 333L720 334L732 333L743 333L755 333L767 335L779 336L790 336L802 340L814 342L825 340L837 339L849 339L861 340L872 341L884 341L896 344L908 346L919 347L931 348L943 347L954 347L966 346L978 343L990 340L1001 339L1013 339L1025 342L1036 343L1048 342L1060 341L1072 339L1083 340L1095 342L1107 345L1118 347L1130 351L1142 353L1154 355L1165 358L1177 357L1189 358L1200 357L1212 357L1224 355L1236 356L1247 358L1259 357L1271 359L1282 360L1294 362L1306 361L1318 361L1329 363L1341 361L1353 361L1365 361L1376 363L1388 362L1400 362L1411 362L1423 364L1435 363L1447 364L1458 365L1470 367L1470 560Z"/>
+                    <path fill="url(#al-l5)" d="M-30 560L-30 405L-18 404L-7 404L5 404L17 404L29 403L40 403L52 403L64 403L75 403L87 403L99 403L111 403L122 403L134 403L146 404L158 404L169 403L181 403L193 402L204 403L216 402L228 402L240 401L251 401L263 401L275 401L286 402L298 401L310 402L322 402L333 402L345 402L357 401L368 401L380 400L392 400L404 399L415 399L427 398L439 397L450 396L462 395L474 395L486 395L497 394L509 393L521 392L532 391L544 391L556 391L568 391L579 391L591 390L603 390L615 389L626 389L638 388L650 386L661 386L673 385L685 385L697 384L708 383L720 382L732 382L743 382L755 383L767 383L779 383L790 383L802 383L814 383L825 383L837 383L849 384L861 384L872 384L884 384L896 383L908 383L919 383L931 383L943 383L954 383L966 383L978 384L990 384L1001 384L1013 384L1025 384L1036 383L1048 383L1060 383L1072 382L1083 382L1095 383L1107 383L1118 383L1130 382L1142 382L1154 382L1165 382L1177 382L1189 382L1200 383L1212 383L1224 383L1236 383L1247 383L1259 384L1271 384L1282 385L1294 385L1306 386L1318 387L1329 387L1341 387L1353 387L1365 387L1376 388L1388 389L1400 390L1411 391L1423 392L1435 393L1447 393L1458 394L1470 395L1470 560Z"/>
+                    <path fill="url(#al-l6)" d="M-30 560L-30 464L-18 464L-7 464L5 463L17 463L29 463L40 463L52 463L64 463L75 462L87 461L99 459L111 458L122 458L134 458L146 458L158 457L169 457L181 457L193 457L204 457L216 457L228 457L240 457L251 457L263 458L275 458L286 458L298 459L310 459L322 460L333 460L345 460L357 460L368 458L380 457L392 457L404 456L415 455L427 455L439 455L450 454L462 452L474 451L486 450L497 449L509 448L521 447L532 446L544 446L556 445L568 444L579 444L591 443L603 443L615 443L626 442L638 442L650 441L661 441L673 440L685 440L697 440L708 440L720 440L732 440L743 440L755 440L767 440L779 440L790 440L802 440L814 440L825 440L837 440L849 439L861 439L872 439L884 438L896 438L908 438L919 439L931 440L943 440L954 441L966 442L978 443L990 444L1001 444L1013 445L1025 446L1036 446L1048 446L1060 446L1072 447L1083 446L1095 446L1107 447L1118 447L1130 448L1142 448L1154 448L1165 449L1177 450L1189 450L1200 451L1212 451L1224 452L1236 452L1247 452L1259 452L1271 452L1282 452L1294 453L1306 453L1318 454L1329 454L1341 454L1353 454L1365 454L1376 454L1388 455L1400 455L1411 455L1423 455L1435 454L1447 453L1458 453L1470 453L1470 560Z"/>
                 </svg>
             </div>
             <div class="container page-hero__inner">
@@ -93,7 +146,7 @@
                 </h1>
                 <p class="page-hero__lead">Strong partnerships begin where our capabilities complement yours. We work alongside staffing specialists, technology and delivery firms, and boutique consulting companies to pursue opportunities, expand reach and deliver meaningful outcomes together.</p>
                     <span class="sparkle page-hero__star" aria-hidden="true">
-                        <img class="sparkle__img" src="assets/images/star-sparkle.png?v=0.3.4" width="320" height="320" alt="" decoding="async">
+                        <img class="sparkle__img" src="assets/images/star-sparkle.png?v=0.3.5" width="320" height="320" alt="" decoding="async">
                     </span>
             </div>
         </section>
@@ -175,8 +228,8 @@
                     <h2 class="section-title" id="cta-title">Which model works for you? <span class="heading-accent">Let's talk.</span></h2>
                     <p class="cta-band__sub">Tell us about your firm and the opportunities you want to pursue.</p>
                     <div class="cta-band__actions">
-                        <a class="btn btn--primary btn--md" href="#">Let's Connect <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-                        <a class="btn btn--outline btn--md" href="#">Request Our Partner Agreement</a>
+                        <a class="btn btn--primary btn--md" href="contact.html">Let's Connect <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+                        <a class="btn btn--outline btn--md" href="contact.html?area=alliances">Request Our Partner Agreement</a>
                     </div>
                 </div>
             </div>
@@ -190,10 +243,10 @@
 
             <a class="site-footer__brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.4"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.5"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.4"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.5"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
             </a>
 
@@ -201,11 +254,11 @@
             <nav class="footer-nav" aria-label="Footer">
                 <ul class="footer-nav__list" role="list">
                     <li><a class="footer-nav__link" href="about.html">About Us</a></li>
-                    <li><a class="footer-nav__link" href="#">Solutions</a></li>
-                    <li><a class="footer-nav__link" href="#">Global Talent</a></li>
+                    <li><a class="footer-nav__link" href="business-consulting.html">Solutions</a></li>
+                    <li><a class="footer-nav__link" href="global-talent.html">Global Talent</a></li>
                     <li><a class="footer-nav__link" href="alliances.html" aria-current="page">Alliances</a></li>
-                    <li><a class="footer-nav__link" href="#">Careers</a></li>
-                    <li><a class="footer-nav__link" href="#">Let's Connect</a></li>
+                    <li><a class="footer-nav__link" href="careers.html">Careers</a></li>
+                    <li><a class="footer-nav__link" href="contact.html">Let's Connect</a></li>
                 </ul>
             </nav>
 
@@ -243,13 +296,13 @@
             <div class="site-footer__bottom">
                 <p class="site-footer__copy">&copy; <span data-current-year>2026</span> AQYRA</p>
                 <ul class="site-footer__legal" role="list">
-                    <li><a class="site-footer__legal-link" href="#">Disclaimer</a></li>
-                    <li><a class="site-footer__legal-link" href="#">Privacy Policy</a></li>
+                    <li><a class="site-footer__legal-link" href="legal.html#disclaimer" data-legal-open="disclaimer">Disclaimer</a></li>
+                    <li><a class="site-footer__legal-link" href="legal.html#privacy-policy" data-legal-open="privacy">Privacy Policy</a></li>
                 </ul>
             </div>
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=0.3.4" defer></script>
+    <script src="assets/js/main.js?v=0.3.5" defer></script>
 </body>
 </html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<!--
+    AQYRA Consulting: Privacy Policy and Disclaimer
+    Content source: docs/Privacy Policy CONTENT.docx and docs/Disclaimer CONTENT.docx.
+    main.js also loads the two <article data-legal-doc> blocks into the pop-up on every page.
+    Static HTML. See README.md for how to edit content and deploy.
+    When CSS/JS/logo files change, bump every "?v=" version string in this file.
+-->
+<html lang="en" class="no-js" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy Policy &amp; Disclaimer | AQYRA Consulting</title>
+    <meta name="description" content="AQYRA Consulting Website Privacy Policy and Website Disclaimer.">
+    <meta name="theme-color" content="#f3f4f6">
+
+    <!-- Apply the saved (or system) theme before first paint to avoid a flash. -->
+    <script>
+        (function () {
+            var root = document.documentElement, theme = null;
+            try { theme = localStorage.getItem('aqyra-theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            root.setAttribute('data-theme', theme);
+            root.classList.remove('no-js');
+            root.classList.add('js');
+        })();
+    </script>
+
+    <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/base.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.5">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ============ SITE HEADER (shared: keep identical on every page) ============ -->
+    <header class="site-header" data-header>
+        <div class="container site-header__inner">
+            <a class="brand" href="./" aria-label="AQYRA Consulting, home">
+                <img class="brand__logo brand__logo--light"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.5"
+                     width="960" height="176" alt="AQYRA Consulting">
+                <img class="brand__logo brand__logo--dark"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.5"
+                     width="960" height="176" alt="AQYRA Consulting">
+            </a>
+
+            <div class="site-header__actions">
+                <nav class="site-nav" id="site-nav" aria-label="Primary">
+                    <ul class="site-nav__list" role="list">
+                        <li><a class="site-nav__link" href="about.html">About Us</a></li>
+                        <li class="site-nav__item site-nav__item--menu" data-submenu>
+                            <button class="site-nav__link site-nav__toggle" type="button" aria-expanded="false" aria-controls="solutions-menu" data-submenu-toggle>Solutions <svg class="site-nav__caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M0 0h10L5 6z"/></svg></button>
+                            <!-- Solutions menu: a panel under the header from 1100px (opens on hover / click), a sub-list in the mobile menu -->
+                            <div class="mega-menu" id="solutions-menu" data-submenu-panel>
+                                <ul class="mega-menu__list" role="list">
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="business-consulting.html">
+                                        <span class="mega-menu__num">01</span>
+                                        <span class="mega-menu__title">Business Consulting</span>
+                                        <span class="mega-menu__text">Understand the challenge first. Then build the right path forward.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="data-insight.html">
+                                        <span class="mega-menu__num">02</span>
+                                        <span class="mega-menu__title">Data &amp; Clear Insight</span>
+                                        <span class="mega-menu__text">Turn the information you have into better business decisions.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="technology-delivery.html">
+                                        <span class="mega-menu__num">03</span>
+                                        <span class="mega-menu__title">Technology &amp; Delivery</span>
+                                        <span class="mega-menu__text">Make the technology your business depends on work better.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="focus-area.html">
+                                        <span class="mega-menu__num">04</span>
+                                        <span class="mega-menu__title">Our Focus Area</span>
+                                        <span class="mega-menu__text">The emerging challenges we&rsquo;re helping businesses prepare for.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a class="site-nav__link" href="global-talent.html">Global Talent</a></li>
+                        <li><a class="site-nav__link" href="alliances.html">Alliances</a></li>
+                        <li><a class="site-nav__link" href="careers.html">Careers</a></li>
+                    </ul>
+                    <a class="btn btn--primary btn--sm site-nav__cta" href="contact.html">Let's Connect</a>
+                </nav>
+
+                <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+                    <svg class="icon theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+
+                <button class="icon-button menu-toggle" type="button" data-menu-toggle
+                        aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+                    <svg class="icon menu-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <svg class="icon menu-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" data-legal-page>
+        <section class="page-section legal-page" aria-label="Privacy Policy and Disclaimer">
+            <div class="container">
+                <nav class="legal-page__nav" aria-label="Documents on this page">
+                    <a href="#privacy-policy">Privacy Policy</a>
+                    <a href="#disclaimer">Disclaimer</a>
+                </nav>
+                <div class="legal-page__docs">
+                    <article class="legal-doc" id="privacy-policy" data-legal-doc="privacy" aria-labelledby="privacy-title">
+                        <header class="legal-doc__intro">
+                            <p class="legal-doc__org">AQYRA Consulting, LLC</p>
+                            <h2 class="legal-doc__title" id="privacy-title">Website Privacy Policy</h2>
+                            <p class="legal-doc__updated">Last updated: December 26, 2026</p>
+                        </header>
+                        <details class="legal-toc">
+                            <summary class="legal-toc__summary">In this document</summary>
+                            <ol class="legal-toc__list" role="list">
+                                <li><a href="#privacy-s1" data-legal-jump>1. Personal Information We Collect</a></li>
+                                <li><a href="#privacy-s2" data-legal-jump>2. Applicant, Candidate and Consultant Information</a></li>
+                                <li><a href="#privacy-s3" data-legal-jump>3. Sensitive Personal Information</a></li>
+                                <li><a href="#privacy-s4" data-legal-jump>4. How We Use Personal Information</a></li>
+                                <li><a href="#privacy-s5" data-legal-jump>5. How We Disclose Personal Information</a></li>
+                                <li><a href="#privacy-s6" data-legal-jump>6. Client-Directed Processing</a></li>
+                                <li><a href="#privacy-s7" data-legal-jump>7. Cookies, Analytics and Online Choices</a></li>
+                                <li><a href="#privacy-s8" data-legal-jump>8. Sale, Sharing and Targeted Advertising</a></li>
+                                <li><a href="#privacy-s9" data-legal-jump>9. Data Retention</a></li>
+                                <li><a href="#privacy-s10" data-legal-jump>10. Data Security</a></li>
+                                <li><a href="#privacy-s11" data-legal-jump>11. Your Privacy Rights</a></li>
+                                <li><a href="#privacy-s12" data-legal-jump>12. California Privacy Disclosures</a></li>
+                                <li><a href="#privacy-s13" data-legal-jump>13. Communication Choices</a></li>
+                                <li><a href="#privacy-s14" data-legal-jump>14. Privacy of Children</a></li>
+                                <li><a href="#privacy-s15" data-legal-jump>15. International Visitors</a></li>
+                                <li><a href="#privacy-s16" data-legal-jump>16. Third-Party Sites and Services</a></li>
+                                <li><a href="#privacy-s17" data-legal-jump>17. Contact Us</a></li>
+                                <li><a href="#privacy-s18" data-legal-jump>18. Changes to This Policy</a></li>
+                            </ol>
+                        </details>
+                        <div class="legal-doc__body">
+                        <p>AQYRA Consulting, LLC respects the privacy of clients, prospective clients, job applicants, candidates, consultants, business partners, and visitors to our websites. This Privacy Policy explains how we collect, use, disclose, retain, and protect personal information and describes the choices and rights that may be available to you.</p>
+                        <p>This Policy applies to aqyra.com and any other website, webpage, portal, form, or digital property operated by AQYRA Consulting, LLC that links to this Policy (collectively, the “Site”). References to “AQYRA,” “we,” “us,” or “our” mean AQYRA Consulting, LLC.</p>
+                        <p>This Policy does not replace a more specific notice, consent, contract, or applicant disclosure that applies to a particular service, recruitment process, background check, employment relationship, or client engagement. When another applicable notice or agreement provides different terms, that document governs the relevant activity.</p>
+                        <h3 class="legal-doc__h" id="privacy-s1">1. Personal Information We Collect</h3>
+                        <p>The information we collect depends on how you interact with AQYRA. We may collect the following categories of personal information.</p>
+                        <h4 class="legal-doc__sub">Information You Provide</h4>
+                        <ul class="legal-doc__list" role="list">
+                            <li>Contact and identity information, such as your name, business title, employer, postal address, email address, telephone number, and preferred method of communication.</li>
+                            <li>Business and inquiry information, including the organization you represent, your business needs, project information, service interests, meeting requests, and messages you send to us.</li>
+                            <li>Recruiting and professional information, including résumés, work history, education, skills, certifications, references, compensation expectations, availability, location preferences, work authorization, and information relevant to a role or assignment.</li>
+                            <li>Account, form, event, survey, or communication information that you choose to submit through the Site, email, telephone, social media, or another authorized channel.</li>
+                        </ul>
+                        <h4 class="legal-doc__sub">Information Collected Automatically</h4>
+                        <ul class="legal-doc__list" role="list">
+                            <li>Device and network information, such as Internet Protocol address, browser type, operating system, device type, language, approximate location derived from an IP address, and similar technical information.</li>
+                            <li>Site activity information, such as pages viewed, links selected, referral pages, access dates and times, session activity, and interactions with Site features.</li>
+                            <li>Cookie and similar technology information used to operate the Site, remember preferences, understand Site performance, detect misuse, and measure engagement.</li>
+                        </ul>
+                        <h4 class="legal-doc__sub">Information From Other Sources</h4>
+                        <ul class="legal-doc__list" role="list">
+                            <li>Clients, prime vendors, managed service providers, vendor-management systems, implementation partners, subcontractors, referral sources, and other participants in a business or staffing relationship.</li>
+                            <li>Recruiters, professional networking services, job boards, references, former employers, public professional profiles, and information you make publicly available.</li>
+                            <li>Service providers, security providers, analytics providers, and other third parties that support our business, subject to applicable law and their contractual obligations.</li>
+                        </ul>
+                        <h3 class="legal-doc__h" id="privacy-s2">2. Applicant, Candidate and Consultant Information</h3>
+                        <p>When you apply for a job, submit a résumé, express interest in an assignment, or work with AQYRA as a candidate or consultant, we may collect information needed to evaluate and administer current or future opportunities. This may include professional history, skills, references, compensation expectations, availability, location, work authorization, immigration-related information, and communications concerning opportunities.</p>
+                        <p>We may use this information to assess qualifications, communicate with you, present your profile for an opportunity, coordinate interviews, support onboarding, administer an engagement, maintain recruiting records, and consider you for future roles. Depending on the opportunity, information may be disclosed to a prospective or current client, end client, prime vendor, managed service provider, vendor-management system, implementation partner, screening provider, immigration adviser, or another party involved in the placement or engagement process.</p>
+                        <p>AQYRA will provide separate notices and obtain authorizations when required for background checks, consumer reports, or other regulated screening. Please do not include Social Security numbers, passport numbers, financial-account details, medical information, passwords, or other highly sensitive information in a résumé, general web form, or ordinary email unless AQYRA specifically requests it through an authorized process.</p>
+                        <h3 class="legal-doc__h" id="privacy-s3">3. Sensitive Personal Information</h3>
+                        <p>Certain information handled during recruiting, onboarding, employment, or legal-compliance activities may be considered sensitive under applicable law. Examples may include government identifiers, precise location, financial-account information, health or accommodation information, demographic information, immigration information, and account credentials.</p>
+                        <p>We collect and use sensitive personal information only when reasonably necessary for an authorized business, employment, recruiting, security, or legal purpose, or with consent where required. We do not use sensitive personal information to infer characteristics about individuals for advertising purposes.</p>
+                        <h3 class="legal-doc__h" id="privacy-s4">4. How We Use Personal Information</h3>
+                        <p>AQYRA may use personal information to:</p>
+                        <ul class="legal-doc__list" role="list">
+                            <li>respond to inquiries, schedule discussions, provide requested information, and manage business relationships;</li>
+                            <li>assess business needs, prepare proposals, deliver services, administer projects, and support clients and partners;</li>
+                            <li>recruit, evaluate, communicate with, present, place, onboard, and support applicants, candidates, consultants, and employees;</li>
+                            <li>operate, maintain, personalize, analyze, and improve the Site and our communications;</li>
+                            <li>authenticate activity, maintain security, prevent fraud or misuse, troubleshoot problems, and protect people, information, systems, and property;</li>
+                            <li>maintain records, enforce agreements, establish or defend legal claims, and comply with contractual, tax, employment, immigration, regulatory, and other legal obligations;</li>
+                            <li>send business updates or marketing communications when permitted by law, subject to your communication choices; and</li>
+                            <li>carry out another purpose described when the information is collected or otherwise permitted by law.</li>
+                        </ul>
+                        <h3 class="legal-doc__h" id="privacy-s5">5. How We Disclose Personal Information</h3>
+                        <p>We may disclose personal information to the following categories of recipients when reasonably necessary for the purposes described in this Policy.</p>
+                        <h4 class="legal-doc__sub">Service Providers and Professional Advisers</h4>
+                        <p>We may use companies and individuals that provide website hosting, cloud storage, email, communications, customer-relationship management, applicant tracking, recruiting support, analytics, cybersecurity, IT support, payment or accounting support, document management, screening, legal, immigration, audit, insurance, and other professional services. These recipients may process information only for authorized purposes and subject to applicable obligations.</p>
+                        <h4 class="legal-doc__sub">Clients, Partners and Recruiting Recipients</h4>
+                        <p>When you seek or participate in an opportunity, we may disclose relevant information to clients, prospective clients, end clients, prime vendors, managed service providers, vendor-management systems, implementation partners, subcontractors, and other parties involved in evaluating, arranging, or administering the opportunity. We disclose information that is reasonably relevant to the relationship and use appropriate notice or authorization where required.</p>
+                        <h4 class="legal-doc__sub">Legal, Safety and Corporate Events</h4>
+                        <p>We may disclose information when we reasonably believe disclosure is required by law, legal process, a government request, an audit, or an applicable contract; is necessary to protect rights, safety, security, or property; or is needed to investigate fraud, misconduct, or misuse. Information may also be disclosed in connection with a merger, financing, acquisition, reorganization, sale of assets, due diligence process, or similar corporate event, subject to appropriate safeguards.</p>
+                        <h4 class="legal-doc__sub">At Your Direction</h4>
+                        <p>We may disclose information with your consent, at your direction, or for another purpose that we explain when collecting the information.</p>
+                        <h3 class="legal-doc__h" id="privacy-s6">6. Client-Directed Processing</h3>
+                        <p>AQYRA may process personal information on behalf of a client while providing consulting, technology, staffing, or managed services. In that situation, the client determines the purposes and means of processing, and AQYRA processes the information according to the client’s instructions and the applicable agreement. Questions or requests concerning client-controlled information should generally be directed to that client.</p>
+                        <h3 class="legal-doc__h" id="privacy-s7">7. Cookies, Analytics and Online Choices</h3>
+                        <p>The Site may use cookies, pixels, logs, and similar technologies to support essential functions, remember preferences, understand traffic, measure performance, and protect the Site. Some technologies may be operated by analytics, hosting, security, or social-media providers.</p>
+                        <p>You can control many cookies through your browser settings and, when available, the Site’s cookie-preference tool. Blocking cookies may affect Site functionality. The Site may not respond to a browser’s “Do Not Track” setting because there is no uniform industry standard for that signal.</p>
+                        <p>Where applicable law requires it, we will treat a legally recognized browser-based opt-out preference signal, such as Global Privacy Control, as a request to opt out for the browser or device that sends the signal.</p>
+                        <h3 class="legal-doc__h" id="privacy-s8">8. Sale, Sharing and Targeted Advertising</h3>
+                        <p>AQYRA does not sell personal information in exchange for money. We do not sell or use applicant, candidate, consultant, résumé, or contact-form information for third-party targeted advertising.</p>
+                        <p>Some privacy laws may define “sale,” “sharing,” or “targeted advertising” broadly enough to include certain disclosures of online identifiers or Site activity to analytics, advertising, or social-media technology providers, even when no money changes hands. If AQYRA uses technology that creates an applicable opt-out right, you may exercise that right through the Site’s available privacy controls, a legally recognized opt-out signal, or the contact methods in <a href="#privacy-s17" data-legal-jump>Section 17</a>.</p>
+                        <h3 class="legal-doc__h" id="privacy-s9">9. Data Retention</h3>
+                        <p>We retain personal information only for as long as reasonably necessary for the purposes described in this Policy, including maintaining business and recruiting relationships, considering candidates for current or future opportunities, providing services, meeting contractual commitments, resolving disputes, protecting security, enforcing agreements, and complying with legal obligations.</p>
+                        <p>Retention periods vary based on the type and sensitivity of the information, the relationship involved, the reason it was collected, operational needs, applicable limitation periods, and legal requirements. When information is no longer required, we may delete, deidentify, or securely dispose of it, subject to backup, archival, and legal-hold requirements.</p>
+                        <h3 class="legal-doc__h" id="privacy-s10">10. Data Security</h3>
+                        <p>AQYRA uses administrative, technical, and physical safeguards designed to protect personal information against unauthorized access, loss, misuse, alteration, or disclosure. Safeguards are selected based on the nature of the information and the circumstances in which it is processed.</p>
+                        <p>No security measure, website, transmission method, or storage system is completely secure. We cannot guarantee absolute security. You are responsible for using appropriate safeguards when communicating with us and for protecting your devices, accounts, and credentials.</p>
+                        <h3 class="legal-doc__h" id="privacy-s11">11. Your Privacy Rights</h3>
+                        <p>Depending on where you live and whether a particular law applies to AQYRA or the relevant information, you may have the right to:</p>
+                        <ul class="legal-doc__list" role="list">
+                            <li>request access to or confirmation of the personal information we process about you;</li>
+                            <li>request correction of inaccurate personal information;</li>
+                            <li>request deletion of personal information, subject to legal exceptions;</li>
+                            <li>receive a portable copy of certain personal information;</li>
+                            <li>opt out of certain sales, sharing, targeted advertising, or profiling;</li>
+                            <li>limit certain uses or disclosures of sensitive personal information;</li>
+                            <li>withdraw consent where processing is based on consent;</li>
+                            <li>appeal a decision concerning a privacy request where applicable; and</li>
+                            <li>exercise privacy rights without unlawful discrimination or retaliation.</li>
+                        </ul>
+                        <p>To submit a request, email <a href="mailto:hello@aqyra.com">hello@aqyra.com</a> or use the contact information in <a href="#privacy-s17" data-legal-jump>Section 17</a>. Please identify the right you wish to exercise and provide enough information for us to locate the relevant records. We may request additional information to verify your identity and authority. We will use verification information only for that purpose and will respond within the period required by applicable law.</p>
+                        <p>An authorized agent may submit a request when permitted by law. We may require proof of authorization and may ask you to verify your identity or confirm the request directly. Certain information may be exempt from a request, and we may retain information when required or permitted by law. If we deny an appealable request, we will explain how to appeal when applicable.</p>
+                        <h3 class="legal-doc__h" id="privacy-s12">12. California Privacy Disclosures</h3>
+                        <p>For California residents, the categories of personal information AQYRA may collect include identifiers and contact information; professional, employment, and education information; business communications; internet or electronic activity; approximate location; and sensitive personal information collected for recruiting, employment, security, or legal purposes. The sources, purposes, recipient categories, and retention criteria for this information are described throughout this Policy.</p>
+                        <p>If the California Consumer Privacy Act applies to AQYRA and your information, you may have rights to know, access, correct, delete, obtain portability, opt out of sale or sharing, limit certain uses of sensitive personal information, and receive equal treatment. AQYRA does not sell personal information for money. Requests may be submitted using the methods in <a href="#privacy-s17" data-legal-jump>Section 17</a>.</p>
+                        <h3 class="legal-doc__h" id="privacy-s13">13. Communication Choices</h3>
+                        <p>You may opt out of promotional emails by using the unsubscribe instructions in the message or contacting us. You may opt out of promotional text messages by following the instructions provided with the message. We may continue to send nonpromotional communications concerning an inquiry, application, assignment, service, security matter, legal notice, or existing business relationship.</p>
+                        <h3 class="legal-doc__h" id="privacy-s14">14. Privacy of Children</h3>
+                        <p>The Site is intended for business and employment-related audiences and is not directed to children under 13. AQYRA does not knowingly collect personal information from children under 13 through the Site. If you believe a child has provided personal information to us, please contact us so that we can review and, when appropriate, delete it.</p>
+                        <h3 class="legal-doc__h" id="privacy-s15">15. International Visitors</h3>
+                        <p>AQYRA is based in the United States. If you access the Site from another country, your information may be transferred to, stored in, or processed in the United States and other countries where AQYRA, its clients, partners, or service providers operate. Privacy laws in those locations may differ from those in your country.</p>
+                        <p>Where required, AQYRA relies on an appropriate legal basis and transfer mechanism for applicable processing. Depending on local law, you may have additional rights. You may contact us to ask about rights that apply to your information.</p>
+                        <h3 class="legal-doc__h" id="privacy-s16">16. Third-Party Sites and Services</h3>
+                        <p>The Site may contain links to job boards, vendor portals, social networks, partner sites, and other third-party services. AQYRA does not control their privacy or security practices. Information you provide to a third party is governed by that party’s privacy policy and terms. We encourage you to review those materials before providing personal information.</p>
+                        <h3 class="legal-doc__h" id="privacy-s17">17. Contact Us</h3>
+                        <p>Questions, concerns, and privacy requests may be directed to:</p>
+                        <address class="legal-doc__address">AQYRA Consulting, LLC<br>1 Tower Center Boulevard, 15th Floor, Suite 1510, East Brunswick, New Jersey 08816, United States<br>Phone: <a href="tel:+16099600800">+1 (609) 960-0800</a><br>Email: <a href="mailto:hello@aqyra.com">hello@aqyra.com</a><br>Website: <a href="https://www.aqyra.com/">www.aqyra.com</a></address>
+                        <h3 class="legal-doc__h" id="privacy-s18">18. Changes to This Policy</h3>
+                        <p>AQYRA may update this Privacy Policy to reflect changes in our practices, technology, services, or legal obligations. The “Last updated” date identifies the most recent revision. We will provide additional notice when required by applicable law. We encourage you to review the Policy periodically.</p>
+                        </div>
+                    </article>
+                    <article class="legal-doc" id="disclaimer" data-legal-doc="disclaimer" aria-labelledby="disclaimer-title">
+                        <header class="legal-doc__intro">
+                            <p class="legal-doc__org">AQYRA Consulting, LLC</p>
+                            <h2 class="legal-doc__title" id="disclaimer-title">Website Disclaimer</h2>
+                            <p class="legal-doc__updated">Last updated: December 26, 2026</p>
+                        </header>
+                        <details class="legal-toc">
+                            <summary class="legal-toc__summary">In this document</summary>
+                            <ol class="legal-toc__list" role="list">
+                                <li><a href="#disclaimer-s1" data-legal-jump>1. General Information Only</a></li>
+                                <li><a href="#disclaimer-s2" data-legal-jump>2. No Offer, Commitment, or Contract</a></li>
+                                <li><a href="#disclaimer-s3" data-legal-jump>3. Consulting, Technology, and Delivery Information</a></li>
+                                <li><a href="#disclaimer-s4" data-legal-jump>4. Results, Savings, Timelines, and Illustrative Statements</a></li>
+                                <li><a href="#disclaimer-s5" data-legal-jump>5. Staffing, Recruiting, and Career Information</a></li>
+                                <li><a href="#disclaimer-s6" data-legal-jump>6. Candidate and Consultant Information</a></li>
+                                <li><a href="#disclaimer-s7" data-legal-jump>7. Client, Vendor, Partner, and Project References</a></li>
+                                <li><a href="#disclaimer-s8" data-legal-jump>8. Testimonials, Statements, and Images</a></li>
+                                <li><a href="#disclaimer-s9" data-legal-jump>9. Third-Party Websites, Tools, and Content</a></li>
+                                <li><a href="#disclaimer-s10" data-legal-jump>10. Intellectual Property</a></li>
+                                <li><a href="#disclaimer-s11" data-legal-jump>11. Accuracy, Availability, and Changes</a></li>
+                                <li><a href="#disclaimer-s12" data-legal-jump>12. Security and Electronic Communications</a></li>
+                                <li><a href="#disclaimer-s13" data-legal-jump>13. Disclaimer of Warranties</a></li>
+                                <li><a href="#disclaimer-s14" data-legal-jump>14. Limitation of Liability</a></li>
+                                <li><a href="#disclaimer-s15" data-legal-jump>15. Privacy and Other Terms</a></li>
+                                <li><a href="#disclaimer-s16" data-legal-jump>16. Updates to This Disclaimer</a></li>
+                                <li><a href="#disclaimer-s17" data-legal-jump>17. Contact Us</a></li>
+                            </ol>
+                        </details>
+                        <div class="legal-doc__body">
+                        <p>This Website Disclaimer applies to aqyra.com and any other website, webpage, portal, or digital property operated by AQYRA Consulting, LLC that links to this Disclaimer (collectively, the “Site”). References to “AQYRA,” “we,” “us,” or “our” mean AQYRA Consulting, LLC.</p>
+                        <p>By accessing or using the Site, you acknowledge that you have read and understood this Disclaimer. If you do not agree with it, please discontinue use of the Site.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s1">1. General Information Only</h3>
+                        <p>The Site is provided for general business and informational purposes. Its content is not legal, financial, tax, accounting, investment, employment, immigration, cybersecurity, regulatory, or other professional advice, and it should not be treated as a substitute for advice tailored to your circumstances. You should consult qualified advisers before acting on information found on the Site.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s2">2. No Offer, Commitment, or Contract</h3>
+                        <p>Descriptions of AQYRA services, capabilities, delivery models, experience, personnel, processes, and potential outcomes are general in nature. Nothing on the Site constitutes or creates:</p>
+                        <ul class="legal-doc__list" role="list">
+                            <li>a binding offer, proposal, quotation, statement of work, service-level commitment, or guarantee;</li>
+                            <li>an employment offer, staffing commitment, agency relationship, partnership, joint venture, fiduciary relationship, or other contractual relationship; or</li>
+                            <li>a promise that any service, consultant, candidate, role, technology, price, schedule, location, or delivery model is available or appropriate for a particular need.</li>
+                        </ul>
+                        <p>A relationship with AQYRA is created only through a written agreement signed by authorized representatives of the applicable parties. If this Site conflicts with such an agreement, the signed agreement controls to the extent of the conflict.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s3">3. Consulting, Technology, and Delivery Information</h3>
+                        <p>Business consulting, data and clear insight, technology and delivery, remote support, modernization, integration, automation, and related services are highly dependent on each client’s environment, objectives, information, systems, resources, participation, and constraints. Any approach, example, framework, assessment, roadmap, or proposed solution described on the Site is illustrative and must be evaluated for the specific engagement.</p>
+                        <p>AQYRA does not represent or warrant that a particular approach will be suitable, compatible, secure, uninterrupted, compliant, or successful in every environment. Preliminary observations, assessments, and high-level proposals may change after discovery, validation, technical review, or the receipt of additional information.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s4">4. Results, Savings, Timelines, and Illustrative Statements</h3>
+                        <p>Any statement concerning potential savings, efficiency, productivity, return on investment, delivery speed, staffing flexibility, performance, or other business benefit is an estimate or illustration—not a guaranteed result. Actual outcomes vary and may depend on factors including:</p>
+                        <ul class="legal-doc__list" role="list">
+                            <li>the scope, complexity, quality, and readiness of the client’s existing environment;</li>
+                            <li>team composition, skills, availability, geography, rates, work authorization, and time-zone requirements;</li>
+                            <li>the accuracy and completeness of information provided to AQYRA;</li>
+                            <li>client decisions, access, cooperation, governance, dependencies, and third-party performance; and</li>
+                            <li>changes in law, market conditions, technology, security risks, or project requirements.</li>
+                        </ul>
+                        <p>Percentages, comparisons, examples, and cost scenarios appearing on the Site are not quotes or promises. Final scope, fees, assumptions, responsibilities, acceptance criteria, and performance terms must be documented in the applicable signed agreement.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s5">5. Staffing, Recruiting, and Career Information</h3>
+                        <p>Job openings, project opportunities, candidate requirements, compensation references, locations, work arrangements, and engagement durations may change, close, or be withdrawn at any time. AQYRA does not guarantee that an applicant or candidate will receive a response, interview, offer, assignment, placement, immigration benefit, sponsorship, or employment.</p>
+                        <p>Submitting a résumé, application, inquiry, or other information does not create an employment relationship, contract, promise of placement, or obligation to represent the individual. Hiring and assignment decisions may be made by AQYRA, a client, a prime vendor, an implementation partner, or another authorized party, depending on the opportunity.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s6">6. Candidate and Consultant Information</h3>
+                        <p>Candidate profiles, résumés, qualifications, references, availability, compensation expectations, work authorization, and other information may include information supplied by candidates or third parties. AQYRA may review or verify such information according to the requirements of a particular role, applicable law, and the relevant agreement, but does not warrant that all information is complete, current, or error-free.</p>
+                        <p>Any screening, background check, credential review, work-authorization review, or reference check is subject to the scope authorized for the engagement and applicable legal requirements. Clients remain responsible for their own evaluation, interview, selection, supervision, workplace, access, and hiring decisions unless a signed agreement expressly provides otherwise.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s7">7. Client, Vendor, Partner, and Project References</h3>
+                        <p>The Site may identify or display the names, logos, trademarks, service marks, or other brand elements of clients, prospective clients, vendors, prime vendors, implementation partners, alliances, technology providers, or other organizations. These materials remain the property of their respective owners.</p>
+                        <p>A reference may reflect a direct engagement, work performed by AQYRA personnel or consultants, or an assignment delivered through a prime vendor, systems integrator, alliance, implementation partner, or other intermediary. Unless expressly stated, inclusion on the Site does not necessarily mean that AQYRA has a direct contractual relationship with the identified organization, or that the organization endorses, sponsors, is affiliated with, or maintains a current engagement with AQYRA.</p>
+                        <p>Project and relationship references are presented only to describe relevant experience or delivery context. They should not be interpreted as a representation of exclusivity, continuing work, authorization to speak for another organization, or ownership of another party’s brand.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s8">8. Testimonials, Statements, and Images</h3>
+                        <p>Testimonials, quotations, case examples, success stories, or similar statements reflect the circumstances and views associated with the particular example. They do not guarantee that another person or organization will receive the same result.</p>
+                        <p>Photographs and visual elements on the Site may be illustrative, licensed stock imagery, or design assets. Unless specifically identified, a person appearing in an image should not be understood to be an AQYRA employee, consultant, candidate, client, executive, or endorser.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s9">9. Third-Party Websites, Tools, and Content</h3>
+                        <p>The Site may link to or display content, platforms, social media pages, tools, software, or services operated by third parties. These references are provided for convenience and informational purposes. AQYRA does not control and is not responsible for third-party availability, security, accuracy, content, terms, privacy practices, products, or services.</p>
+                        <p>A link or reference does not, by itself, imply endorsement, sponsorship, approval, or affiliation. Your access to and use of third-party resources is at your own risk and is governed by the third party’s terms and policies.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s10">10. Intellectual Property</h3>
+                        <p>Unless otherwise stated, the Site and its original content, design, text, graphics, images, layout, software, and other materials are owned by or licensed to AQYRA and are protected by applicable intellectual-property laws. AQYRA names, logos, taglines, and brand elements may not be used in a manner that suggests affiliation, approval, or endorsement without prior written permission.</p>
+                        <p>You may view and print reasonable portions of the Site for your internal, noncommercial informational use. Except as permitted by law or expressly authorized in writing, you may not reproduce, republish, modify, distribute, sell, license, scrape, frame, mirror, reverse engineer, or commercially exploit Site content.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s11">11. Accuracy, Availability, and Changes</h3>
+                        <p>AQYRA makes reasonable efforts to present useful information, but does not promise that Site content is accurate, complete, current, available, or free from errors. Information may become outdated, and typographical, technical, or other errors may occur. AQYRA may add, remove, suspend, or revise Site content or functionality at any time without notice.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s12">12. Security and Electronic Communications</h3>
+                        <p>No website, email system, transmission method, or electronic storage method can be guaranteed to be completely secure or free from harmful code. AQYRA does not warrant that the Site or communications sent through it will be uninterrupted, confidential, secure, error-free, or free of viruses or other harmful components.</p>
+                        <p>Do not submit Social Security numbers, passport details, financial-account information, medical information, passwords, or other highly sensitive information through a general website form or ordinary email unless AQYRA specifically requests it through an authorized and appropriate process. You are responsible for maintaining suitable security controls, backups, and safeguards for your devices and information.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s13">13. Disclaimer of Warranties</h3>
+                        <p class="legal-doc__caps">TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, THE SITE AND ALL CONTENT ARE PROVIDED “AS IS” AND “AS AVAILABLE,” WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE. AQYRA DISCLAIMS ALL WARRANTIES, INCLUDING WARRANTIES OF ACCURACY, COMPLETENESS, AVAILABILITY, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, SECURITY, AND FREEDOM FROM HARMFUL CODE.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s14">14. Limitation of Liability</h3>
+                        <p class="legal-doc__caps">TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, AQYRA AND ITS OWNERS, DIRECTORS, OFFICERS, EMPLOYEES, CONSULTANTS, CONTRACTORS, AFFILIATES, LICENSORS, AND SERVICE PROVIDERS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA, GOODWILL, BUSINESS OPPORTUNITY, OR BUSINESS INTERRUPTION, ARISING FROM OR RELATED TO THE SITE, SITE CONTENT, THIRD-PARTY RESOURCES, OR RELIANCE ON INFORMATION AVAILABLE THROUGH THE SITE.</p>
+                        <p>Some jurisdictions do not allow certain warranty exclusions or limitations of liability. In those jurisdictions, these provisions apply only to the maximum extent permitted by law and do not limit rights that cannot lawfully be waived.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s15">15. Privacy and Other Terms</h3>
+                        <p>Personal information collected through the Site is addressed in the AQYRA <a href="legal.html#privacy-policy" data-legal-open="privacy">Privacy Policy</a>. Additional notices, consents, platform terms, applicant disclosures, or signed agreements may apply to particular interactions, services, applications, or engagements. This Disclaimer supplements those materials and does not replace them.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s16">16. Updates to This Disclaimer</h3>
+                        <p>AQYRA may revise this Disclaimer from time to time. The “Last updated” date shows when it was most recently revised. Changes become effective when posted unless a later date is stated. Your continued use of the Site after an update constitutes acknowledgment of the revised Disclaimer, subject to applicable law.</p>
+                        <h3 class="legal-doc__h" id="disclaimer-s17">17. Contact Us</h3>
+                        <p>Questions regarding this Disclaimer may be directed to:</p>
+                        <address class="legal-doc__address">AQYRA Consulting, LLC<br>1 Tower Center Boulevard, 15th Floor, Suite 1510, East Brunswick, New Jersey 08816, United States<br>Phone: <a href="tel:+16099600800">+1 (609) 960-0800</a><br>Email: <a href="mailto:hello@aqyra.com">hello@aqyra.com</a><br>Website: <a href="https://www.aqyra.com/">www.aqyra.com</a></address>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ SITE FOOTER (shared: keep identical on every page) ============ -->
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div class="divider" aria-hidden="true"><span class="divider__dot"></span></div>
+
+            <a class="site-footer__brand" href="./" aria-label="AQYRA Consulting, home">
+                <img class="brand__logo brand__logo--light"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.5"
+                     width="960" height="176" alt="AQYRA Consulting" loading="lazy">
+                <img class="brand__logo brand__logo--dark"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.5"
+                     width="960" height="176" alt="AQYRA Consulting" loading="lazy">
+            </a>
+
+            <!-- Same links as the header navigation: keep both in sync -->
+            <nav class="footer-nav" aria-label="Footer">
+                <ul class="footer-nav__list" role="list">
+                    <li><a class="footer-nav__link" href="about.html">About Us</a></li>
+                    <li><a class="footer-nav__link" href="business-consulting.html">Solutions</a></li>
+                    <li><a class="footer-nav__link" href="global-talent.html">Global Talent</a></li>
+                    <li><a class="footer-nav__link" href="alliances.html">Alliances</a></li>
+                    <li><a class="footer-nav__link" href="careers.html">Careers</a></li>
+                    <li><a class="footer-nav__link" href="contact.html">Let's Connect</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-social">
+                <h2 class="eyebrow footer-social__title" id="footer-social-title">Connect with us</h2>
+                <!-- Social profile URLs: replace href="#" with the real profile links -->
+                <ul class="footer-social__list" role="list" aria-labelledby="footer-social-title">
+                    <li>
+                        <a class="footer-social__link" href="#">
+                            <svg class="footer-social__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer-social__link" href="#">
+                            <svg class="footer-social__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+                            <span>Instagram</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer-social__link" href="#">
+                            <svg class="footer-social__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+                            <span>Facebook</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer-social__link" href="#">
+                            <svg class="footer-social__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+                            <span>X</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="site-footer__bottom">
+                <p class="site-footer__copy">&copy; <span data-current-year>2026</span> AQYRA</p>
+                <ul class="site-footer__legal" role="list">
+                    <li><a class="site-footer__legal-link" href="legal.html#disclaimer" data-legal-open="disclaimer">Disclaimer</a></li>
+                    <li><a class="site-footer__legal-link" href="legal.html#privacy-policy" data-legal-open="privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js?v=0.3.5" defer></script>
+</body>
+</html>

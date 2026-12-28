@@ -7,6 +7,74 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-28
+
+### Added
+- **Privacy Policy and Disclaimer pop-up**, with the text from `docs/Privacy Policy CONTENT.docx` and `docs/Disclaimer CONTENT.docx` (checked word for word):
+  - clicking "Disclaimer" or "Privacy Policy" (footer of every page, and the note under the Let's Connect form) opens a pop-up in the site's style: "AQYRA Consulting, LLC", the document title and "Last updated" in the header, **Privacy Policy | Disclaimer** tabs side by side, a collapsible "In this document" contents list, the scrolling document and a Close button
+  - keyboard friendly: focus moves into the pop-up, arrow keys switch tabs, Escape closes and focus returns to the link; a click on the dimmed backdrop also closes it, and the page behind doesn't scroll
+  - light and dark themes; near full-screen on phones
+  - the text lives once, in the new `legal.html`, which the pop-up loads on first use (prefetched on hover). Without JavaScript the links open `legal.html` as a normal page.
+- **Technology & Delivery page content**, built from the design with its copy, in the same layout as Business Consulting:
+  - hero "Build on what works. / Change what needs to." with a new dawn scene of rolling waves traced by fine contour lines, and the star (no hero button, as in the design)
+  - "Built for your environment": heading left, copy right, with "Our first conversation is complimentary."
+  - "How we make it real.": five rows (Assess & architect, Modernize & optimize, Integrate & automate, Custom applications, Delivery & support), title left in alternating red and dark, red-dot bullets right
+  - "Understand. Shape. Deliver. Improve.": four rows with red titles
+  - red gradient CTA card "Keep what works. Improve what matters. Build what's next." with a white "Start a Conversation →" button (opens Let's Connect with Technology & Delivery preselected)
+- **Our Focus Area page content**, built from the design with its copy, in the same layout as the other Solutions pages:
+  - hero "More capability. More control. / A smarter way forward." with a new dawn scene: a sunburst on the left and snow-capped mountains on the right (the rays stay short so they don't run behind the text), plus the star
+  - "Close guidance. Distributed delivery." intro, "Four practical ways we help you do more." (Managed delivery, Dedicated remote teams, Applied AI & automation, Practical modernization), each with a small pill under its title (e.g. "Potentially 40–60% lower delivery costs"), and "Talk. Assess. Recommend. Decide." (four rows)
+  - red CTA card "A better use of your budget." with "Talk Through the Work →" (opens Let's Connect)
+- **Data & Clear Insight page content**, built from the design with its copy, in the same layout as the other Solutions pages:
+  - hero "Your data should help you / decide what to do next." with a new dawn scene of misty ranges mirrored in a still lake (sun glints and ripples on the water, sun left) and the star
+  - "Start with the decision" intro, "Five places we help." (Set the goal, Get the data ready, Connect your systems, Reports & dashboards, Analytics for action), "From question to action." (four rows)
+  - red CTA card "Bring us the question. We'll help find the answer." with "Start a Conversation →" (opens Let's Connect with the Data option preselected)
+- **Business Consulting page content**, built from the design with its copy:
+  - hero "Start with your business. / Then shape the path forward." with a new dawn scene of sand dunes (shaded slip faces, sun right) and the star
+  - "No preset answers" intro, "Five ways we turn challenges into action." (five rows), "Advice when you need direction. / Execution when you're ready." (Advisory only, Advisory + execution, Ongoing improvement)
+  - red CTA card "Bring us the challenge. We'll help define the path." with "Start a Conversation →" (opens Let's Connect with Business Consulting preselected)
+- **Page name in red on top of every Solutions page hero** (e.g. "BUSINESS CONSULTING"), replacing the "01 — Solutions" kicker.
+- **Solutions menu** in the header of every page, built from the design with its copy:
+  - desktop (from 1100px): hovering or clicking "Solutions" opens a four-column panel under the header (red top edge, dividers): 01 Business Consulting, 02 Data & Clear Insight, 03 Technology & Delivery, 04 Our Focus Area, each with its short text and "Explore →". "Solutions" turns red with an underline and the caret flips while it's open.
+  - works with the keyboard (Enter, Tab, Escape) and touch; closes on pointer leave, an outside click or Escape
+  - mobile menu: "Solutions" expands a numbered sub-list
+- **Four Solutions pages:** `business-consulting.html`, `data-insight.html`, `technology-delivery.html`, `focus-area.html`. Each has a full-screen hero with its own dawn scene and the star, the page name in red on top, and the full content described above.
+- **Global Talent page** (`global-talent.html`), built from the design with its copy:
+  - full-screen hero "Talent without borders. / Built around your needs." with the star and a new dawn scene: wide, low hazy ranges under a low sun on the left, and two small flocks of birds that drift slowly (they move above the headline on tablets and phones and never touch the text)
+  - "Four ways we help you build.": four service cards with a red top edge (Contract talent, Project staffing, Remote & offshore teams, Full-time placement), each with a small grey label, a red tagline and red dot bullets; the Remote & offshore card carries the "Potential 60–70% lower talent costs" pill. 2 × 2 from 900px, stacked below.
+  - closing "Let's build what's next, together." with "Talk to Us →", which opens Let's Connect with "Global Talent" preselected (`?area=talent`)
+  - Global Talent links in the header and footer of every page now go here
+- **Careers page** (`careers.html`), built from the design with its copy:
+  - full-screen hero "You've got skills — / We've got projects" with a "Get Started →" button that scrolls to the form
+  - "What you can expect from us.": four cards with a red top edge (Clarity up front, Your say-so, Interview ready, Beside you); 2 columns from 640px, 4 from 900px
+  - "Introduce yourself." profile form: first and last name, email, phone, primary skill, preferred location, résumé (file) and "Submit Profile →"
+  - Careers links in the header and footer of every page now go here
+- **Dawn hero scenes on every inner page** (About Us, Alliances, Let's Connect, Careers), one family of crisp vector landscapes at sunrise:
+  - alpine peaks (About Us), rolling ridges (Alliances), a misty range (Let's Connect), pine-forest hills (Careers)
+  - each layer fades from its colour into morning mist, so the scenes stay faded but crisp, with paler, warmer distant layers
+  - a soft veil behind the headline, and suns placed beside the text, keep the banner statements in front
+  - light and dark versions (new `--dawn-*` tokens); they replace the earlier alpine (`--alp-*`) and misty (`--mist-*`) scenes and the Alliances hero ridges
+- **Let's Connect page** (`contact.html`), built from the design with its copy:
+  - full-screen hero "Tell us where you are. / We'll meet you there." with the misty-range dawn scene and the star
+  - form card "What would you like to achieve?" with first and last name, work email, phone (+1), "How can we help?", subject, message, the Privacy Policy / Disclaimer note and a "Send Message →" button. Fields pair up from 640px.
+  - "Reach AQYRA" details: "The right conversation, in the right place.", email (hello@aqyra.com), phone (+1 (609) 960-0800, tap to call) and the East Brunswick headquarters address
+  - two columns from 900px (form left, details right); stacked on phones
+- **Form behaviour** (`main.js`, shared by Let's Connect and Careers): accessible validation (inline messages, `aria-invalid`, focus moves to the first problem). A valid form opens the visitor's email app with a pre-filled message to hello@aqyra.com, because the site is static. Each form configures this through `data-*` attributes. On Careers, a chosen résumé gets a reminder to attach it. `?area=alliances` preselects "Alliances & Partnerships" `?area=talent` preselects "Global Talent", and `?area=business` / `data` / `technology` preselect the matching solution on Let's Connect.
+
+### Changed
+- **Every "Let's Connect" link now goes to `contact.html`:** header button, footer link, the homepage "Start a conversation" button and the About Us and Alliances CTAs. "Request Our Partner Agreement" opens the form with Alliances preselected.
+- On the Let's Connect page, the header's Let's Connect button and footer link are marked as the current page.
+- `.cpanel.yml` also deploys `legal.html`, `global-talent.html`, the four Solutions pages, `contact.html` and `careers.html`.
+- The footer's "Solutions" link points to `business-consulting.html`.
+- The desktop nav pill drops its `backdrop-filter` (it would trap the Solutions panel inside the pill; nothing scrolls under the header, so it looks the same).
+- Asset version bumped to `?v=0.3.5`.
+
+### Notes
+- The page uses the site-wide footer (with the social links) for consistency, rather than the slim footer in the mockup.
+- The "How can we help?" options weren't in the design. They currently list the site's service areas and need confirming.
+- The Careers form sends to hello@aqyra.com, because the design gave no careers address.
+- The Careers and Global Talent pages use the site-wide footer, rather than the slim footer in the mockups.
+
 ## [0.3.4] - 2026-12-28
 
 ### Added

@@ -18,4 +18,4 @@ deployment:
     # Deliberately hard-coded to the testing folder, so it can never touch the domain root.
     - /bin/rm -rf $HOME/aqyra.com/testing/includes $HOME/aqyra.com/testing/index.php
     # Every page must be listed here, or it will not be deployed.
-    - /bin/cp -R index.html about.html alliances.html .htaccess assets $DEPLOYPATH
+    - /bin/cp -R index.html about.html alliances.html global-talent.html business-consulting.html data-insight.html technology-delivery.html focus-area.html careers.html contact.html legal.html .htaccess assets $DEPLOYPATH

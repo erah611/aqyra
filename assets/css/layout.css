@@ -133,6 +133,105 @@
     padding-block: 0.9375rem;
 }
 
+/* Solutions menu ----------------------------------------------------------
+   Mobile menu: "Solutions" expands a numbered sub-list. From 1100px it
+   becomes a four-column panel under the header (responsive.css).
+   main.js toggles .is-open on the item and aria-expanded on the button. */
+
+.site-nav__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 100%;
+    text-align: left;
+}
+
+.site-nav__caret {
+    flex-shrink: 0;
+    width: 0.625rem;
+    height: 0.375rem;
+    fill: currentColor;
+    transition: rotate var(--duration) var(--ease);
+}
+
+.site-nav__item--menu.is-open > .site-nav__toggle,
+.site-nav__toggle--current {
+    color: var(--color-accent);
+}
+
+.site-nav__item--menu.is-open .site-nav__caret {
+    rotate: 180deg;
+}
+
+.mega-menu {
+    display: none;
+}
+
+.site-nav__item--menu.is-open > .mega-menu {
+    display: block;
+}
+
+.mega-menu__list {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0 0 var(--space-2) var(--space-3);
+}
+
+.mega-menu__link {
+    display: grid;
+    grid-template-columns: 1.375rem 1fr;   /* numbers line up */
+    align-items: baseline;
+    column-gap: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    transition: background-color var(--duration) var(--ease);
+}
+
+.mega-menu__num {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--color-accent);
+}
+
+.mega-menu__title {
+    font-size: var(--fs-base);
+    font-weight: 500;
+    color: var(--color-text);
+    transition: color var(--duration) var(--ease);
+}
+
+/* The mobile list shows number + title only */
+.mega-menu__text,
+.mega-menu__cta {
+    display: none;
+}
+
+.mega-menu__link:hover {
+    background-color: var(--color-accent-soft);
+}
+
+.mega-menu__link:hover .mega-menu__title,
+.mega-menu__link[aria-current="page"] .mega-menu__title {
+    color: var(--color-accent);
+}
+
+.mega-menu__arrow {
+    width: 0.875rem;
+    height: 0.875rem;
+    transition: translate var(--duration) var(--ease);
+}
+
+/* Without JavaScript the sub-list is always shown in the mobile menu */
+.no-js .mega-menu {
+    display: block;
+}
+
+.no-js .site-nav__caret {
+    display: none;
+}
+
 /* Without JavaScript the menu cannot open, so show the links inline. */
 .no-js .menu-toggle {
     display: none;
@@ -259,4 +358,307 @@
 
 .site-footer__legal-link {
     color: var(--color-text-body);
+}
+
+/* Legal documents + pop-up ----------------------------------------------
+   The Privacy Policy and Disclaimer live in legal.html. On every page,
+   main.js loads them into a <dialog> (Privacy Policy | Disclaimer tabs)
+   when a [data-legal-open] link is clicked. Without JavaScript the links
+   simply open legal.html. Document styles are shared by both.
+   ------------------------------------------------------------------------ */
+
+.legal-doc__org {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.legal-doc__title {
+    margin-top: var(--space-2);
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+}
+
+.legal-doc__updated {
+    margin-top: var(--space-2);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+/* "In this document": collapsible table of contents */
+.legal-toc {
+    margin-top: var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-line);
+}
+
+.legal-toc__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+    list-style: none;
+}
+
+.legal-toc__summary::-webkit-details-marker {
+    display: none;
+}
+
+.legal-toc__summary::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-block: 0.3125rem solid transparent;
+    border-left: 0.4375rem solid var(--color-accent);
+    transition: rotate var(--duration) var(--ease);
+}
+
+.legal-toc[open] > .legal-toc__summary::before {
+    rotate: 90deg;
+}
+
+.legal-toc__list {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    padding-left: var(--space-5);
+}
+
+.legal-toc__list a {
+    font-size: var(--fs-sm);
+    color: var(--color-text-body);
+}
+
+.legal-toc__list a:hover {
+    color: var(--color-accent);
+}
+
+.legal-doc__body {
+    padding-top: var(--space-5);
+    font-size: var(--fs-base);
+    line-height: 1.75;
+    color: var(--color-text-body);
+}
+
+.legal-doc__body > * + * {
+    margin-top: var(--space-4);
+}
+
+.legal-doc__h {
+    margin-top: var(--space-7);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-text);
+    scroll-margin-top: var(--space-4);
+}
+
+.legal-doc__sub {
+    margin-top: var(--space-5);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.legal-doc__list {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.legal-doc__list li {
+    position: relative;
+    padding-left: 1.125rem;
+}
+
+.legal-doc__list li::before {
+    content: "";
+    position: absolute;
+    left: 0.125rem;
+    top: 0.72em;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+}
+
+/* Warranty / liability clauses written in capitals */
+.legal-doc__caps {
+    font-size: var(--fs-sm);
+    letter-spacing: 0.01em;
+}
+
+.legal-doc__address {
+    font-style: normal;
+}
+
+.legal-doc__body a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+/* Pop-up ---------------------------------------------------------------- */
+
+html.has-legal-modal {
+    overflow: hidden;   /* page behind stays still */
+}
+
+.legal-modal {
+    width: min(100% - 1.5rem, 50rem);
+    max-width: none;
+    height: min(100svh - 1.5rem, 54rem);
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.legal-modal[open] {
+    display: flex;
+    flex-direction: column;
+    animation: legal-modal-in 0.22s var(--ease);
+}
+
+.legal-modal::backdrop {
+    background: rgba(17, 19, 24, 0.55);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+@keyframes legal-modal-in {
+    from { opacity: 0; translate: 0 0.75rem; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+.legal-modal__head {
+    position: relative;
+    flex-shrink: 0;
+    padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.5rem) 0;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.legal-modal__head .legal-doc__title {
+    padding-right: 3rem;   /* room for the close button */
+}
+
+.legal-modal__close {
+    position: absolute;
+    top: clamp(1rem, 3vw, 1.75rem);
+    right: clamp(1rem, 3vw, 1.75rem);
+}
+
+/* Privacy Policy | Disclaimer, side by side */
+.legal-modal__tabs {
+    display: flex;
+    gap: var(--space-6);
+    margin-top: var(--space-5);
+}
+
+.legal-modal__tab {
+    position: relative;
+    padding-block: var(--space-3);
+    font-size: var(--fs-base);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    transition: color var(--duration) var(--ease);
+}
+
+.legal-modal__tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--color-accent);
+    scale: 0 1;
+    transition: scale var(--duration) var(--ease);
+}
+
+.legal-modal__tab:hover,
+.legal-modal__tab[aria-selected="true"] {
+    color: var(--color-text);
+}
+
+.legal-modal__tab[aria-selected="true"] {
+    font-weight: 600;
+}
+
+.legal-modal__tab[aria-selected="true"]::after {
+    scale: 1 1;
+}
+
+.legal-modal__tab:focus-visible {
+    outline-offset: 0.25rem;
+    border-radius: var(--radius-sm);
+}
+
+.legal-modal__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-5) clamp(1.25rem, 4vw, 2.5rem) var(--space-7);
+}
+
+.legal-modal__body:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+}
+
+/* Inside the pop-up the document's own heading moves into the header */
+.legal-modal .legal-doc__intro {
+    display: none;
+}
+
+.legal-modal .legal-toc {
+    margin-top: 0;
+}
+
+.legal-modal__status {
+    padding: var(--space-6) 0;
+    color: var(--color-text-muted);
+}
+
+.legal-modal__foot {
+    display: flex;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    padding: var(--space-4) clamp(1.25rem, 4vw, 2.5rem);
+    border-top: 1px solid var(--color-line);
+}
+
+.legal-modal__done {
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+    transition: background-color var(--duration) var(--ease);
+}
+
+.legal-modal__done:hover {
+    background: var(--color-accent-soft);
+}
+
+/* While the documents load (first click only, usually instant) */
+html.is-loading-legal,
+html.is-loading-legal * {
+    cursor: progress;
 }

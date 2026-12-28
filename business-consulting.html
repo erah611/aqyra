@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<!--
+    AQYRA Consulting: Business Consulting (Solutions)
+    Static HTML. See README.md for how to edit content and deploy.
+    When CSS/JS/logo files change, bump every "?v=" version string in this file.
+-->
+<html lang="en" class="no-js" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Business Consulting | AQYRA Consulting</title>
+    <meta name="description" content="Start with your business, then shape the path forward. AQYRA listens before recommending: assessment, roadmaps, process improvement, technology alignment and execution support.">
+    <meta name="theme-color" content="#f3f4f6">
+
+    <!-- Apply the saved (or system) theme before first paint to avoid a flash. -->
+    <script>
+        (function () {
+            var root = document.documentElement, theme = null;
+            try { theme = localStorage.getItem('aqyra-theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            root.setAttribute('data-theme', theme);
+            root.classList.remove('no-js');
+            root.classList.add('js');
+        })();
+    </script>
+
+    <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/base.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.5">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.5">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ============ SITE HEADER (shared: keep identical on every page) ============ -->
+    <header class="site-header" data-header>
+        <div class="container site-header__inner">
+            <a class="brand" href="./" aria-label="AQYRA Consulting, home">
+                <img class="brand__logo brand__logo--light"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.5"
+                     width="960" height="176" alt="AQYRA Consulting">
+                <img class="brand__logo brand__logo--dark"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.5"
+                     width="960" height="176" alt="AQYRA Consulting">
+            </a>
+
+            <div class="site-header__actions">
+                <nav class="site-nav" id="site-nav" aria-label="Primary">
+                    <ul class="site-nav__list" role="list">
+                        <li><a class="site-nav__link" href="about.html">About Us</a></li>
+                        <li class="site-nav__item site-nav__item--menu" data-submenu>
+                            <button class="site-nav__link site-nav__toggle site-nav__toggle--current" type="button" aria-expanded="false" aria-controls="solutions-menu" data-submenu-toggle>Solutions <svg class="site-nav__caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M0 0h10L5 6z"/></svg></button>
+                            <!-- Solutions menu: a panel under the header from 1100px (opens on hover / click), a sub-list in the mobile menu -->
+                            <div class="mega-menu" id="solutions-menu" data-submenu-panel>
+                                <ul class="mega-menu__list" role="list">
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="business-consulting.html" aria-current="page">
+                                        <span class="mega-menu__num">01</span>
+                                        <span class="mega-menu__title">Business Consulting</span>
+                                        <span class="mega-menu__text">Understand the challenge first. Then build the right path forward.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="data-insight.html">
+                                        <span class="mega-menu__num">02</span>
+                                        <span class="mega-menu__title">Data &amp; Clear Insight</span>
+                                        <span class="mega-menu__text">Turn the information you have into better business decisions.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="technology-delivery.html">
+                                        <span class="mega-menu__num">03</span>
+                                        <span class="mega-menu__title">Technology &amp; Delivery</span>
+                                        <span class="mega-menu__text">Make the technology your business depends on work better.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                <li class="mega-menu__item">
+                                    <a class="mega-menu__link" href="focus-area.html">
+                                        <span class="mega-menu__num">04</span>
+                                        <span class="mega-menu__title">Our Focus Area</span>
+                                        <span class="mega-menu__text">The emerging challenges we&rsquo;re helping businesses prepare for.</span>
+                                        <span class="mega-menu__cta">Explore <svg class="mega-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                                    </a>
+                                </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a class="site-nav__link" href="global-talent.html">Global Talent</a></li>
+                        <li><a class="site-nav__link" href="alliances.html">Alliances</a></li>
+                        <li><a class="site-nav__link" href="careers.html">Careers</a></li>
+                    </ul>
+                    <a class="btn btn--primary btn--sm site-nav__cta" href="contact.html">Let's Connect</a>
+                </nav>
+
+                <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+                    <svg class="icon theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+
+                <button class="icon-button menu-toggle" type="button" data-menu-toggle
+                        aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+                    <svg class="icon menu-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <svg class="icon menu-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ============ PAGE HERO ============ -->
+        <section class="page-hero" aria-labelledby="page-title">
+            <!-- Dawn scene (sand dunes with shaded slip faces, sun right): colours from --dawn-* tokens -->
+            <div class="scene scene--dawn" style="--sun-x: 80%; --sun-y: 80%;" aria-hidden="true">
+                <svg class="dawn" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" focusable="false">
+                    <defs>
+                        <radialGradient id="bc-sun"><stop offset="0" class="dawn-sun-core"/><stop offset="0.18" class="dawn-sun-core"/><stop offset="0.24" class="dawn-sun-glow"/><stop offset="1" class="dawn-sun-glow dawn-stop--clear"/></radialGradient>
+                        <linearGradient id="bc-l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l2"/><stop offset="1" class="dawn-mist"/></linearGradient>
+                        <linearGradient id="bc-l2" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l3"/><stop offset="1" class="dawn-mist"/></linearGradient>
+                        <linearGradient id="bc-l3" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l4"/><stop offset="1" class="dawn-mist"/></linearGradient>
+                        <linearGradient id="bc-l4" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l5"/><stop offset="1" class="dawn-mist"/></linearGradient>
+                    </defs>
+                    <circle cx="1150" cy="372" r="220" fill="url(#bc-sun)"/>
+                    <path fill="url(#bc-l1)" d="M-184 373C-20 373 46 349 145 349C163 357 268 371 368 371C514 371 572 354 659 354C684 361 826 374 963 374C1115 374 1176 342 1267 342C1285 353 1390 373 1490 373C1652 373 1716 346 1813 346C1825 355 1894 372 1960 372L1960 560L-184 560Z"/>
+                    <path class="dawn-shade" d="M145 349C163 357 268 371 368 371C290 375 149 371 145 349ZM659 354C684 361 826 374 963 374C856 378 665 375 659 354ZM1267 342C1285 353 1390 373 1490 373C1412 377 1271 371 1267 342ZM1813 346C1825 355 1894 372 1960 372C1908 376 1816 372 1813 346Z"/>
+                    <path fill="url(#bc-l2)" d="M-278 409C-135 409 -78 389 7 389C28 397 149 412 264 412C411 412 470 379 558 379C568 391 624 413 677 413C828 413 889 390 979 390C992 397 1067 410 1139 410C1284 410 1342 381 1429 381C1440 392 1504 412 1564 412L1564 560L-278 560Z"/>
+                    <path class="dawn-shade" d="M7 389C28 397 149 412 264 412C174 416 12 413 7 389ZM558 379C568 391 624 413 677 413C636 417 561 411 558 379ZM979 390C992 397 1067 410 1139 410C1083 414 982 411 979 390ZM1429 381C1440 392 1504 412 1564 412C1517 416 1432 410 1429 381Z"/>
+                    <path fill="url(#bc-l3)" d="M-106 451C35 451 91 418 176 418C194 430 300 451 401 451C528 451 578 417 654 417C671 428 770 450 866 450C1006 450 1062 422 1146 422C1162 432 1257 451 1348 451C1474 451 1524 414 1599 414C1613 428 1692 452 1768 452L1768 560L-106 560Z"/>
+                    <path class="dawn-shade" d="M176 418C194 430 300 451 401 451C322 455 180 449 176 418ZM654 417C671 428 770 450 866 450C792 454 658 448 654 417ZM1146 422C1162 432 1257 451 1348 451C1278 455 1150 449 1146 422ZM1599 414C1613 428 1692 452 1768 452C1709 456 1602 449 1599 414Z"/>
+                    <path fill="url(#bc-l4)" d="M-126 492C5 492 57 464 135 464C147 475 216 494 281 494C415 494 468 462 549 462C560 473 628 495 693 495C810 495 857 473 927 473C940 480 1014 492 1085 492C1197 492 1242 462 1309 462C1321 474 1391 496 1457 496C1569 496 1613 460 1680 460C1698 472 1801 494 1901 494L1901 560L-126 560Z"/>
+                    <path class="dawn-shade" d="M135 464C147 475 216 494 281 494C230 498 138 493 135 464ZM549 462C560 473 628 495 693 495C642 499 552 492 549 462ZM927 473C940 480 1014 492 1085 492C1030 496 930 494 927 473ZM1309 462C1321 474 1391 496 1457 496C1405 500 1312 494 1309 462ZM1680 460C1698 472 1801 494 1901 494C1823 498 1684 491 1680 460Z"/>
+                </svg>
+            </div>
+            <div class="container page-hero__inner">
+                <p class="page-hero__kicker">Business Consulting</p>
+                <h1 class="page-hero__title" id="page-title">
+                    <span class="page-hero__title-line">Start with your business.</span>
+                    <span class="page-hero__title-line heading-accent">Then shape the path forward.</span>
+                </h1>
+                <p class="page-hero__lead">Tell us what&rsquo;s happening today, what&rsquo;s in the way and what you want to accomplish. We listen before we recommend.</p>
+                    <span class="sparkle page-hero__star" aria-hidden="true">
+                        <img class="sparkle__img" src="assets/images/star-sparkle.png?v=0.3.5" width="320" height="320" alt="" decoding="async">
+                    </span>
+            </div>
+        </section>
+
+        <!-- ============ NO PRESET ANSWERS ============ -->
+        <section class="page-section" aria-labelledby="intro-title">
+            <div class="container">
+                <div class="page-section__inner split split--even">
+                    <div class="split__head">
+                        <p class="kicker kicker--plain">No preset answers</p>
+                        <h2 class="split__heading split__heading--sm" id="intro-title">We work with what you have, and focus on what needs to improve.</h2>
+                    </div>
+                    <div class="split__body">
+                        <p>We build around your business, not a predetermined solution.</p>
+                        <p><strong>Our first conversation is complimentary.</strong> When appropriate, we&rsquo;ll outline a high-level direction, so you can see our approach before you commit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FIVE WAYS ============ -->
+        <section class="page-section" aria-labelledby="ways-title">
+            <div class="container">
+                <div class="page-section__inner">
+                    <div class="section-intro">
+                        <h2 class="section-title section-title--barred" id="ways-title">Five ways we turn challenges into action.</h2>
+                        <p class="section-intro__sub">Each engagement is shaped around your priorities, pace and existing environment.</p>
+                    </div>
+                    <ul class="practice-list" role="list">
+                        <li class="practice-row">
+                            <h3 class="practice-row__title">Business assessment &amp; priorities</h3>
+                            <ul class="dot-list practice-row__list" role="list">
+                                <li>Listen to the people closest to the work</li>
+                                <li>Review processes, systems and constraints</li>
+                                <li>Clarify the problem and desired outcome</li>
+                                <li>Agree on what deserves attention first</li>
+                            </ul>
+                        </li>
+                        <li class="practice-row">
+                            <h3 class="practice-row__title">Strategy &amp; transformation roadmaps</h3>
+                            <ul class="dot-list practice-row__list" role="list">
+                                <li>Define realistic goals and success measures</li>
+                                <li>Compare options, dependencies and risks</li>
+                                <li>Set priorities, timing and ownership</li>
+                                <li>Build a roadmap your team can follow</li>
+                            </ul>
+                        </li>
+                        <li class="practice-row">
+                            <h3 class="practice-row__title">Process &amp; operational improvement</h3>
+                            <ul class="dot-list practice-row__list" role="list">
+                                <li>Map how work moves today</li>
+                                <li>Find delays, duplication and wasted effort</li>
+                                <li>Redesign workflows around the people using them</li>
+                                <li>Improve control, consistency and visibility</li>
+                            </ul>
+                        </li>
+                        <li class="practice-row">
+                            <h3 class="practice-row__title">Technology evaluation &amp; alignment</h3>
+                            <ul class="dot-list practice-row__list" role="list">
+                                <li>Understand what your current tools do well</li>
+                                <li>Identify gaps before considering replacement</li>
+                                <li>Evaluate platforms, vendors and costs objectively</li>
+                                <li>Recommend a right-sized solution and approach</li>
+                            </ul>
+                        </li>
+                        <li class="practice-row">
+                            <h3 class="practice-row__title">Governance, change &amp; execution support</h3>
+                            <ul class="dot-list practice-row__list" role="list">
+                                <li>Define responsibilities, decisions and checkpoints</li>
+                                <li>Coordinate internal teams and trusted partners</li>
+                                <li>Prepare people and processes for change</li>
+                                <li>Track progress, risks and business outcomes</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ADVICE / EXECUTION ============ -->
+        <section class="page-section" aria-labelledby="modes-title">
+            <div class="container">
+                <div class="page-section__inner">
+                    <h2 class="section-title section-title--barred section-intro" id="modes-title">
+                        <span class="section-title__line">Advice when you need direction.</span>
+                        <span class="section-title__line">Execution when you&rsquo;re ready.</span>
+                    </h2>
+                    <ul class="cycle-list" role="list">
+                        <li class="cycle-row">
+                            <h3 class="cycle-row__title">Advisory only</h3>
+                            <p class="cycle-row__text">A clear assessment, recommendations and a practical roadmap.</p>
+                        </li>
+                        <li class="cycle-row">
+                            <h3 class="cycle-row__title">Advisory + execution</h3>
+                            <p class="cycle-row__text">One accountable AQYRA relationship, from direction through delivery.</p>
+                        </li>
+                        <li class="cycle-row">
+                            <h3 class="cycle-row__title">Ongoing improvement</h3>
+                            <p class="cycle-row__text">Continued support as priorities, processes and needs evolve.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CTA (red band) ============ -->
+        <section class="page-section page-section--cta" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta-card">
+                    <h2 class="cta-card__title" id="cta-title">Bring us the challenge. We&rsquo;ll help define the path.</h2>
+                    <p class="cta-card__sub">No technical specification or finished plan needed.</p>
+                    <a class="btn btn--light btn--md" href="contact.html?area=business">Start a Conversation <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ SITE FOOTER (shared: keep identical on every page) ============ -->
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div class="divider" aria-hidden="true"><span class="divider__dot"></span></div>
+
+            <a class="site-footer__brand" href="./" aria-label="AQYRA Consulting, home">
+                <img class="brand__logo brand__logo--light"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.5"
+                     width="960" height="176" alt="AQYRA Consulting" loading="lazy">
+                <img class="brand__logo brand__logo--dark"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.5"
+                     width="960" height="176" alt="AQYRA Consulting" loading="lazy">
+            </a>
+
+            <!-- Same links as the header navigation: keep both in sync -->
+            <nav class="footer-nav" aria-label="Footer">
+                <ul class="footer-nav__list" role="list">
+                    <li><a class="footer-nav__link" href="about.html">About Us</a></li>
+                    <li><a class="footer-nav__link" href="business-consulting.html" aria-current="page">Solutions</a></li>
+                    <li><a class="footer-nav__link" href="global-talent.html">Global Talent</a></li>
+                    <li><a class="footer-nav__link" href="alliances.html">Alliances</a></li>
+                    <li><a class="footer-nav__link" href="careers.html">Careers</a></li>
+                    <li><a class="footer-nav__link" href="contact.html">Let's Connect</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-social">
+                <h2 class="eyebrow footer-social__title" id="footer-social-title">Connect with us</h2>
+                <!-- Social profile URLs: replace href="#" with the real profile links -->
+                <ul class="footer-social__list" role="list" aria-labelledby="footer-social-title">
+                    <li>
+                        <a class="footer-social__link" href="#">
+                            <svg class="footer-social__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer-social__link" href="#">
+                            <svg class="footer-social__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+                            <span>Instagram</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer-social__link" href="#">
+                            <svg class="footer-social__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+                            <span>Facebook</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer-social__link" href="#">
+                            <svg class="footer-social__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+                            <span>X</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="site-footer__bottom">
+                <p class="site-footer__copy">&copy; <span data-current-year>2026</span> AQYRA</p>
+                <ul class="site-footer__legal" role="list">
+                    <li><a class="site-footer__legal-link" href="legal.html#disclaimer" data-legal-open="disclaimer">Disclaimer</a></li>
+                    <li><a class="site-footer__legal-link" href="legal.html#privacy-policy" data-legal-open="privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js?v=0.3.5" defer></script>
+</body>
+</html>
