@@ -34,6 +34,14 @@
     width: 100%;
 }
 
+/* Phones: same side breathing room as the homepage hero (width: 100% above
+   overrides .container's margins; tablets and desktops are unchanged) */
+@media (max-width: 639px) {
+    .page-hero__inner {
+        padding-inline: var(--container-pad);
+    }
+}
+
 .page-hero__title {
     font-family: var(--font-serif);
     font-size: clamp(2.25rem, 1.35rem + 3.2vw, 3.5rem);

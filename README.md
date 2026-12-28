@@ -155,7 +155,7 @@ aqyra/
 
 Both use the same header and the same footer as the homepage, but load `pages.css` instead of `home.css`. **Every page has an identical header and footer**: copy any change to every `.html` file.
 
-The page hero (`.page-hero`) fills the screen below the header and centres its text vertically, just like the homepage hero. It uses `min-height: calc(100svh - var(--header-h))` with equal top and bottom padding (`--page-hero-pad`). The sea horizon sits at the top of the bottom padding, so it's always below the text.
+The page hero (`.page-hero`) fills the screen below the header and centres its text vertically, just like the homepage hero. On phones (below 640px) `.page-hero__inner` adds `--container-pad` side padding, matching the homepage hero's margins. It uses `min-height: calc(100svh - var(--header-h))` with equal top and bottom padding (`--page-hero-pad`). The sea horizon sits at the top of the bottom padding, so it's always below the text.
 
 | Page | Sections (in order) |
 | --- | --- |

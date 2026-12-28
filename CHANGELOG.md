@@ -7,6 +7,9 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+### Fixed
+- **Phones: side margins in the inner-page heroes.** On every page except the homepage, the hero text ran to the screen edges below 640px (`.page-hero__inner` has `width: 100%`, which overrode the container's margins). It now gets the same `--container-pad` side padding as the homepage hero (20px). Tablets and desktops are unchanged.
+
 ## [0.3.5] - 2026-12-28
 
 ### Added
