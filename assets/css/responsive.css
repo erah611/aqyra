@@ -16,7 +16,7 @@
     }
 
     .hero__actions .btn--lg {
-        padding-inline: 1.75rem;
+        padding-inline: 1.375rem;
     }
 }
 
@@ -26,7 +26,7 @@
     }
 
     .hero__actions .btn--lg {
-        padding-inline: 2.25rem;
+        padding-inline: 1.5625rem;
     }
 }
 
@@ -49,8 +49,9 @@
 
         /* Single-column tablets stack copy + cards, so the cards are tighter
            here; the normal values return at 900px (two-column layout). */
-        --hero-card-gap: clamp(0.5rem, 0.9vh, 1rem);
-        --hero-card-pad-y: clamp(0.75rem, 1.1vh, 1.25rem);
+        --hero-card-gap: clamp(0.625rem, 1.2vh, 1.25rem);
+        --hero-card-pad-y: clamp(0.875rem, 1.6vh, 1.5rem);
+        --hero-card-pad-x: 1.75rem;
     }
 
     /* The copy no longer fills the screen on its own: the whole hero does */
@@ -77,25 +78,7 @@
     }
 
     .hero-cards {
-        --rail-offset: 2.25rem;
-    }
-
-    .hero-card__link {
-        padding: var(--hero-card-pad-y) var(--space-6);
-    }
-
-    /* Card headings on ONE line from 640px. Normally 80% of the title size;
-       if a card is too narrow for its longest heading (about 32.5em of
-       uppercase text), the size steps down just enough to fit.
-       100cqi = card content width; 3.75rem = icon + arrow + their gaps.
-       Phones keep wrapping: one line would need unreadably small text. */
-    .hero-card__title {
-        letter-spacing: 0.01em;
-        font-size: min(calc(var(--hero-card-title-size) * 0.8), calc((100cqi - 3.75rem) / 32.5));
-    }
-
-    .hero-card__title-text {
-        white-space: nowrap;
+        --rail-offset: 2.125rem;
     }
 
 
@@ -163,8 +146,16 @@
     }
 
     .hero {
-        --hero-card-gap: clamp(0.625rem, 1.8vh, 1.25rem);
-        --hero-card-pad-y: clamp(0.875rem, 2.2vh, 1.5rem);
+        /* A little more room below than above: the hero reads as centred
+           optically, as in the design */
+        --hero-pad-bottom: calc(var(--hero-pad-top) + clamp(0.75rem, 2.1vh, 1.25rem));
+        --hero-card-gap: clamp(0.875rem, 3.1vh, 1.5rem);
+        --hero-card-pad-y: clamp(1rem, 3.1vh, 1.5rem);
+    }
+
+    /* The copy sits a touch above the card column's centre */
+    .hero__content {
+        padding-bottom: 0.5rem;
     }
 
     .hero::before {
@@ -174,18 +165,16 @@
         height: 80%;
     }
 
+    /* Two columns: copy | cards. The card column takes 47.4% of the
+       container (629px of 1328px at full width), as in the design. */
     .hero__inner {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 33rem);   /* wide enough for one-line card headings */
+        grid-template-columns: minmax(0, 1fr) minmax(0, 47.4%);
         align-items: center;
-        column-gap: clamp(2.5rem, 5vw, 6.5rem);
+        column-gap: 3.3rem;
     }
 
     .hero__panel {
         max-width: none;
-    }
-
-    .hero-card__link {
-        padding-inline: 1.25rem;   /* a little more room for one-line headings */
     }
 
     /* With the wider card column, the copy column can be too narrow for the
@@ -530,13 +519,37 @@
         height: 3.375rem;
     }
 
-    .hero__inner {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
-        column-gap: clamp(3rem, 6vw, 6.5rem);
+    /* Headline: each sentence on one line. The copy column is a size
+       container, so the type scales with it (55px in a 646px column, as at
+       1440px); the longest sentence is about 11.6em wide. */
+    .hero__content {
+        container-type: inline-size;
+    }
+
+    .hero__title {
+        font-size: clamp(2.5rem, min(100cqi / 11.75, 9vh), 3.4375rem);
+    }
+
+    .hero {
+        --hero-card-pad-x: 1.75rem;
+        --hero-card-text-gap: 0.6875rem;
+        --hero-card-text-lh: 1.75rem;
     }
 
     .hero__lead {
-        font-size: var(--fs-lg);
+        font-size: clamp(var(--fs-lg), 1.53vw, 1.375rem);   /* 22px at 1440 */
+    }
+
+    .hero__panel-title {
+        font-size: 0.9375rem;
+    }
+
+    .hero-card {
+        font-size: 1.03125rem;   /* 16.5px description */
+    }
+
+    .hero-card__title {
+        font-size: 0.84375rem;   /* 13.5px */
     }
 
     .hero__star {
@@ -553,10 +566,6 @@
 @media (min-width: 1280px) {
     :root {
         --container-pad: 3.5rem;
-    }
-
-    .hero__inner {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
     }
 
     .site-nav__link {

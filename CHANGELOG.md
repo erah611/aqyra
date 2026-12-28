@@ -7,6 +7,21 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+### Changed
+- **Homepage hero rebuilt to the new design mockup**, matched within about 1px at 1440px wide:
+  - **Copy column:** the eyebrow above the headline is gone. The headline is heavier (weight 500, sturdier text cut) and each sentence stays on one line from 1100px, sized to the column (55px at 1440px). The statement is 22px with more line spacing. The button is smaller and calmer: "Start a conversation →" at 15px, about 221×47px.
+  - **Cards column:** wider (47.4% of the container), titled "Let's talk about what matters" in muted grey capitals, with no period.
+  - **Three floating cards:** no border, no hover movement, no arrows. Each has a soft background that melts into the page on the left and a gentle shadow below and to the right.
+  - **New headings:** "Running a business means tough calls", "You see what's next, but getting there is hard" and "A clear path forward". They are bolder, letter-spaced red capitals.
+  - **New icons:** target, bar chart and stacked layers.
+  - **Descriptions:** set in two hand-broken lines as in the design wherever the card is wide enough. Card 3 now reads "Built around your environment, budget, and pace. No pushed products, no unnecessary replacement."
+  - **Timeline:** a quiet 2px rail, red at the top and fading to grey, with a white node beside each card's first description line.
+  - **Cards are no longer links.** They pointed to `#`.
+  - **Light and dark themes** both have new tokens (`--hero-card-bg`, `--hero-card-shadow`, `--color-hero-rail*`, `--color-hero-node*`).
+  - **The floating star and its animation are unchanged.**
+  - **Still fits one screen** on tablets, laptops and desktops (tested from 640×900 to 1920×1080). Phones keep the copy on the first screen with the cards below.
+- Asset version bumped to `?v=0.3.6` on every page.
+
 ### Fixed
 - **Phones: side margins in the inner-page heroes.** On every page except the homepage, the hero text ran to the screen edges below 640px (`.page-hero__inner` has `width: 100%`, which overrode the container's margins). It now gets the same `--container-pad` side padding as the homepage hero (20px). Tablets and desktops are unchanged.
 

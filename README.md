@@ -202,9 +202,9 @@ All content lives directly in `index.html`:
 | --- | --- |
 | Page title and meta description | `<title>` and `<meta name="description">` in `<head>` |
 | Navigation links | `<ul class="site-nav__list">` in the site header |
-| "Let's Connect" link targets | The `href="#"` on the nav button, the hero button and each `hero-card__link` |
-| Hero eyebrow, headline, statement, button ("Start a conversation →") | `SECTION 1: HERO`. The eyebrow is `<p class="hero__eyebrow">` above the `<h1>`. |
-| Hero cards (icon, heading, description) | `<li class="hero-card">` items in `SECTION 1: HERO`: heading in `hero-card__title-text` (shown in red capitals at 80% of `--hero-card-title-size`, on one line from 640px), description in `hero-card__text` |
+| "Let's Connect" link targets | The nav button and the hero button ("Start a conversation →") link to `contact.html` |
+| Hero headline, statement, button ("Start a conversation →") | `SECTION 1: HERO` (there is no eyebrow above the `<h1>`) |
+| Hero cards (icon, heading, description) | `<li class="hero-card">` items in `SECTION 1: HERO`: heading in `hero-card__title-text` (shown in red capitals), description in `hero-card__text` as two `<span class="hero-card__line">` lines (see [Hero cards](#hero-cards)). The cards are not links. |
 | "How AQYRA Works" statement and steps | `SECTION 2: HOW AQYRA WORKS` (`<li class="step">` items) |
 | Footer links | `<ul class="footer-nav__list">` in `SITE FOOTER`. These are the same links as the header navigation; keep the two in sync. |
 | About Us / Alliances text | Directly in `about.html` / `alliances.html`, under the section comment markers. Red phrases in headings are wrapped in `<span class="heading-accent">`. |
@@ -309,11 +309,11 @@ localStorage.removeItem('aqyra-theme');
 
 | Breakpoint | Layout changes |
 | --- | --- |
-| **< 640px** (phones) | Compact header with a menu button. The hero copy (eyebrow → "Start a conversation") fills exactly the first screen; the cards follow below on a vertical timeline (see [Full-screen hero](#full-screen-hero)). Steps as a vertical timeline. |
+| **< 640px** (phones) | Compact header with a menu button. The hero copy (headline → "Start a conversation") fills exactly the first screen; the cards follow below on a vertical timeline (see [Full-screen hero](#full-screen-hero)). Steps as a vertical timeline. |
 | **≥ 640px** | Wider gutters, larger lead text, roomier card padding. |
 | **≥ 900px** | Two-column hero (copy left, cards right), so landscape tablets fit on one screen. "How AQYRA Works" becomes a 3-column horizontal timeline. Inner pages: `.split` sections go side by side (2 : 3, with a dividing line on the Alliances models), values become 4 columns, and the page-hero star moves to the right of the text. |
-| **≥ 1100px** | Desktop pill navigation (menu button hidden). Card column 36rem. |
-| **≥ 1280px** | Widest gutters and hero card column. |
+| **≥ 1100px** | Desktop pill navigation (menu button hidden). Hero at its design sizes: one-line headline sized to the copy column, 22px statement, 13.5px card headings and 16.5px descriptions. |
+| **≥ 1280px** | Widest gutters. |
 
 The desktop-nav breakpoint (`1100px`) is defined in **two places**: `responsive.css` and `desktopQuery` in `main.js`. Keep them in sync.
 
@@ -323,20 +323,37 @@ The header and hero together fill exactly one screen height on desktops, laptops
 
 - **Exact header height.** The header's height is fixed: `--header-pad` (vertical padding) × 2 + `--header-bar` (bar height). That total is available as `--header-h` (see `base.css`; the bar is 2.75rem, or 3.5rem with the desktop pill nav from 1100px).
 - **Hero takes the rest.** `.hero` has `min-height: calc(100svh - var(--header-h))` and centres its content vertically. `svh` is the visible viewport height on mobile, and it doesn't resize while the browser toolbar shows or hides. `100vh` is the fallback.
-- **Height-aware sizing.** Spacing and card text scale with the viewport *height*, within readable limits. The custom properties on `.hero` in `home.css` are `--hero-card-gap`, `--hero-card-pad-y`, `--hero-card-title-size` and `--hero-card-text-size`, and `responsive.css` tunes them per breakpoint. Card text never drops below 15px (headings) or 13px (descriptions).
-- **Tested to fit exactly** at 1920×969, 1536×730, 1440×789, 1366×657, 1280×720, 1280×600, 1180×820, 1024×690, 1024×1300, 820×1100 and 768×950.
-- **Phones (below 640px):** the full hero with cards is about 1.5–2× a phone screen, so on phones the copy block (`.hero__content`: eyebrow, headline, statement, "Start a conversation" button and star) fills exactly the screen below the header (`min-height: calc(100svh - var(--header-h))`), centred vertically. The cards start just below the fold. From 640px `.hero__content` goes back to normal height and the whole hero fits one screen.
+- **Height-aware spacing.** The gaps and card padding scale with the viewport *height*, within limits. The custom properties on `.hero` in `home.css` are `--hero-card-gap`, `--hero-card-pad-y`, `--hero-card-pad-x`, `--hero-card-title-lh`, `--hero-card-text-gap` and `--hero-card-text-lh`; `responsive.css` tunes them per breakpoint. Text sizes are fixed (see [Hero layout](#hero-layout)).
+- **Optically centred.** From 900px the bottom padding is a little larger than the top (`--hero-pad-bottom`), and the copy column has `padding-bottom: 0.5rem`, so both columns sit where the design has them.
+- **Tested to fit exactly** at 1920×1080, 1920×969, 1536×730, 1440×900, 1440×789, 1440×776, 1366×768, 1366×657, 1280×720, 1280×600, 1180×820, 1100×700, 1024×768, 1024×690, 1024×1300, 900×700, 820×1100, 768×1024, 768×950 and 640×900.
+- **Phones (below 640px):** the full hero with cards is about 1.5–2× a phone screen, so on phones the copy block (`.hero__content`: headline, statement, "Start a conversation" button and star) fills exactly the screen below the header (`min-height: calc(100svh - var(--header-h))`), centred vertically. The cards start just below the fold. From 640px `.hero__content` goes back to normal height and the whole hero fits one screen.
 - **Landscape phones** are too short for even the copy block; the hero grows to fit its content and scrolls. `min-height` (not `height`) is used deliberately, so very short screens scroll instead of clipping.
 - **Keep the bar height in sync.** If the header's content gets taller (e.g. a larger logo or button), update `--header-bar`, or the hero will slightly overflow the screen.
 
-### One-line card headings
+### Hero layout
 
-From 640px, the three red card headings stay on one line (`white-space: nowrap`).
+The homepage hero follows the design mockup exactly at 1440px wide (measured at 1440×776, matched within about 1px):
 
-- The card column is wide enough for the longest heading: 33rem from 900px and 36rem from 1100px.
-- As a safety net, each card is a size container (`container-type: inline-size`), and the heading's font size is `min(80% of --hero-card-title-size, (100cqi - 3.75rem) / 32.5)`. 32.5em is the width of the longest heading in capitals, and 3.75rem covers the icon, the arrow and their gaps. If a card is too narrow, the text shrinks just enough to fit instead of overflowing. In testing it never dropped below 12px.
-- **If you change a heading's text** to something longer than "You see what's next. Making it happen is the hard part.", raise the `32.5` divisor to match, or widen the card column.
-- Phones (below 640px) keep wrapping the headings.
+| Element | Desktop (from 1100px) |
+| --- | --- |
+| Headline | Serif, weight 500, `font-optical-sizing: none`, line height 1.23. Each sentence on one line: the copy column is a size container and the size is `clamp(2.5rem, min(100cqi / 11.75, 9vh), 3.4375rem)`, so 55px in the 646px column at 1440px and smaller in narrower columns. Below 1100px the headline uses `--fs-h1` and may wrap. |
+| Statement | 22px at 1440px (`clamp(var(--fs-lg), 1.53vw, 1.375rem)`), line height 1.68, max width 38rem |
+| Button | "Start a conversation →", 15px, padding 0.9rem × 1.5625rem (about 221×47px) |
+| Columns | Copy `1fr`, cards `47.4%` of the container (629px at full width), gap 3.3rem; from 900px |
+| "Let's talk about what matters" | 15px, weight 500, letter-spacing 0.14em, capitals, muted grey; no period |
+| Cards | 13.5px red capital headings (weight 700, letter-spacing 0.11em) with a 1rem icon; 16.5px descriptions, line height 1.75rem; padding 1.5rem × 1.75rem; 1.5rem apart |
+
+### Hero cards
+
+The three cards are meant to look calm and floating, as in the design:
+
+- **No border, no hover movement, no arrows.** They are plain content (`<li class="hero-card">`), not links.
+- **Background:** an opaque gradient that melts into the page on the left and turns near-white on the right (`--hero-card-bg` in `themes.css`).
+- **Floating shadow:** `.hero-card::after`, a blurred gradient (`--hero-card-shadow`) behind the card, below and to the right, fading out towards the timeline.
+- **Timeline:** a 2px rail (`.hero-cards::before`) in brand red at the top that settles into grey and fades out (`--color-hero-rail-accent`, `--color-hero-rail`). Each node (`.hero-card__text::before`) is a white disc with a small grey centre, level with the first line of the description. It's anchored to the description, so it stays in line even if a heading wraps.
+- **Hand-set line breaks:** each description is two `<span class="hero-card__line">` lines, as in the design. Each card is a size container (`container: hero-card / inline-size`), and the lines break only when the card is wide enough for the longest one (`@container hero-card (min-width: 28em)`); in narrower cards (phones, and two-column layouts below about 1280px) the text flows normally. If you write a longer line, raise the `28em`.
+- **Icons:** target (card 1), bar chart (card 2), stacked layers (card 3); 24×24 inline SVGs with `stroke="currentColor"`.
+- Headings stay on one line wherever the card is wide enough; on narrow cards they wrap, with the icon centred on the first line.
 
 ### Hero star
 
@@ -345,7 +362,7 @@ A decorative star (`assets/images/star-sparkle.png`) sits to the right of the "S
 The star's look and hover animation live in the shared `.sparkle` component in `base.css`, so every page uses the same star. Each placement only sets its position and `--star-size`: `.hero__star` on the homepage, and `.page-hero__star` on inner pages (centred below the lead on phones, 2.75rem; to the right of the text from 900px, 3.5rem).
 
 - **Size:** `--star-size` is 2rem below 350px, 2.45rem on other phones, 3.15rem from 640px, 3.5rem from 900px and 3.85rem from 1100px. These are 30% smaller than the first version.
-- **Small phones:** below 400px the star moves to the right edge and the button's side padding shrinks a little, so the star never touches the wider "Start a conversation →" button (rules at 350px and 400px in `responsive.css`).
+- **Small phones:** below 400px the star moves to the right edge and the button's side padding shrinks a little (1rem below 350px, 1.375rem to 400px, then 1.5625rem), so the star never touches the wider "Start a conversation →" button (rules at 350px and 400px in `responsive.css`).
 - **Continuous sparkle** (all hero stars, from the shared `.sparkle` component):
   - **twinkle:** the star grows to 116% and its glow brightens, then settles, every 2.8s (`star-twinkle`, using the `scale` and `filter` properties)
   - the star itself never rotates (only the hover wobble tilts it briefly)

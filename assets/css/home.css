@@ -7,14 +7,16 @@
    ========================================================================== */
 
 .hero {
-    /* Height-aware sizing: spacing and card text scale with the viewport
-       height (within readable limits) so the hero fits on one screen. */
+    /* Height-aware sizing: spacing scales with the viewport height (within
+       readable limits) so the hero fits on one screen. */
     --hero-pad-top: 0;   /* phones: the copy block itself fills the first screen */
     --hero-pad-bottom: clamp(2rem, 5vh, 3rem);
-    --hero-card-gap: clamp(0.625rem, 1.8vh, 1.25rem);
-    --hero-card-pad-y: clamp(0.875rem, 2.2vh, 1.5rem);
-    --hero-card-title-size: clamp(0.9375rem, 0.55rem + 0.9vh, 1.0625rem);
-    --hero-card-text-size: clamp(0.8125rem, 0.45rem + 0.85vh, 0.9375rem);
+    --hero-card-gap: clamp(0.875rem, 2.4vh, 1.5rem);
+    --hero-card-pad-y: clamp(1.125rem, 3vh, 1.5rem);
+    --hero-card-pad-x: 1.25rem;
+    --hero-card-title-lh: 1.1875rem;
+    --hero-card-text-gap: 0.625rem;
+    --hero-card-text-lh: 1.5rem;
 
     position: relative;
     isolation: isolate;
@@ -46,7 +48,7 @@
     gap: clamp(2rem, 5vh, 4rem);
 }
 
-/* Phones: the copy (eyebrow → "Start a conversation") fills exactly the
+/* Phones: the copy (headline → "Start a conversation") fills exactly the
    first screen below the header, centred vertically; the cards follow below.
    From 640px the whole hero (copy + cards) fits one screen (responsive.css). */
 .hero__content {
@@ -58,33 +60,13 @@
     min-height: calc(100svh - var(--header-h));
 }
 
-/* Eyebrow above the headline: short red rule + letter-spaced label */
-.hero__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    margin-bottom: clamp(0.75rem, 2vh, 1.5rem);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--color-accent);
-}
-
-.hero__eyebrow::before {
-    content: "";
-    flex: 0 0 clamp(2rem, 4vw, 2.75rem);
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-accent));
-}
-
 .hero__title {
     font-family: var(--font-serif);
     font-size: var(--fs-h1);
-    font-weight: 400;
-    line-height: 1.07;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    font-optical-sizing: none;   /* the sturdier text cut, as in the design */
+    line-height: 1.23;
+    letter-spacing: 0;
     color: var(--color-text);
 }
 
@@ -93,10 +75,10 @@
 }
 
 .hero__lead {
-    margin-top: clamp(1rem, 2.5vh, 1.5rem);
-    max-width: 33rem;
+    margin-top: clamp(1rem, 3.25vh, 1.75rem);
+    max-width: 38rem;
     font-size: var(--fs-md);
-    line-height: 1.65;
+    line-height: 1.68;
     color: var(--color-text-body);
 }
 
@@ -105,7 +87,13 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
-    margin-top: clamp(1.5rem, 4vh, 2.5rem);
+    margin-top: clamp(1.5rem, 4.6vh, 2.25rem);
+}
+
+/* "Start a conversation →": compact, calm button */
+.hero__actions .btn--lg {
+    padding: 0.9rem 1rem;
+    font-size: 0.9375rem;
 }
 
 /* Decorative star: positioning only (look + hover live in .sparkle, base.css).
@@ -117,23 +105,28 @@
 
     position: absolute;
     right: 0;
-    bottom: calc(1.75rem - var(--star-size) / 2);   /* 1.75rem = half the CTA height */
-}
-
-/* Smallest phones: slightly narrower CTA so the star fits beside it */
-.hero__actions .btn--lg {
-    padding-inline: 1rem;
+    bottom: calc(1.75rem - var(--star-size) / 2);   /* 1.75rem = about half the CTA height */
 }
 
 /* Right panel ------------------------------------------------------------ */
 
 .hero__panel-title {
-    margin-bottom: clamp(0.75rem, 2vh, 1.5rem);
+    margin-bottom: clamp(0.875rem, 2.4vh, 1.25rem);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
 }
 
+/* Three floating cards on a quiet vertical timeline */
 .hero-cards {
-    --rail-offset: 1.75rem;
-    --rail-x: 0.3125rem;
+    --rail-offset: 1.5rem;     /* card's left edge, measured from the rail column */
+    --rail-x: 0.125rem;        /* centre of the rail */
+    --rail-w: 2px;
+    --node-size: 1rem;
 
     position: relative;
     display: grid;
@@ -141,83 +134,78 @@
     padding-left: var(--rail-offset);
 }
 
-/* Vertical timeline rail */
-.hero-cards::before,
-.hero-cards::after {
+/* Timeline rail: brand red at the top, settling into grey, then fading out */
+.hero-cards::before {
     content: "";
     position: absolute;
-    left: var(--rail-x);
-    width: 1px;
-}
-
-.hero-cards::before {
-    top: 0;
-    bottom: 0;
-    background: linear-gradient(180deg, transparent, var(--color-line) 8%, var(--color-line) 92%, transparent);
-}
-
-/* Accent segment, running from the first card to the second */
-.hero-cards::after {
-    top: 14%;
-    height: 38%;
-    background: linear-gradient(180deg, transparent, var(--color-accent) 18%, var(--color-accent) 82%, transparent);
+    top: 0.875rem;
+    bottom: 0.25rem;
+    left: calc(var(--rail-x) - var(--rail-w) / 2);
+    width: var(--rail-w);
+    border-radius: var(--rail-w);
+    background: linear-gradient(180deg,
+        transparent 0%,
+        var(--color-hero-rail-accent) 9%,
+        var(--color-hero-rail-accent) 46%,
+        var(--color-hero-rail) 64%,
+        var(--color-hero-rail) 80%,
+        transparent 100%);
+    pointer-events: none;
 }
 
 .hero-card {
     position: relative;
+    container: hero-card / inline-size;   /* the hand-set line breaks need room */
+    font-size: 0.9375rem;                 /* description size; the heading sets its own */
+    padding: var(--hero-card-pad-y) var(--hero-card-pad-x);
+    border-radius: var(--radius-lg);
+    background: var(--hero-card-bg);
 }
 
-/* Timeline node */
-.hero-card::before {
+/* Floating shadow: soft, below and to the right, fading out towards the
+   timeline so the card seems to hover. Painted behind the (opaque) card. */
+.hero-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0.75rem -0.25rem -0.625rem 6%;
+    border-radius: inherit;
+    background: var(--hero-card-shadow);
+    filter: blur(10px);
+    pointer-events: none;
+}
+
+/* Timeline node: white disc + small grey centre, level with the first line
+   of the description (anchored to the text, so a wrapped heading can't
+   push it out of line) */
+.hero-card__text::before {
     content: "";
     position: absolute;
     z-index: 1;
-    top: 50%;
-    left: calc(var(--rail-x) - var(--rail-offset) + 0.5px);
-    width: 9px;
-    height: 9px;
-    border: 1px solid var(--color-arc);
+    top: calc(var(--hero-card-text-lh) / 2);
+    left: calc(var(--rail-x) - var(--rail-offset) - var(--hero-card-pad-x));
+    width: var(--node-size);
+    height: var(--node-size);
     border-radius: 50%;
-    background: var(--color-bg);
+    background: radial-gradient(closest-side, var(--color-hero-node) 0 42%, transparent 50%), var(--color-hero-node-bg);
+    box-shadow: 0 1px 5px rgba(17, 19, 24, 0.16);
     transform: translate(-50%, -50%);
 }
 
-.hero-card__link {
-    position: relative;
-    display: block;
-    container-type: inline-size;   /* lets the heading size itself to the card (responsive.css) */
-    overflow: hidden;
-    padding: var(--hero-card-pad-y) var(--space-5);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-card);
-    transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease), border-color var(--duration) var(--ease);
-}
-
-.hero-card__link:hover {
-    transform: translateX(4px);
-    box-shadow: var(--shadow-card-hover);
-}
-
-.hero-card__link:focus-visible {
-    border-radius: var(--radius-md);
-}
-
-/* Heading row: [icon] [sentence heading] [arrow] */
+/* Heading row: [icon] [uppercase heading in brand red] */
 .hero-card__title {
-    --card-icon-size: 1.125rem;
-    --card-icon-gap: 0.75rem;
+    --card-icon-size: 1rem;
+    --card-icon-gap: 0.625rem;
 
     display: grid;
-    grid-template-columns: var(--card-icon-size) minmax(0, 1fr) auto;
+    grid-template-columns: var(--card-icon-size) minmax(0, 1fr);
     column-gap: var(--card-icon-gap);
     align-items: start;
     font-family: var(--font-sans);
-    font-size: calc(var(--hero-card-title-size) * 0.8);   /* 20% smaller: uppercase headings */
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.02em;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: var(--hero-card-title-lh);
+    letter-spacing: 0.11em;
     text-transform: uppercase;    /* written in sentence case in the HTML */
     color: var(--color-accent);   /* card headings in brand red */
 }
@@ -225,30 +213,25 @@
 .hero-card__icon {
     width: var(--card-icon-size);
     height: var(--card-icon-size);
-    margin-top: calc((1.4em - var(--card-icon-size)) / 2);   /* centre on the first line of the heading */
+    margin-top: calc((var(--hero-card-title-lh) - var(--card-icon-size)) / 2);   /* centred on the first line */
     color: var(--color-accent);
 }
 
-.hero-card__arrow {
-    width: 0.875rem;
-    height: 0.875rem;
-    margin-top: calc((1.4em - 0.875rem) / 2);   /* centre on the first line */
-    color: var(--color-accent);
-    transition: transform var(--duration) var(--ease);
-}
-
-.hero-card__link:hover .hero-card__arrow,
-.hero-card__link:focus-visible .hero-card__arrow {
-    transform: translateX(3px);
-}
-
-/* Description, aligned with the heading text (past the icon column) */
+/* Description: two calm lines, starting under the icon */
 .hero-card__text {
-    margin-top: var(--space-2);
-    padding-left: calc(1.125rem + 0.75rem);
-    font-size: var(--hero-card-text-size);
-    line-height: 1.55;
-    color: var(--color-text-body);
+    position: relative;   /* anchors the timeline node */
+    margin-top: var(--hero-card-text-gap);
+    font-size: 1em;
+    line-height: var(--hero-card-text-lh);
+    color: color-mix(in srgb, var(--color-text) 80%, var(--color-text-body));
+}
+
+/* Hand-set line breaks, as in the design, wherever the card is wide enough
+   for the longest line (about 27.7em); narrower cards let the text flow. */
+@container hero-card (min-width: 28em) {
+    .hero-card__line {
+        display: block;
+    }
 }
 
 /* ==========================================================================
