@@ -10,8 +10,10 @@
 
 .page-hero {
     /* A compact banner, not a full screen (the homepage hero is the only
-       full-height one). Equal top/bottom padding keeps the copy centred. */
-    --page-hero-pad: clamp(2.5rem, 6vh, 3rem);
+       full-height one). Equal top/bottom padding keeps the copy centred.
+       On phones the height follows the copy; this padding makes it about
+       20% taller than the copy alone needs. */
+    --page-hero-pad: clamp(4.25rem, 10vh, 5.5rem);
 
     position: relative;
     isolation: isolate;
@@ -23,12 +25,13 @@
     text-align: center;
 }
 
-/* From 640px: one fixed banner height on every inner page, about 375px as
-   in the reference design. min-height, so taller copy still fits. */
+/* From 640px: one fixed banner height on every inner page, about 450px
+   (the reference design's 375px plus 20%). min-height, so taller copy
+   still fits. */
 @media (min-width: 640px) {
     .page-hero {
         --page-hero-pad: 2.5rem;
-        min-height: 23.5rem;
+        min-height: 28.2rem;
     }
 }
 

@@ -7,6 +7,9 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+### Changed
+- **Inner-page photo heroes are 20% taller:** from 640px every inner page's hero is now about 450px (`min-height: 28.2rem`, was 375px / `23.5rem`); on phones the padding grows to `clamp(4.25rem, 10vh, 5.5rem)`. The homepage is unchanged. Asset version bumped to `?v=0.3.15`.
+
 ### Added
 - **Homepage: "first step" card after "How AQYRA Works"**, from the design: "You don't need every answer to take the first step.", "Tell AQYRA what's happening or what you want to achieve.", a "Let's Talk" button (opens Let's Connect) and "The first conversation is complimentary and centered on your priorities." A soft raised card with a faint red glow, in both themes; the heading breaks as in the design. Kept compact: about 360px tall on desktop (padding scales from 1.25rem on phones to 3.2rem), with tighter gaps around the button. Asset version bumped to `?v=0.3.14`.
 - **Let's Connect: searchable country code picker** beside the phone number. A button shows the chosen code (e.g. "US +1") and opens a panel with a search box and 243 countries and territories with their dialling codes. Search by country name, ISO code or dialling code; pick with the mouse, touch or keyboard (arrows, Enter, Escape). The first visit guesses the country from the browser language, otherwise United States +1. The email now reads "Phone number: +91 98765 43210". Without JavaScript a plain country dropdown is shown instead.
