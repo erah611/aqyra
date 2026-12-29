@@ -9,9 +9,9 @@
    ========================================================================== */
 
 .page-hero {
-    /* Equal top/bottom padding keeps the copy optically centred; the bottom
-       padding also reserves room for the sea horizon / mountain foreground. */
-    --page-hero-pad: clamp(3rem, 11vh, 6.5rem);
+    /* A compact banner, not a full screen (the homepage hero is the only
+       full-height one). Equal top/bottom padding keeps the copy centred. */
+    --page-hero-pad: clamp(2.5rem, 6vh, 3rem);
 
     position: relative;
     isolation: isolate;
@@ -19,14 +19,17 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-
-    /* Fill the viewport below the header, exactly like the homepage hero
-       (svh = visible area on mobile; vh is the fallback). min-height, so
-       content taller than the screen scrolls instead of clipping. */
-    min-height: calc(100vh - var(--header-h));
-    min-height: calc(100svh - var(--header-h));
     padding-block: var(--page-hero-pad);
     text-align: center;
+}
+
+/* From 640px: one fixed banner height on every inner page, about 375px as
+   in the reference design. min-height, so taller copy still fits. */
+@media (min-width: 640px) {
+    .page-hero {
+        --page-hero-pad: 2.5rem;
+        min-height: 23.5rem;
+    }
 }
 
 .page-hero__inner {
@@ -303,6 +306,179 @@
     border-bottom: 1.5px solid var(--color-text);
     transform: translateY(-70%) rotate(45deg);
     pointer-events: none;
+}
+
+/* Phone: country code + number side by side -------------------------------
+   Without JavaScript the native country <select> sits beside the number;
+   main.js (4b) swaps it for .country-picker (button + searchable panel). */
+.phone-field {
+    position: relative;   /* anchors the picker panel */
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-2);
+}
+
+.phone-field__country {
+    /* no-JS fallback, styled like the other fields; long names are cut off
+       here but shown in full in the open list */
+    width: 8.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 2.25rem 0.75rem 0.875rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    font: inherit;
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    text-overflow: ellipsis;
+}
+
+.phone-field__country:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.country-picker__button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 100%;
+    min-height: 3rem;
+    padding: 0 2.25rem 0 0.875rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    font: inherit;
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease), background-color var(--duration) var(--ease);
+}
+
+.country-picker__button:hover {
+    border-color: var(--color-text-muted);
+}
+
+.country-picker__button:focus-visible,
+.country-picker.is-open .country-picker__button {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    background: var(--color-surface);
+}
+
+/* Chevron, as on the other selects (flips while open) */
+.country-picker__button::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0.95rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid var(--color-text);
+    border-bottom: 1.5px solid var(--color-text);
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform var(--duration) var(--ease);
+}
+
+.country-picker.is-open .country-picker__button::after {
+    transform: translateY(-25%) rotate(225deg);
+}
+
+.country-picker__iso {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+}
+
+.country-picker__dial {
+    font-variant-numeric: tabular-nums;
+}
+
+.country-picker__panel {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 0.375rem);
+    left: 0;
+    width: min(100%, 24rem);
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.country-picker__search {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem 0.625rem 2.375rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    /* magnifier icon, drawn in the muted text colour */
+    background: var(--color-bg) no-repeat 0.875rem 50% / 1rem
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f939c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+    font: inherit;
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+}
+
+.country-picker__search::placeholder {
+    color: var(--color-text-muted);
+}
+
+.country-picker__search:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.country-picker__list {
+    max-height: 15rem;
+    margin: 0.375rem 0 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.country-picker__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.country-picker__option[hidden] {
+    display: none;
+}
+
+.country-picker__option.is-active {
+    background: var(--color-accent-soft);
+}
+
+.country-picker__option[aria-selected="true"] {
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+.country-picker__code {
+    flex: none;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.country-picker__empty {
+    padding: 0.75rem;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
 }
 
 .field__error {
@@ -916,16 +1092,6 @@
     stroke: var(--dawn-contour);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
-}
-
-/* Kicker without the leading rule */
-.kicker--plain::before {
-    display: none;
-}
-
-.split__heading--sm {
-    font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
-    line-height: 1.3;
 }
 
 /* Section title with a short red bar under it */

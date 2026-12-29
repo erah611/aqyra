@@ -7,7 +7,15 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 
 ## [Unreleased]
 
+### Added
+- **Homepage: "first step" card after "How AQYRA Works"**, from the design: "You don't need every answer to take the first step.", "Tell AQYRA what's happening or what you want to achieve.", a "Let's Talk" button (opens Let's Connect) and "The first conversation is complimentary and centered on your priorities." A soft raised card with a faint red glow, in both themes; the heading breaks as in the design. Kept compact: about 360px tall on desktop (padding scales from 1.25rem on phones to 3.2rem), with tighter gaps around the button. Asset version bumped to `?v=0.3.14`.
+- **Let's Connect: searchable country code picker** beside the phone number. A button shows the chosen code (e.g. "US +1") and opens a panel with a search box and 243 countries and territories with their dialling codes. Search by country name, ISO code or dialling code; pick with the mouse, touch or keyboard (arrows, Enter, Escape). The first visit guesses the country from the browser language, otherwise United States +1. The email now reads "Phone number: +91 98765 43210". Without JavaScript a plain country dropdown is shown instead.
+
 ### Changed
+- **Inner-page heroes are now compact banners** instead of filling the screen, matching the reference design: from 640px every inner page (About Us, Alliances, Global Talent, Careers, Let's Connect and the four Solutions pages) has the same hero height of about 375px (`min-height: 23.5rem`, 2.5rem padding), with the text still centred. On phones the hero simply wraps its content. The homepage hero is unchanged. Asset version bumped to `?v=0.3.12`.
+- **Dark mode is now the default.** First-time visitors see the dark theme whatever their system setting; a theme chosen with the toggle is still remembered. Every page starts with `data-theme="dark"` and a dark `theme-color`, and the site no longer follows system theme changes.
+- **Sticky header that becomes a single navbar.** The header now stays at the top of the screen while scrolling on every page. At the top it looks as before; once the page is scrolled, the logo, links and buttons merge into one floating, rounded, see-through bar (about 50% opaque with a blur): the bar smoothly contracts from the full width onto the header's content while the separate nav pill and round button backgrounds fade away, so there's only one bar. Works with the Solutions menu and the mobile menu (which now scrolls inside itself if it's taller than the screen), and in-page links such as Careers "Get Started" land just below the header.
+- Asset version bumped to `?v=0.3.9` on every page.
 - **About Us hero: photo background.** The alpine dawn illustration is replaced by the Pexels photo 977393 (trees against a dawn sky over golden grass):
   - served as WebP with a JPEG fallback, at 960, 1600 and 2560px wide (the browser picks the size)
   - a veil of the page colour keeps the headline and statement readable: it fades in from the header, is strongest behind the text and lets the trees and grass show at the bottom
@@ -35,7 +43,17 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
   - **Still fits one screen** on tablets, laptops and desktops (tested from 640×900 to 1920×1080). Phones keep the copy on the first screen with the cards below.
 - Asset version bumped to `?v=0.3.6` on every page.
 
+### Removed
+- **Solutions pages: the intro section under the hero.** Removed from all four pages, everything else unchanged:
+  - Business Consulting: "No preset answers" ("We work with what you have, and focus on what needs to improve.")
+  - Data & Clear Insight: "Start with the decision" ("The goal isn't another dashboard. It's a better call.")
+  - Technology & Delivery: "Built for your environment" ("We don't begin with a product. We begin with what needs to work better.")
+  - Our Focus Area: "Close guidance. Distributed delivery." ("Stay close to the decisions while the right team moves the work.")
+  - Each page now goes straight from the hero to its main list. The styles only these sections used (`.split--even`, `.kicker--plain`, `.split__heading--sm`) are removed too. Asset version bumped to `?v=0.3.10`.
+
 ### Fixed
+- **Let's Connect "How can we help?" options now match the page names:** added "Our Focus Area", renamed "Data & Business Insight" to "Data & Clear Insight" and "Alliances & Partnerships" to "Alliances". Our Focus Area's "Talk Through the Work" button now preselects "Our Focus Area" (`contact.html?area=focus`), like the other Solutions pages.
+- Asset version bumped to `?v=0.3.11`.
 - **Phones: side margins in the inner-page heroes.** On every page except the homepage, the hero text ran to the screen edges below 640px (`.page-hero__inner` has `width: 100%`, which overrode the container's margins). It now gets the same `--container-pad` side padding as the homepage hero (20px). Tablets and desktops are unchanged.
 
 ## [0.3.5] - 2026-12-28

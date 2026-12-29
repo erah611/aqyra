@@ -2,7 +2,7 @@
 
 The marketing website for **AQYRA Consulting**, built as a **static site** in plain HTML, CSS and JavaScript. It needs no PHP, database, frameworks, build tools or Node.js, so it runs on any web host, including standard cPanel / shared hosting.
 
-> **Status:** Homepage in progress: hero section and "How AQYRA Works" section are complete, with light and dark themes. Deployed for review at **aqyra.com/testing/** (not yet live at the root).
+> **Status:** Homepage in progress: the hero, "How AQYRA Works" and the "first step" card are complete, with light and dark themes. Deployed for review at **aqyra.com/testing/** (not yet live at the root).
 
 ---
 
@@ -31,10 +31,11 @@ The marketing website for **AQYRA Consulting**, built as a **static site** in pl
 
 - Pure static HTML: one file per page, no server-side code
 - Light and dark themes:
-  - follows the visitor's system preference on the first visit
+  - dark by default on the first visit (whatever the system setting)
   - remembers a manual choice in `localStorage`
   - no flash of the wrong theme on load
   - smooth colour transition when switching
+- Sticky header that turns into a single floating, see-through bar (logo + links) once the page is scrolled
 - Mobile-first responsive layout, from 320px phones up to large desktops
 - Accessible markup:
   - semantic HTML5 landmarks and a skip link
@@ -162,7 +163,7 @@ aqyra/
 
 Both use the same header and the same footer as the homepage, but load `pages.css` instead of `home.css`. **Every page has an identical header and footer**: copy any change to every `.html` file.
 
-The page hero (`.page-hero`) fills the screen below the header and centres its text vertically, just like the homepage hero. On phones (below 640px) `.page-hero__inner` adds `--container-pad` side padding, matching the homepage hero's margins. It uses `min-height: calc(100svh - var(--header-h))` with equal top and bottom padding (`--page-hero-pad`). The sea horizon sits at the top of the bottom padding, so it's always below the text.
+The page hero (`.page-hero`) is a **compact banner, not a full screen** (only the homepage hero fills the screen). From 640px every inner page uses the same height: `min-height: 23.5rem` (about 375px, as in the reference design) with 2.5rem padding top and bottom, and the text centred vertically and horizontally. It's a `min-height`, so longer copy (or the star stacked below the text on tablets) makes it grow instead of overflowing. On phones (below 640px) there's no fixed height: the hero wraps its content with `clamp(2.5rem, 6vh, 3rem)` padding, and `.page-hero__inner` adds `--container-pad` side padding, matching the homepage hero's margins. To change the height, edit `min-height` in the `@media (min-width: 640px)` rule after `.page-hero` in `pages.css`.
 
 | Page | Sections (in order) |
 | --- | --- |
@@ -170,10 +171,10 @@ The page hero (`.page-hero`) fills the screen below the header and centres its t
 | `alliances.html` | `PAGE HERO` (photo: alpine meadow, pines and a misty peak + star) · `THREE MODELS` (Model A, B, C) · `CTA` (mountain scene, two buttons) |
 | `contact.html` | `PAGE HERO` (photo: mountain ridges above a forest + star) · `CONTACT`: form card ("What would you like to achieve?") and contact details ("Reach AQYRA": email, phone, headquarters) |
 | `global-talent.html` | `PAGE HERO` (photo: misty valley at sunrise + star) · `FOUR WAYS WE HELP YOU BUILD` (4 service cards: kicker, title, red tagline, dot list; 2 × 2 from 900px; the Remote & offshore card has a pill badge) · `CTA` ("Talk to Us →", opens Let's Connect with Global Talent preselected) |
-| `technology-delivery.html` | `PAGE HERO` (red page name "TECHNOLOGY & DELIVERY", "Build on what works. / Change what needs to.", photo: mountain valley in cloud + star) · `BUILT FOR YOUR ENVIRONMENT` (even split: heading left, copy right) · `HOW WE MAKE IT REAL` (5 practice rows: title left, alternating red / dark; red-dot bullets right) · `UNDERSTAND. SHAPE. DELIVER. IMPROVE.` (4 rows: red title, text) · `CTA` (red gradient card, white "Start a Conversation →" button to the form with Technology & Delivery preselected) |
-| `business-consulting.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Start with your business. / Then shape the path forward.", photo: blue ridges in haze + star) · `NO PRESET ANSWERS` · `FIVE WAYS` (5 practice rows) · `ADVICE / EXECUTION` (two-line title, 3 rows) · `CTA` (red card, form opens with Business Consulting preselected) |
-| `data-insight.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Your data should help you / decide what to do next.", photo: wheat field at sunset + star) · `START WITH THE DECISION` · `FIVE PLACES WE HELP` (5 practice rows) · `FROM QUESTION TO ACTION` (4 rows) · `CTA` (red card, form opens with the Data option preselected) |
-| `focus-area.html` | Same layout as the other Solutions pages: `PAGE HERO` (red page name, "More capability. More control. / A smarter way forward.", photo: frosted trees + star) · `CLOSE GUIDANCE. DISTRIBUTED DELIVERY.` · `FOUR PRACTICAL WAYS` (4 practice rows, each with a small pill under its title) · `TALK. ASSESS. RECOMMEND. DECIDE.` (4 rows) · `CTA` (red card, "Talk Through the Work →" opens Let's Connect, no area preselected) |
+| `technology-delivery.html` | `PAGE HERO` (red page name "TECHNOLOGY & DELIVERY", "Build on what works. / Change what needs to.", photo: mountain valley in cloud + star) · `HOW WE MAKE IT REAL` (5 practice rows: title left, alternating red / dark; red-dot bullets right) · `UNDERSTAND. SHAPE. DELIVER. IMPROVE.` (4 rows: red title, text) · `CTA` (red gradient card, white "Start a Conversation →" button to the form with Technology & Delivery preselected) |
+| `business-consulting.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Start with your business. / Then shape the path forward.", photo: blue ridges in haze + star) · `FIVE WAYS` (5 practice rows) · `ADVICE / EXECUTION` (two-line title, 3 rows) · `CTA` (red card, form opens with Business Consulting preselected) |
+| `data-insight.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Your data should help you / decide what to do next.", photo: wheat field at sunset + star) · `FIVE PLACES WE HELP` (5 practice rows) · `FROM QUESTION TO ACTION` (4 rows) · `CTA` (red card, form opens with the Data option preselected) |
+| `focus-area.html` | Same layout as the other Solutions pages: `PAGE HERO` (red page name, "More capability. More control. / A smarter way forward.", photo: frosted trees + star) · `FOUR PRACTICAL WAYS` (4 practice rows, each with a small pill under its title) · `TALK. ASSESS. RECOMMEND. DECIDE.` (4 rows) · `CTA` (red card, "Talk Through the Work →" opens Let's Connect, no area preselected) |
 | `careers.html` | `PAGE HERO` (photo: summer meadow + star + "Get Started" button to the form) · `WHAT YOU CAN EXPECT` (4 cards with a red top edge) · `INTRODUCE YOURSELF` (centred profile form) |
 
 **Email forms** (Let's Connect and Careers, handled by section 4 of `main.js`):
@@ -183,10 +184,18 @@ The page hero (`.page-hero`) fills the screen below the header and centres its t
 
 **Let's Connect form** (`contact.html`):
 
-- **Fields:** first name, last name, work email, phone, "How can we help?" (area), subject, message. Required: names, email, area, message.
+- **Fields:** first name, last name, work email, phone (country code + number), "How can we help?" (area), subject, message. Required: names, email, area, message.
+- **"How can we help?" options** match the page names exactly: Business Consulting, Data & Clear Insight, Technology & Delivery, Our Focus Area, Global Talent, Alliances, Careers, and "Something else".
+- **Country code picker** (`main.js` section 4b, `.phone-field` / `.country-picker` in `pages.css`):
+  - a button beside the number shows the chosen code (e.g. `US +1`); it opens a panel with a search box and the list of 243 countries and territories, each with its dialling code
+  - search by country name (any word, e.g. "kingdom"), ISO code ("de") or dialling code ("+49" or "49"); the best matches come first (ISO code, then names starting with the text)
+  - keyboard: Arrow Down on the button opens it; arrows / Page Up / Page Down move; Enter picks; Escape closes; mouse and touch work too; clicking outside closes it
+  - default: guessed from the browser language region on the first visit (e.g. `en-IN` → India +91), otherwise United States +1
+  - the email shows "Phone number: +91 98765 43210"; no phone line is sent when the number is empty
+  - the countries live once, in the `<select id="phone-country">` (each `<option value="ISO" data-dial="+code">`); without JavaScript that native dropdown is shown instead. To add or fix a country, edit its `<option>`.
 - **Validation:** submitting shows a red message under each missing or invalid field (`.field__error`), marks it `aria-invalid`, and moves focus to the first problem. Messages clear as the visitor fixes each field.
 - **Sending:** the site is static, so a valid form opens the visitor's **email app** with a message to `hello@aqyra.com` already filled in (subject `[Area] Subject`, plus name, email, phone and message), and a confirmation note appears. Without JavaScript, the form's `mailto:` action does the same, unformatted. To send straight from the page instead, point the form's `action` at a form service or a server script and remove the handler in `main.js`.
-- **Preselected area:** `contact.html?area=alliances` (used by "Request Our Partner Agreement") preselects "Alliances & Partnerships" and fills the subject. `contact.html?area=talent` (used by "Talk to Us" on Global Talent) preselects "Global Talent". The Solutions pages use `?area=business`, `?area=data` and `?area=technology` (Our Focus Area has no matching option, so it opens the form without one).
+- **Preselected area:** `contact.html?area=alliances` (used by "Request Our Partner Agreement") preselects "Alliances" and fills the subject. `contact.html?area=talent` (used by "Talk to Us" on Global Talent) preselects "Global Talent". The Solutions pages' buttons use `?area=business`, `?area=data`, `?area=technology` and `?area=focus` (Our Focus Area's "Talk Through the Work").
 - **Area options** live in the `<select id="area">` in `contact.html`. If you change an option's text, update the `AREA_PRESETS` mapping in `main.js` too.
 - Every "Let's Connect" and "Start a conversation" link on the site points to `contact.html`.
 
@@ -213,6 +222,7 @@ All content lives directly in `index.html`:
 | Hero headline, statement, button ("Start a conversation →") | `SECTION 1: HERO` (there is no eyebrow above the `<h1>`) |
 | Hero cards (icon, heading, description) | `<li class="hero-card">` items in `SECTION 1: HERO`: heading in `hero-card__title-text` (shown in red capitals), description in `hero-card__text` as two `<span class="hero-card__line">` lines (see [Hero cards](#hero-cards)). The cards are not links. |
 | "How AQYRA Works" statement and steps | `SECTION 2: HOW AQYRA WORKS` (`<li class="step">` items) |
+| "First step" card ("You don't need every answer to take the first step.", "Let's Talk" button to `contact.html`, complimentary-conversation note) | `SECTION 3: FIRST STEP`, styled by `.first-step` in `home.css`: a soft raised card (`--first-step-top` gradient into `--color-surface`, faint red glow rising from the bottom, `--shadow-card`), kept compact at about 360px tall on desktop (vertical padding `clamp(1.25rem, 7.4vw - 2.35rem, 3.2rem)`). The heading is not balanced, so it breaks as in the design ("…to take the / first step."): `max-width: 16.8em` scales with the font, and `text-wrap: pretty` avoids a lone last word on phones. |
 | Footer links | `<ul class="footer-nav__list">` in `SITE FOOTER`. These are the same links as the header navigation; keep the two in sync. |
 | About Us / Alliances text | Directly in `about.html` / `alliances.html`, under the section comment markers. Red phrases in headings are wrapped in `<span class="heading-accent">`. |
 | Alliances models | `<article class="model">` items in `THREE MODELS`: kicker, title, tagline, intro and `bullet-list` |
@@ -272,8 +282,10 @@ Stylesheets load in this order (see `<head>` in `index.html`):
 
 1. A tiny inline script in `<head>` runs before the page paints:
    - it reads `localStorage['aqyra-theme']`
-   - if nothing is saved, it falls back to `prefers-color-scheme`
+   - if nothing is saved, it uses **dark** (the default; the system setting is ignored)
    - it sets `data-theme="light|dark"` on `<html>`
+
+   The static HTML also starts with `data-theme="dark"` and `<meta name="theme-color" content="#0d0e11">`, so pages are dark even before the script runs. To change the default, edit `theme = 'dark'` in the inline script, the `data-theme` attribute and the `theme-color` meta tag in every `.html` file.
 
    It must stay inline in `<head>` (not moved into `main.js`), otherwise the wrong theme flashes on load.
 2. CSS switches all colours through the tokens in `themes.css`.
@@ -296,8 +308,22 @@ Modelled on a reference video, measured frame by frame at 60fps.
 - **Tuning:** `REVEAL_DELAY`, `REVEAL_DURATION` and `REVEAL_EASING` at the top of the reveal code in `main.js`.
 - **Repeated taps** during a reveal are ignored, so the animation can't stack.
 - **Support:** Chrome/Edge 111+, Safari 18+ and Firefox 144+ (View Transitions API). Other browsers fall back to the colour fade.
-- Changes that follow the system theme (no saved choice) use the colour fade, not the reveal.
-4. Until the visitor picks a theme manually, the site follows changes to their system theme live.
+4. A visitor who has already chosen a theme keeps it (saved in `localStorage`); everyone else gets dark.
+
+### Sticky header
+
+The header (`.site-header`, `layout.css`) is `position: sticky; top: 0`, so it stays at the top of the screen on every page.
+
+- **At the top of the page** it has no background, exactly as before.
+- **Once scrolled** (more than 8px), `main.js` (section 1b) adds `.is-scrolled` and the logo, links and buttons merge into **one floating bar**:
+  - a frosted capsule (`.site-header::before`) fades in while contracting from the full screen width onto the header's content (0.45s, ease-out `cubic-bezier(0.22, 1, 0.36, 1)`), so it wraps the logo on the left and the theme button on the right
+  - the desktop nav pill and the round buttons (theme, menu) drop their own backgrounds and shadows at the same time, so there's only one bar
+  - the capsule is quite see-through: `--header-scrolled-bg` (50% white in light, 50% dark grey in dark), `backdrop-filter: blur(16px) saturate(1.3)`, a hairline border (`--header-bar-border`) and a soft shadow (`--header-scrolled-shadow`); tokens are in `themes.css`
+  - size: `--bar-pad-x` (0.875rem) of room beside the content and `--bar-pad-y` (0.5rem) above and below it; `--bar-inset-x` lines the capsule up with the `.container` edges at every width (never closer than 0.5rem to the screen edge)
+- **Why a pseudo-element:** the bar lives on `.site-header::before`. A `backdrop-filter` on the header itself would become the containing block of the Solutions panel and the mobile menu and break their positioning.
+- **In-page links** (e.g. Careers "Get Started") land just below the header, thanks to `scroll-padding-top: var(--header-h)` on `<html>` (`base.css`).
+- **Mobile menu:** because the header stays on screen, the menu panel is limited to the screen height below the header and scrolls inside itself if it's taller.
+- The header keeps its height when it turns sticky, so nothing below it moves.
 
 **Logos:** both logo variants are in the markup, and CSS shows the one that matches the theme:
 
@@ -547,7 +573,6 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 - [ ] Go live at the domain root: see [Going live on aqyra.com](#going-live-on-aqyracom).
 - [x] About Us, Alliances, Global Talent, Let's Connect and Careers pages.
 - [x] Solutions menu and the four Solutions pages; all four are complete.
-- [ ] Confirm the "How can we help?" option "Data & Business Insight" vs the menu's "Data & Clear Insight".
 - [x] Privacy Policy and Disclaimer (pop-up + `legal.html`).
 - [ ] Both forms send through the visitor's email app, and the Careers résumé has to be attached by hand. For direct sending and file uploads, connect a form service or a server script.
 - [ ] Confirm the email address for candidate profiles. The Careers form uses `hello@aqyra.com`, as the design gave none.

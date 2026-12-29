@@ -6,21 +6,21 @@
     Static HTML. See README.md for how to edit content and deploy.
     When CSS/JS/logo files change, bump every "?v=" version string in this file.
 -->
-<html lang="en" class="no-js" data-theme="light">
+<html lang="en" class="no-js" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Privacy Policy &amp; Disclaimer | AQYRA Consulting</title>
     <meta name="description" content="AQYRA Consulting Website Privacy Policy and Website Disclaimer.">
-    <meta name="theme-color" content="#f3f4f6">
+    <meta name="theme-color" content="#0d0e11">
 
-    <!-- Apply the saved (or system) theme before first paint to avoid a flash. -->
+    <!-- Apply the saved theme (dark by default) before first paint to avoid a flash. -->
     <script>
         (function () {
             var root = document.documentElement, theme = null;
             try { theme = localStorage.getItem('aqyra-theme'); } catch (e) {}
             if (theme !== 'light' && theme !== 'dark') {
-                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                theme = 'dark';
             }
             root.setAttribute('data-theme', theme);
             root.classList.remove('no-js');
@@ -31,11 +31,11 @@
     <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.7">
-    <link rel="stylesheet" href="assets/css/base.css?v=0.3.7">
-    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.7">
-    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.7">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.14">
+    <link rel="stylesheet" href="assets/css/base.css?v=0.3.14">
+    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.14">
+    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.14">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.14">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -45,10 +45,10 @@
         <div class="container site-header__inner">
             <a class="brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.7"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.14"
                      width="960" height="176" alt="AQYRA Consulting">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.7"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.14"
                      width="960" height="176" alt="AQYRA Consulting">
             </a>
 
@@ -361,10 +361,10 @@
 
             <a class="site-footer__brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.7"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.14"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.7"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.14"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
             </a>
 
@@ -421,6 +421,6 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=0.3.7" defer></script>
+    <script src="assets/js/main.js?v=0.3.14" defer></script>
 </body>
 </html>

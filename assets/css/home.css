@@ -242,6 +242,59 @@
     padding-block: var(--space-9) var(--space-8);
 }
 
+/* ==========================================================================
+   Section 3: First step (call to action card after "How AQYRA Works")
+   ========================================================================== */
+
+.first-step {
+    padding-bottom: var(--space-9);
+}
+
+/* Soft, raised card with a faint brand glow rising from the bottom */
+.first-step__card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.25rem, 7.4vw - 2.35rem, 3.2rem) clamp(1.5rem, 5vw, 4rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background:
+        radial-gradient(ellipse 55% 70% at 50% 115%, var(--color-bg-glow), transparent 70%),
+        linear-gradient(180deg, var(--first-step-top) 0%, var(--color-surface) 100%);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+}
+
+.first-step__title {
+    max-width: 16.8em;   /* scales with the font: "…to take the" fits on line one, as in the design */
+    margin-inline: auto;
+    font-family: var(--font-serif);
+    font-size: var(--fs-h2);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--color-text);
+    text-wrap: pretty;   /* not balanced (base.css): long first line as in the design, no lone last word */
+}
+
+.first-step__text {
+    margin-top: var(--space-4);
+    font-size: var(--fs-md);
+    line-height: 1.6;
+    color: var(--color-text-body);
+}
+
+.first-step__btn {
+    margin-top: var(--space-5);
+    padding: 0.875rem 1.875rem;
+    font-size: 0.9375rem;
+}
+
+.first-step__note {
+    margin-top: var(--space-4);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
 .section-header {
     max-width: 56rem;
     margin-inline: auto;

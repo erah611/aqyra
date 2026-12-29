@@ -19,9 +19,62 @@
 /* Header ----------------------------------------------------------------- */
 
 .site-header {
-    position: relative;
+    position: sticky;   /* stays at the top while the page scrolls */
+    top: 0;
     z-index: 50;
     padding-block: var(--header-pad);
+}
+
+/* Once the page is scrolled (.is-scrolled, set by main.js) the logo, links
+   and buttons merge into ONE floating, see-through bar: a frosted capsule
+   that contracts from the full width onto the header's content, while the
+   nav pill and the round buttons drop their own backgrounds.
+   The capsule is a pseudo-element: a backdrop-filter on the header itself
+   would become the containing block of the Solutions panel. */
+.site-header {
+    /* the container's edge (see .container), minus the capsule's side padding */
+    --bar-inset-x: max(0.5rem, var(--container-pad) - var(--bar-pad-x), (100% - var(--container-max)) / 2 - var(--bar-pad-x));
+    --bar-pad-x: 0.875rem;    /* room between the capsule's edge and the logo / last button */
+    --bar-pad-y: 0.5rem;      /* room above and below the content */
+}
+
+.site-header::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: calc(var(--header-pad) - var(--bar-pad-y));
+    bottom: calc(var(--header-pad) - var(--bar-pad-y));
+    left: 0;
+    right: 0;
+    border: 1px solid var(--header-bar-border);
+    border-radius: var(--radius-pill);
+    background: var(--header-scrolled-bg);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    backdrop-filter: blur(16px) saturate(1.3);
+    box-shadow: var(--header-scrolled-shadow);
+    opacity: 0;
+    transition:
+        opacity 0.35s var(--ease),
+        left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        right 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.site-header.is-scrolled::before {
+    left: var(--bar-inset-x);
+    right: var(--bar-inset-x);
+    opacity: 1;
+}
+
+/* Inside the bar, the round buttons and the desktop nav pill blend in */
+.site-header .icon-button {
+    transition: color var(--duration) var(--ease), transform var(--duration) var(--ease),
+        background-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.site-header.is-scrolled .icon-button {
+    background-color: transparent;
+    box-shadow: none;
 }
 
 /* Fixed bar height keeps the header's total height exact (see --header-h) */
@@ -97,6 +150,11 @@
     border-radius: var(--radius-lg);
     background: var(--color-surface);
     box-shadow: var(--shadow-card-hover);
+    /* The header is sticky, so a long menu scrolls inside itself */
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100svh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .site-header.is-menu-open .site-nav {

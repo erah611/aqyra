@@ -1,14 +1,16 @@
 /**
  * AQYRA: site scripts
- *  1. Theme toggle (light / dark), persisted in localStorage,
- *     falling back to the system preference. Switching plays a
+ *  1. Theme toggle (light / dark), persisted in localStorage; dark is
+ *     the default until the visitor picks a theme. Switching plays a
  *     "pulse + circular reveal": the button pulses, then the new theme
  *     grows as a circle from the button until it covers the screen.
+ *  1b. Sticky header: turns translucent once the page is scrolled.
  *  2. Mobile navigation menu, and the Solutions menu (hover / click).
  *  3. Current year in the footer.
  *  4. Email forms (Let's Connect, Careers): validation, then the visitor's
  *     email app opens with the message pre-filled (static site: no
  *     server-side sending).
+ *  4b. Phone country code picker (searchable), Let's Connect form.
  *  5. Legal pop-up: Privacy Policy | Disclaimer tabs, loaded from legal.html.
  */
 (function () {
@@ -33,18 +35,8 @@
     var THEME_COLORS = { light: '#f3f4f6', dark: '#0d0e11' };
     var toggle = document.querySelector('[data-theme-toggle]');
     var themeMeta = document.querySelector('meta[name="theme-color"]');
-    var systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     var reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     var transitionTimer;
-
-    function getSavedTheme() {
-        try {
-            var value = localStorage.getItem(STORAGE_KEY);
-            return value === 'light' || value === 'dark' ? value : null;
-        } catch (e) {
-            return null;
-        }
-    }
 
     function saveTheme(theme) {
         try {
@@ -164,19 +156,28 @@
         });
     }
 
-    // Follow system changes until the visitor picks a theme explicitly.
-    if (systemDark) {
-        var onSystemChange = function (event) {
-            if (!getSavedTheme()) {
-                applyTheme(event.matches ? 'dark' : 'light', true);
-            }
+    /* ------------------------------------------------------------------
+       1b. Sticky header: translucent background once scrolled
+       ------------------------------------------------------------------ */
+
+    var stickyHeader = document.querySelector('[data-header]');
+
+    if (stickyHeader) {
+        var scrollTicking = false;
+
+        var updateHeader = function () {
+            scrollTicking = false;
+            stickyHeader.classList.toggle('is-scrolled', (window.pageYOffset || document.documentElement.scrollTop) > 8);
         };
 
-        if (systemDark.addEventListener) {
-            systemDark.addEventListener('change', onSystemChange);
-        } else if (systemDark.addListener) {
-            systemDark.addListener(onSystemChange);
-        }
+        window.addEventListener('scroll', function () {
+            if (!scrollTicking) {
+                scrollTicking = true;
+                window.requestAnimationFrame(updateHeader);
+            }
+        }, { passive: true });
+
+        updateHeader();   // e.g. reloaded part-way down the page
     }
 
     /* ------------------------------------------------------------------
@@ -383,13 +384,15 @@
         // ?area=… preselects the area (and sometimes a subject):
         //   alliances  from "Request Our Partner Agreement" (Alliances)
         //   talent     from "Talk to Us" (Global Talent)
-        //   business / data / technology   from the Solutions pages' "Let's Connect"
+        //   business / data / technology / focus   from the Solutions pages' CTA buttons
+        // The area names match the page names (and the <option> values).
         var AREA_PRESETS = {
-            alliances: { area: 'Alliances & Partnerships', subject: 'Partner agreement request' },
+            alliances: { area: 'Alliances', subject: 'Partner agreement request' },
             talent: { area: 'Global Talent' },
             business: { area: 'Business Consulting' },
-            data: { area: 'Data & Business Insight' },
-            technology: { area: 'Technology & Delivery' }
+            data: { area: 'Data & Clear Insight' },
+            technology: { area: 'Technology & Delivery' },
+            focus: { area: 'Our Focus Area' }
         };
         if (form.hasAttribute('data-area-param')) {
             var params = new URLSearchParams(window.location.search);
@@ -465,7 +468,11 @@
                 } else if (el.tagName === 'TEXTAREA') {
                     longText = el.value.trim();
                 } else if (el.value.trim()) {
-                    lines.push(labelOf(el) + ': ' + el.value.trim());
+                    // data-dial-from="id": put the chosen country code first (phone)
+                    var dialSelect = field(el.getAttribute('data-dial-from'));
+                    var dialOption = dialSelect && dialSelect.options[dialSelect.selectedIndex];
+                    var dial = dialOption ? dialOption.getAttribute('data-dial') + ' ' : '';
+                    lines.push(labelOf(el) + ': ' + dial + el.value.trim());
                 }
             }
             if (fileName) {
@@ -485,6 +492,295 @@
                 : 'Your email app should open with your message ready to send. If it doesn\'t, email us at ' + to + '.';
         });
     }
+
+    /* ------------------------------------------------------------------
+       4b. Phone country code: searchable list
+       Markup: [data-phone-field] wrapping a native <select data-phone-country>
+       (one <option value="ISO" data-dial="+code"> per country) and the
+       number input. Without JavaScript the native select is used as is.
+       Here it is hidden (but kept in sync, so the email uses it) and
+       replaced by a button + panel with a search box:
+         - type a country name, an ISO code ("de") or a dialling code
+           ("+49" or "49") to filter
+         - arrow keys move, Enter picks, Escape closes; click / tap works too
+       The first visit guesses the country from the browser language
+       (e.g. "en-IN" → India), otherwise the HTML default (United States).
+       ------------------------------------------------------------------ */
+
+    var phoneFields = document.querySelectorAll('[data-phone-field]');
+
+    for (var pf = 0; pf < phoneFields.length; pf++) {
+        setUpPhoneField(phoneFields[pf], pf);
+    }
+
+    function setUpPhoneField(wrap, n) {
+        var select = wrap.querySelector('[data-phone-country]');
+        if (!select) {
+            return;
+        }
+
+        var fold = function (text) {
+            return text.normalize ? text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() : text.toLowerCase();
+        };
+
+        var countries = [];
+        for (var c = 0; c < select.options.length; c++) {
+            var opt = select.options[c];
+            var name = opt.textContent.replace(/\s*\([^)]*\)\s*$/, '');
+            countries.push({
+                index: c,
+                iso: opt.value,
+                dial: opt.getAttribute('data-dial'),
+                name: name,
+                words: fold(name).split(/[^a-z0-9]+/)
+            });
+        }
+
+        // First visit: guess the country from the browser language region.
+        var defaultOption = select.querySelector('option[selected]');
+        if (defaultOption && select.selectedIndex === defaultOption.index) {
+            var langs = navigator.languages || [navigator.language || ''];
+            for (var l = 0; l < langs.length; l++) {
+                var region = /[-_]([A-Za-z]{2})$/.exec(langs[l] || '');
+                if (region && select.querySelector('option[value="' + region[1].toUpperCase() + '"]')) {
+                    select.value = region[1].toUpperCase();
+                    break;
+                }
+            }
+        }
+
+        var id = 'country-picker-' + n;
+        var picker = document.createElement('div');
+        picker.className = 'country-picker';
+        picker.innerHTML =
+            '<button class="country-picker__button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="' + id + '-panel">' +
+                '<span class="country-picker__iso"></span><span class="country-picker__dial"></span>' +
+            '</button>' +
+            '<div class="country-picker__panel" id="' + id + '-panel" hidden>' +
+                '<input class="country-picker__search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true"' +
+                    ' aria-controls="' + id + '-list" aria-label="Search country or code" placeholder="Search country or code"' +
+                    ' autocomplete="off" autocapitalize="off" spellcheck="false">' +
+                '<ul class="country-picker__list" id="' + id + '-list" role="listbox" aria-label="Country codes"></ul>' +
+                '<p class="country-picker__empty" hidden>No matching country or code</p>' +
+            '</div>';
+
+        var button = picker.querySelector('.country-picker__button');
+        var panel = picker.querySelector('.country-picker__panel');
+        var search = picker.querySelector('.country-picker__search');
+        var list = picker.querySelector('.country-picker__list');
+        var empty = picker.querySelector('.country-picker__empty');
+
+        var items = [];
+        var fragment = document.createDocumentFragment();
+        countries.forEach(function (country) {
+            var li = document.createElement('li');
+            li.className = 'country-picker__option';
+            li.id = id + '-' + country.iso;
+            li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', 'false');
+            li.innerHTML = '<span class="country-picker__name"></span><span class="country-picker__code"></span>';
+            li.firstChild.textContent = country.name;
+            li.lastChild.textContent = country.dial;
+            li.country = country;
+            items.push(li);
+            fragment.appendChild(li);
+        });
+        list.appendChild(fragment);
+
+        // Swap the native select for the picker (the select stays, hidden).
+        var nativeWrap = select.closest('.phone-field__select') || select;
+        nativeWrap.hidden = true;
+        wrap.insertBefore(picker, nativeWrap);
+        wrap.classList.add('is-enhanced');
+
+        var visible = items.slice();
+        var active = -1;
+
+        var current = function () {
+            return countries[select.selectedIndex];
+        };
+
+        var showCurrent = function () {
+            var country = current();
+            button.querySelector('.country-picker__iso').textContent = country.iso;
+            button.querySelector('.country-picker__dial').textContent = country.dial;
+            button.setAttribute('aria-label', 'Country code: ' + country.name + ' ' + country.dial);
+            items.forEach(function (li) {
+                li.setAttribute('aria-selected', li.country === country ? 'true' : 'false');
+            });
+        };
+
+        var setActive = function (i) {
+            if (active > -1 && visible[active]) {
+                visible[active].classList.remove('is-active');
+            }
+            active = visible.length ? Math.max(0, Math.min(i, visible.length - 1)) : -1;
+            if (active > -1) {
+                visible[active].classList.add('is-active');
+                visible[active].scrollIntoView({ block: 'nearest' });
+                search.setAttribute('aria-activedescendant', visible[active].id);
+            } else {
+                search.removeAttribute('aria-activedescendant');
+            }
+        };
+
+        // Match, best first: the ISO code ("de"), names starting with the
+        // query ("ind" → India), then any word of the name ("kingdom").
+        // Digits ("+49" or "49") match dialling codes that start with them.
+        var rank = function (country, q, digits, isCode) {
+            if (q === '') {
+                return 1;
+            }
+            if (isCode) {
+                return country.dial.slice(1).indexOf(digits) === 0 ? 1 : 0;
+            }
+            if (country.iso.toLowerCase() === q) {
+                return 1;
+            }
+            if (fold(country.name).indexOf(q) === 0) {
+                return 2;
+            }
+            return country.words.some(function (w) { return w.indexOf(q) === 0; }) ? 3 : 0;
+        };
+
+        var filter = function (query) {
+            var q = fold(query.trim());
+            var digits = q.replace(/[^0-9]/g, '');
+            var isCode = q !== '' && /^\+?[0-9\s]+$/.test(q);
+            var groups = [[], [], [], []];
+            items.forEach(function (li) {
+                var r = rank(li.country, q, digits, isCode);
+                li.hidden = r === 0;
+                li.classList.remove('is-active');
+                groups[r].push(li);
+            });
+            visible = groups[1].concat(groups[2], groups[3]);
+            // Re-order the list to match (alphabetical within each group).
+            var ordered = document.createDocumentFragment();
+            visible.concat(groups[0]).forEach(function (li) { ordered.appendChild(li); });
+            list.appendChild(ordered);
+            list.scrollTop = 0;
+            empty.hidden = visible.length > 0;
+            active = -1;
+            setActive(0);
+        };
+
+        var open = function () {
+            panel.hidden = false;
+            picker.classList.add('is-open');
+            button.setAttribute('aria-expanded', 'true');
+            search.value = '';
+            filter('');
+            setActive(visible.indexOf(items[select.selectedIndex]));
+            search.focus();
+        };
+
+        var close = function (returnFocus) {
+            if (panel.hidden) {
+                return;
+            }
+            panel.hidden = true;
+            picker.classList.remove('is-open');
+            button.setAttribute('aria-expanded', 'false');
+            if (returnFocus) {
+                button.focus();
+            }
+        };
+
+        var choose = function (li) {
+            if (!li) {
+                return;
+            }
+            select.selectedIndex = li.country.index;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            showCurrent();
+            close(true);
+        };
+
+        button.addEventListener('click', function () {
+            if (panel.hidden) {
+                open();
+            } else {
+                close(true);
+            }
+        });
+
+        button.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                event.preventDefault();
+                open();
+            }
+        });
+
+        search.addEventListener('input', function () {
+            filter(search.value);
+        });
+
+        search.addEventListener('keydown', function (event) {
+            switch (event.key) {
+                case 'ArrowDown':
+                    event.preventDefault();
+                    setActive(active + 1);
+                    break;
+                case 'ArrowUp':
+                    event.preventDefault();
+                    setActive(active - 1);
+                    break;
+                case 'PageDown':
+                    event.preventDefault();
+                    setActive(active + 8);
+                    break;
+                case 'PageUp':
+                    event.preventDefault();
+                    setActive(active - 8);
+                    break;
+                case 'Enter':
+                    event.preventDefault();   // don't submit the form
+                    choose(visible[active]);
+                    break;
+                case 'Escape':
+                    event.preventDefault();
+                    event.stopPropagation();
+                    close(true);
+                    break;
+                case 'Tab':
+                    close(false);
+                    break;
+            }
+        });
+
+        // Keep focus in the search box while clicking an option.
+        list.addEventListener('mousedown', function (event) {
+            event.preventDefault();
+        });
+        list.addEventListener('click', function (event) {
+            choose(event.target.closest('.country-picker__option'));
+        });
+        list.addEventListener('mousemove', function (event) {
+            var li = event.target.closest('.country-picker__option');
+            if (li && visible.indexOf(li) !== active) {
+                var keep = list.scrollTop;
+                setActive(visible.indexOf(li));
+                list.scrollTop = keep;   // hovering shouldn't scroll the list
+            }
+        });
+
+        document.addEventListener('pointerdown', function (event) {
+            if (!picker.contains(event.target)) {
+                close(false);
+            }
+        });
+        picker.addEventListener('focusout', function (event) {
+            if (event.relatedTarget && !picker.contains(event.relatedTarget)) {
+                close(false);
+            }
+        });
+
+        // Form reset / back-navigation restores keep the button in step.
+        select.addEventListener('change', showCurrent);
+        showCurrent();
+    }
+
     /* ------------------------------------------------------------------
        5. Legal pop-up (Privacy Policy | Disclaimer)
        Links with data-legal-open="privacy|disclaimer" open a <dialog>
