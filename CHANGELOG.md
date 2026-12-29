@@ -8,6 +8,7 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 ## [Unreleased]
 
 ### Changed
+- **Careers form: country code picker on the phone number**, the same searchable dropdown as on Let's Connect (search by name, ISO or dialling code; default guessed from the browser language; the email shows "Phone number: +91 …"). Asset version bumped to `?v=0.3.16`.
 - **Inner-page photo heroes are 20% taller:** from 640px every inner page's hero is now about 450px (`min-height: 28.2rem`, was 375px / `23.5rem`); on phones the padding grows to `clamp(4.25rem, 10vh, 5.5rem)`. The homepage is unchanged. Asset version bumped to `?v=0.3.15`.
 
 ### Added

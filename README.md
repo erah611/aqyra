@@ -180,19 +180,19 @@ The page hero (`.page-hero`) is a **compact banner, not a full screen** (only th
 **Email forms** (Let's Connect and Careers, handled by section 4 of `main.js`):
 
 - **Configured in the HTML:** `data-mailto-form` turns the handler on, and `data-mailto` sets the recipient. The subject is built from `data-subject-prefix` / `data-subject-tag` / `data-subject-field`. Each required field carries its own message in `data-error="…"`.
-- **Careers form:** first and last name, email, phone, primary skill, preferred location and résumé. Required: names, email, primary skill. The subject is "Candidate profile: <primary skill>". A file can't travel in a `mailto:` link, so if a résumé is chosen the confirmation asks the visitor to attach it in their email app.
+- **Careers form:** first and last name, email, phone (country code + number, same picker as Let's Connect), primary skill, preferred location and résumé. Required: names, email, primary skill. The subject is "Candidate profile: <primary skill>". A file can't travel in a `mailto:` link, so if a résumé is chosen the confirmation asks the visitor to attach it in their email app.
 
 **Let's Connect form** (`contact.html`):
 
 - **Fields:** first name, last name, work email, phone (country code + number), "How can we help?" (area), subject, message. Required: names, email, area, message.
 - **"How can we help?" options** match the page names exactly: Business Consulting, Data & Clear Insight, Technology & Delivery, Our Focus Area, Global Talent, Alliances, Careers, and "Something else".
-- **Country code picker** (`main.js` section 4b, `.phone-field` / `.country-picker` in `pages.css`):
+- **Country code picker** (`main.js` section 4b, `.phone-field` / `.country-picker` in `pages.css`), on both the Let's Connect and the Careers phone fields:
   - a button beside the number shows the chosen code (e.g. `US +1`); it opens a panel with a search box and the list of 243 countries and territories, each with its dialling code
   - search by country name (any word, e.g. "kingdom"), ISO code ("de") or dialling code ("+49" or "49"); the best matches come first (ISO code, then names starting with the text)
   - keyboard: Arrow Down on the button opens it; arrows / Page Up / Page Down move; Enter picks; Escape closes; mouse and touch work too; clicking outside closes it
   - default: guessed from the browser language region on the first visit (e.g. `en-IN` → India +91), otherwise United States +1
   - the email shows "Phone number: +91 98765 43210"; no phone line is sent when the number is empty
-  - the countries live once, in the `<select id="phone-country">` (each `<option value="ISO" data-dial="+code">`); without JavaScript that native dropdown is shown instead. To add or fix a country, edit its `<option>`.
+  - the countries live in the `<select id="phone-country">` (each `<option value="ISO" data-dial="+code">`); without JavaScript that native dropdown is shown instead. The same list is copied into `contact.html` and `careers.html`: to add or fix a country, edit its `<option>` in both.
 - **Validation:** submitting shows a red message under each missing or invalid field (`.field__error`), marks it `aria-invalid`, and moves focus to the first problem. Messages clear as the visitor fixes each field.
 - **Sending:** the site is static, so a valid form opens the visitor's **email app** with a message to `hello@aqyra.com` already filled in (subject `[Area] Subject`, plus name, email, phone and message), and a confirmation note appears. Without JavaScript, the form's `mailto:` action does the same, unformatted. To send straight from the page instead, point the form's `action` at a form service or a server script and remove the handler in `main.js`.
 - **Preselected area:** `contact.html?area=alliances` (used by "Request Our Partner Agreement") preselects "Alliances" and fills the subject. `contact.html?area=talent` (used by "Talk to Us" on Global Talent) preselects "Global Talent". The Solutions pages' buttons use `?area=business`, `?area=data`, `?area=technology` and `?area=focus` (Our Focus Area's "Talk Through the Work").
