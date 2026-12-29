@@ -80,6 +80,12 @@
     --color-hero-rail: rgba(17, 19, 24, 0.12);
     --color-hero-node: #aeb1bc;
     --color-hero-node-bg: #ffffff;
+
+    /* Photo hero veils (About Us, pages.css) */
+    --photo-veil-top: rgba(243, 244, 246, 0.72);
+    --photo-veil-mid: rgba(243, 244, 246, 0.5);
+    --photo-veil-bottom: rgba(243, 244, 246, 0.12);
+    --photo-veil-centre: rgba(243, 244, 246, 0.72);
 }
 
 [data-theme="dark"] {
@@ -147,4 +153,9 @@
     --color-hero-rail: rgba(255, 255, 255, 0.12);
     --color-hero-node: #6a6e78;
     --color-hero-node-bg: #1f2228;
+
+    --photo-veil-top: rgba(13, 14, 17, 0.78);
+    --photo-veil-mid: rgba(13, 14, 17, 0.6);
+    --photo-veil-bottom: rgba(13, 14, 17, 0.3);
+    --photo-veil-centre: rgba(13, 14, 17, 0.62);
 }

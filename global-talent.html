@@ -29,11 +29,11 @@
     <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/base.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.6">
+    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/base.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.7">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -43,10 +43,10 @@
         <div class="container site-header__inner">
             <a class="brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting">
             </a>
 
@@ -118,26 +118,12 @@
     <main id="main">
         <!-- ============ PAGE HERO ============ -->
         <section class="page-hero" aria-labelledby="page-title">
-            <!-- Dawn scene (wide hazy ranges, low sun on the left, birds): crisp, faded vector landscape; colours from --dawn-* tokens -->
-            <div class="scene scene--dawn" style="--sun-x: 23%; --sun-y: 72%;" aria-hidden="true">
-                <svg class="dawn" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" focusable="false">
-                    <defs>
-                        <radialGradient id="gt-sun"><stop offset="0" class="dawn-sun-core"/><stop offset="0.18" class="dawn-sun-core"/><stop offset="0.24" class="dawn-sun-glow"/><stop offset="1" class="dawn-sun-glow dawn-stop--clear"/></radialGradient>
-                        <linearGradient id="gt-l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l1"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                        <linearGradient id="gt-l2" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l2"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                        <linearGradient id="gt-l3" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l3"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                        <linearGradient id="gt-l4" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l4"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                        <linearGradient id="gt-l5" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l5"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                    </defs>
-                    <circle cx="330" cy="360" r="250" fill="url(#gt-sun)"/>
-                    <path fill="url(#gt-l1)" d="M-30 560L-30 320L-18 322L-7 325L5 324L17 326L29 325L40 323L52 323L64 324L75 324L87 325L99 324L111 324L122 327L134 329L146 330L158 331L169 332L181 335L193 334L204 335L216 336L228 333L240 335L251 335L263 334L275 335L286 336L298 337L310 335L322 332L333 332L345 332L357 334L368 334L380 334L392 333L404 334L415 335L427 336L439 338L450 341L462 345L474 345L486 346L497 346L509 348L521 349L532 351L544 352L556 354L568 355L579 355L591 356L603 357L615 358L626 357L638 359L650 359L661 362L673 363L685 362L697 363L708 364L720 362L732 361L743 362L755 360L767 357L779 357L790 356L802 356L814 355L825 354L837 354L849 353L861 354L872 352L884 353L896 353L908 353L919 355L931 358L943 360L954 361L966 360L978 360L990 360L1001 362L1013 362L1025 363L1036 364L1048 363L1060 363L1072 363L1083 362L1095 362L1107 361L1118 360L1130 359L1142 358L1154 357L1165 356L1177 356L1189 357L1200 356L1212 352L1224 349L1236 345L1247 344L1259 344L1271 341L1282 340L1294 339L1306 340L1318 341L1329 343L1341 340L1353 340L1365 340L1376 338L1388 340L1400 341L1411 340L1423 339L1435 340L1447 340L1458 339L1470 340L1470 560Z"/>
-                    <path fill="url(#gt-l2)" d="M-30 560L-30 369L-18 371L-7 374L5 374L17 375L29 377L40 379L52 380L64 382L75 385L87 387L99 387L111 387L122 386L134 388L146 389L158 392L169 393L181 394L193 392L204 391L216 391L228 392L240 390L251 389L263 387L275 386L286 388L298 387L310 388L322 387L333 385L345 386L357 386L368 386L380 385L392 384L404 385L415 386L427 388L439 391L450 392L462 392L474 393L486 391L497 392L509 395L521 396L532 396L544 396L556 398L568 397L579 397L591 394L603 392L615 391L626 388L638 389L650 388L661 392L673 393L685 392L697 392L708 392L720 391L732 389L743 389L755 390L767 390L779 390L790 389L802 389L814 389L825 388L837 388L849 389L861 389L872 388L884 386L896 386L908 384L919 384L931 385L943 384L954 385L966 386L978 389L990 389L1001 390L1013 390L1025 392L1036 389L1048 388L1060 388L1072 388L1083 389L1095 390L1107 390L1118 388L1130 390L1142 392L1154 393L1165 395L1177 396L1189 395L1200 393L1212 394L1224 394L1236 395L1247 396L1259 395L1271 393L1282 392L1294 393L1306 392L1318 392L1329 389L1341 389L1353 390L1365 394L1376 396L1388 398L1400 399L1411 399L1423 399L1435 398L1447 399L1458 399L1470 402L1470 560Z"/>
-                    <path fill="url(#gt-l3)" d="M-30 560L-30 420L-18 420L-7 420L5 420L17 420L29 420L40 420L52 420L64 420L75 420L87 420L99 419L111 419L122 420L134 420L146 421L158 422L169 422L181 423L193 423L204 424L216 424L228 425L240 425L251 425L263 426L275 427L286 427L298 428L310 429L322 429L333 430L345 431L357 431L368 429L380 429L392 428L404 427L415 427L427 426L439 425L450 425L462 424L474 425L486 425L497 426L509 426L521 425L532 426L544 426L556 426L568 426L579 425L591 425L603 425L615 426L626 426L638 427L650 428L661 429L673 429L685 428L697 429L708 429L720 428L732 430L743 432L755 433L767 433L779 434L790 435L802 435L814 435L825 435L837 435L849 436L861 436L872 436L884 437L896 436L908 436L919 435L931 435L943 434L954 433L966 433L978 433L990 432L1001 432L1013 432L1025 432L1036 431L1048 431L1060 432L1072 432L1083 432L1095 433L1107 433L1118 432L1130 431L1142 432L1154 432L1165 433L1177 432L1189 431L1200 432L1212 432L1224 433L1236 433L1247 434L1259 434L1271 433L1282 433L1294 431L1306 431L1318 430L1329 430L1341 428L1353 426L1365 425L1376 424L1388 424L1400 423L1411 423L1423 423L1435 422L1447 422L1458 422L1470 423L1470 560Z"/>
-                    <path fill="url(#gt-l4)" d="M-30 560L-30 465L-18 466L-7 466L5 466L17 466L29 467L40 468L52 469L64 469L75 469L87 469L99 469L111 468L122 468L134 469L146 468L158 469L169 466L181 465L193 464L204 463L216 462L228 461L240 461L251 460L263 459L275 460L286 460L298 460L310 460L322 459L333 459L345 458L357 457L368 457L380 456L392 456L404 455L415 455L427 455L439 455L450 455L462 454L474 454L486 453L497 453L509 453L521 454L532 454L544 453L556 451L568 450L579 449L591 447L603 446L615 445L626 444L638 444L650 443L661 442L673 443L685 442L697 442L708 442L720 442L732 442L743 442L755 443L767 443L779 444L790 443L802 443L814 442L825 443L837 444L849 444L861 444L872 444L884 446L896 447L908 448L919 448L931 448L943 448L954 449L966 450L978 451L990 452L1001 453L1013 452L1025 453L1036 452L1048 452L1060 450L1072 450L1083 450L1095 451L1107 451L1118 452L1130 453L1142 454L1154 455L1165 457L1177 458L1189 458L1200 458L1212 458L1224 459L1236 459L1247 460L1259 462L1271 463L1282 464L1294 464L1306 465L1318 466L1329 466L1341 466L1353 466L1365 466L1376 465L1388 466L1400 467L1411 469L1423 470L1435 471L1447 472L1458 472L1470 472L1470 560Z"/>
-                    <path fill="url(#gt-l5)" d="M-30 560L-30 475L-18 475L-7 475L5 475L17 475L29 475L40 475L52 475L64 474L75 474L87 474L99 474L111 474L122 474L134 474L146 474L158 474L169 474L181 474L193 475L204 475L216 475L228 475L240 475L251 475L263 475L275 475L286 475L298 475L310 475L322 475L333 475L345 474L357 475L368 475L380 475L392 475L404 475L415 475L427 475L439 476L450 475L462 475L474 475L486 475L497 475L509 475L521 474L532 474L544 474L556 475L568 476L579 476L591 477L603 477L615 477L626 478L638 479L650 479L661 479L673 480L685 480L697 480L708 480L720 480L732 481L743 481L755 481L767 481L779 481L790 482L802 482L814 482L825 482L837 483L849 482L861 482L872 482L884 482L896 482L908 482L919 482L931 482L943 481L954 481L966 481L978 481L990 481L1001 480L1013 480L1025 480L1036 480L1048 480L1060 480L1072 480L1083 479L1095 479L1107 479L1118 479L1130 479L1142 479L1154 478L1165 477L1177 477L1189 477L1200 477L1212 477L1224 477L1236 477L1247 476L1259 476L1271 476L1282 476L1294 476L1306 476L1318 476L1329 475L1341 475L1353 476L1365 476L1376 476L1388 476L1400 476L1411 477L1423 477L1435 477L1447 476L1458 477L1470 476L1470 560Z"/>
-                </svg>
-                <svg class="dawn-birds dawn-birds--left" viewBox="0 0 290 130" focusable="false"><path d="M5.0 49.1Q9.9 48.2 14.0 52.0Q18.1 48.2 23.0 49.1M77.0 54.5Q83.0 53.4 88.0 58.0Q93.0 53.4 99.0 54.5M141.0 69.1Q145.9 68.2 150.0 72.0Q154.1 68.2 159.0 69.1M33.0 87.8Q40.1 86.5 46.0 92.0Q51.9 86.5 59.0 87.8M199.0 38.1Q202.3 37.5 205.0 40.0Q207.7 37.5 211.0 38.1M217.0 24.4Q219.8 23.9 222.0 26.0Q224.2 23.9 227.0 24.4M263.0 62.4Q265.8 61.9 268.0 64.0Q270.2 61.9 273.0 62.4M96.0 116.1Q99.3 115.5 102.0 118.0Q104.7 115.5 108.0 116.1"/></svg>
-                <svg class="dawn-birds dawn-birds--right" viewBox="0 0 110 34" focusable="false"><path d="M7.0 12.4Q9.8 11.9 12.0 14.0Q14.2 11.9 17.0 12.4M42.0 22.1Q45.3 21.5 48.0 24.0Q50.7 21.5 54.0 22.1M91.0 6.4Q93.8 5.9 96.0 8.0Q98.2 5.9 101.0 6.4"/></svg>
+            <!-- Photo background (Pexels photo 20551859: misty valley and hills at sunrise), under a theme-aware veil that keeps the text readable -->
+            <div class="scene scene--photo" style="--photo-pos: 50% 45%;" aria-hidden="true">
+                <picture>
+                    <source type="image/webp" srcset="assets/images/heroes/global-talent-hero-960.webp?v=0.3.7 960w, assets/images/heroes/global-talent-hero-1600.webp?v=0.3.7 1600w, assets/images/heroes/global-talent-hero-2560.webp?v=0.3.7 2560w" sizes="100vw">
+                    <img class="scene__photo" src="assets/images/heroes/global-talent-hero-1600.jpg?v=0.3.7" srcset="assets/images/heroes/global-talent-hero-960.jpg?v=0.3.7 960w, assets/images/heroes/global-talent-hero-1600.jpg?v=0.3.7 1600w, assets/images/heroes/global-talent-hero-2560.jpg?v=0.3.7 2560w" sizes="100vw" width="2560" height="1707" alt="" decoding="async" fetchpriority="high">
+                </picture>
             </div>
             <div class="container page-hero__inner">
                 <h1 class="page-hero__title" id="page-title">
@@ -146,7 +132,7 @@
                 </h1>
                 <p class="page-hero__lead">One expert, extra capacity for your team or a different way to build altogether. We shape the right approach to fit your work.</p>
                     <span class="sparkle page-hero__star" aria-hidden="true">
-                        <img class="sparkle__img" src="assets/images/star-sparkle.png?v=0.3.6" width="320" height="320" alt="" decoding="async">
+                        <img class="sparkle__img" src="assets/images/star-sparkle.png?v=0.3.7" width="320" height="320" alt="" decoding="async">
                     </span>
             </div>
         </section>
@@ -226,10 +212,10 @@
 
             <a class="site-footer__brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
             </a>
 
@@ -286,6 +272,6 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=0.3.6" defer></script>
+    <script src="assets/js/main.js?v=0.3.7" defer></script>
 </body>
 </html>

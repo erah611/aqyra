@@ -29,11 +29,11 @@
     <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/base.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.6">
+    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/base.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.7">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -43,10 +43,10 @@
         <div class="container site-header__inner">
             <a class="brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting">
             </a>
 
@@ -118,27 +118,12 @@
     <main id="main">
         <!-- ============ PAGE HERO ============ -->
         <section class="page-hero" aria-labelledby="page-title">
-            <!-- Dawn scene (sunburst on the left, snow-capped mountains on the right): colours from --dawn-* tokens -->
-            <div class="scene scene--dawn" style="--sun-x: 23%; --sun-y: 76%;" aria-hidden="true">
-                <svg class="dawn" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" focusable="false">
-                    <defs>
-                        <radialGradient id="fa-sun"><stop offset="0" class="dawn-sun-core"/><stop offset="0.18" class="dawn-sun-core"/><stop offset="0.24" class="dawn-sun-glow"/><stop offset="1" class="dawn-sun-glow dawn-stop--clear"/></radialGradient>
-                        <radialGradient id="fa-ray" gradientUnits="userSpaceOnUse" cx="330" cy="400" r="320"><stop offset="0" class="dawn-sun-core"/><stop offset="0.3" class="dawn-sun-glow"/><stop offset="1" class="dawn-sun-glow dawn-stop--clear"/></radialGradient>
-                        <linearGradient id="fa-l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l4"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                        <linearGradient id="fa-l2" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l2"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                        <linearGradient id="fa-l3" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l3"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                    </defs>
-                    <path class="dawn-ray" fill="url(#fa-ray)" d="M330 400L108 407L108 400ZM330 400L81 373L83 361ZM330 400L63 327L65 321ZM330 400L135 308L139 298ZM330 400L116 261L124 250ZM330 400L117 192L123 187ZM330 400L202 256L207 252ZM330 400L183 142L194 136ZM330 400L239 168L252 163ZM330 400L283 177L294 175ZM330 400L319 189L327 189ZM330 400L334 188L342 189ZM330 400L380 192L391 195ZM330 400L396 202L403 205ZM330 400L435 209L444 215ZM330 400L473 208L483 216ZM330 400L527 202L537 212ZM330 400L526 270L532 279ZM330 400L564 285L569 297ZM330 400L552 322L554 329ZM330 400L578 364L579 374ZM330 400L589 404L589 411Z"/>
-                    <circle cx="330" cy="400" r="240" fill="url(#fa-sun)"/>
-                    <path fill="url(#fa-l2)" d="M-20 560L-20 470L1 464L22 458L43 449L64 439L86 432L107 418L128 408L149 400L170 392L193 407L216 411L240 419L263 427L286 435L309 445L333 456L356 466L379 470L379 560Z"/>
-                    <path class="dawn-snow dawn-snow--2" d="M128 408L149 400L170 392L193 407L216 411L216 411L202 407L187 409L172 412L157 406L143 413L128 411Z"/>
-                    <path fill="url(#fa-l2)" d="M1160 560L1160 470L1179 462L1198 455L1217 441L1236 427L1254 423L1273 409L1292 398L1311 386L1330 372L1351 392L1372 398L1392 413L1413 420L1434 432L1455 443L1475 449L1496 457L1517 470L1517 560Z"/>
-                    <path class="dawn-snow dawn-snow--2" d="M1311 386L1330 372L1351 392L1372 398L1372 398L1361 390L1351 396L1341 396L1331 392L1321 396L1311 398Z"/>
-                    <path fill="url(#fa-l1)" d="M680 560L680 470L717 464L753 449L790 433L827 404L863 394L900 374L937 357L973 332L1010 318L1050 337L1091 360L1131 374L1171 394L1212 404L1252 420L1292 444L1333 454L1373 470L1373 560Z"/>
-                    <path class="dawn-snow" d="M900 374L937 357L973 332L1010 318L1050 337L1091 360L1131 374L1131 374L1092 367L1054 366L1016 374L977 352L938 364L900 374Z"/>
-                    <path fill="url(#fa-l3)" d="M-30 560L-30 474L-18 474L-7 474L5 474L17 474L29 473L40 473L52 474L64 473L75 473L87 473L99 473L111 473L122 472L134 472L146 472L158 472L169 472L181 472L193 472L204 472L216 472L228 472L240 472L251 472L263 472L275 472L286 472L298 472L310 472L322 472L333 472L345 472L357 472L368 472L380 472L392 473L404 473L415 473L427 473L439 473L450 473L462 473L474 473L486 473L497 473L509 473L521 473L532 473L544 474L556 474L568 474L579 474L591 474L603 474L615 474L626 474L638 475L650 475L661 475L673 475L685 475L697 475L708 475L720 475L732 475L743 475L755 475L767 474L779 474L790 474L802 474L814 474L825 474L837 474L849 473L861 473L872 473L884 473L896 472L908 472L919 472L931 472L943 471L954 471L966 471L978 471L990 471L1001 471L1013 471L1025 471L1036 471L1048 471L1060 470L1072 470L1083 470L1095 470L1107 469L1118 468L1130 468L1142 468L1154 467L1165 467L1177 466L1189 466L1200 465L1212 465L1224 464L1236 464L1247 464L1259 464L1271 463L1282 463L1294 463L1306 463L1318 462L1329 462L1341 463L1353 462L1365 462L1376 462L1388 462L1400 462L1411 462L1423 461L1435 461L1447 461L1458 460L1470 460L1470 560Z"/>
-                    <path fill="url(#fa-l2)" d="M-30 560L-30 499L-18 499L-7 499L5 499L17 499L29 499L40 499L52 499L64 499L75 499L87 499L99 499L111 499L122 499L134 499L146 500L158 500L169 500L181 500L193 500L204 500L216 500L228 500L240 500L251 500L263 501L275 501L286 501L298 501L310 501L322 502L333 502L345 502L357 502L368 502L380 502L392 502L404 502L415 503L427 503L439 503L450 503L462 503L474 503L486 503L497 503L509 503L521 503L532 503L544 503L556 504L568 504L579 504L591 504L603 504L615 504L626 504L638 504L650 504L661 504L673 504L685 504L697 504L708 504L720 504L732 504L743 504L755 504L767 504L779 504L790 504L802 504L814 504L825 503L837 503L849 503L861 503L872 503L884 503L896 503L908 503L919 503L931 503L943 503L954 503L966 503L978 503L990 503L1001 503L1013 503L1025 503L1036 503L1048 503L1060 502L1072 502L1083 502L1095 502L1107 502L1118 502L1130 502L1142 502L1154 502L1165 502L1177 502L1189 502L1200 502L1212 502L1224 502L1236 502L1247 502L1259 502L1271 502L1282 502L1294 502L1306 502L1318 502L1329 502L1341 501L1353 501L1365 501L1376 501L1388 501L1400 501L1411 501L1423 501L1435 501L1447 501L1458 501L1470 501L1470 560Z"/>
-                </svg>
+            <!-- Photo background (Pexels photo 267045: frost-covered trees above a snowy field), under a theme-aware veil that keeps the text readable -->
+            <div class="scene scene--photo" style="--photo-pos: 50% 50%;" aria-hidden="true">
+                <picture>
+                    <source type="image/webp" srcset="assets/images/heroes/focus-area-hero-960.webp?v=0.3.7 960w, assets/images/heroes/focus-area-hero-1600.webp?v=0.3.7 1600w, assets/images/heroes/focus-area-hero-2560.webp?v=0.3.7 2560w" sizes="100vw">
+                    <img class="scene__photo" src="assets/images/heroes/focus-area-hero-1600.jpg?v=0.3.7" srcset="assets/images/heroes/focus-area-hero-960.jpg?v=0.3.7 960w, assets/images/heroes/focus-area-hero-1600.jpg?v=0.3.7 1600w, assets/images/heroes/focus-area-hero-2560.jpg?v=0.3.7 2560w" sizes="100vw" width="2560" height="1707" alt="" decoding="async" fetchpriority="high">
+                </picture>
             </div>
             <div class="container page-hero__inner">
                 <p class="page-hero__kicker">Our Focus Area</p>
@@ -148,7 +133,7 @@
                 </h1>
                 <p class="page-hero__lead">Growing businesses shouldn&rsquo;t have to choose between capable people, accountable delivery and responsible cost.</p>
                     <span class="sparkle page-hero__star" aria-hidden="true">
-                        <img class="sparkle__img" src="assets/images/star-sparkle.png?v=0.3.6" width="320" height="320" alt="" decoding="async">
+                        <img class="sparkle__img" src="assets/images/star-sparkle.png?v=0.3.7" width="320" height="320" alt="" decoding="async">
                     </span>
             </div>
         </section>
@@ -277,10 +262,10 @@
 
             <a class="site-footer__brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
             </a>
 
@@ -337,6 +322,6 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=0.3.6" defer></script>
+    <script src="assets/js/main.js?v=0.3.7" defer></script>
 </body>
 </html>

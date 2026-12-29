@@ -8,6 +8,19 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 ## [Unreleased]
 
 ### Changed
+- **About Us hero: photo background.** The alpine dawn illustration is replaced by the Pexels photo 977393 (trees against a dawn sky over golden grass):
+  - served as WebP with a JPEG fallback, at 960, 1600 and 2560px wide (the browser picks the size)
+  - a veil of the page colour keeps the headline and statement readable: it fades in from the header, is strongest behind the text and lets the trees and grass show at the bottom
+  - works in light and dark themes (`--photo-veil-*` tokens); the star is unchanged
+  - asset version bumped to `?v=0.3.7` on every page
+- **Global Talent hero: photo background.** The hazy-ranges illustration (with birds) is replaced by the Pexels photo 20551859 (a misty valley with hills at sunrise), using the same photo setup and veil as About Us. Served as WebP and JPEG at 960, 1600 and 2560px wide. The photo position can now be set per page (`--photo-pos`); the star is unchanged.
+- **Alliances hero: photo background.** The rolling-ridges illustration is replaced by the Pexels photo 34213321 (an alpine meadow with pines and a misty peak), with the same setup and veil, positioned so the hill line sits below the text. Served as WebP and JPEG at 960, 1600 and 2560px wide; the star and the Alliances CTA scene are unchanged.
+- **Careers hero: photo background.** The pine-forest illustration is replaced by the Pexels photo 30807063 (a summer meadow between woods under a blue sky), with the same setup and veil. Served as WebP and JPEG at 960, 1600 and 2560px wide; the "Get Started" button and the star are unchanged.
+- **Let's Connect hero: photo background.** The misty-range illustration is replaced by the Pexels photo 574314 (layered mountain ridges above a forest), with the same setup and veil. Served as WebP and JPEG at 960, 1600 and 2560px wide; the star is unchanged.
+- **Business Consulting hero: photo background.** The sand-dunes illustration is replaced by the Pexels photo 13702221 (layered blue ridges in haze, pines in front), with the same setup and veil. Served as WebP and JPEG at 960, 1600 and 2560px wide; the red page name and the star are unchanged.
+- **Data & Clear Insight hero: photo background.** The misty-lake illustration is replaced by the Pexels photo 11817009 (a soft-focus wheat field at sunset), with the same setup and veil, positioned to keep the sunset and trees in view. Served as WebP and JPEG at 960, 1600 and 2560px wide; the red page name and the star are unchanged.
+- **Technology & Delivery hero: photo background.** The rolling-waves illustration is replaced by the Pexels photo 26760527 (a mountain valley with light rays through low cloud, pines in front), with the same setup and veil. Served as WebP and JPEG at 960, 1600 and 2560px wide; the red page name and the star are unchanged.
+- **Our Focus Area hero: photo background.** The sunburst-and-mountains illustration is replaced by the Pexels photo 267045 (frost-covered trees above a snowy field), with the same setup and veil. Served as WebP and JPEG at 960, 1600 and 2560px wide, with a very light softening and lower quality to keep the frost detail light (largest WebP 362 KB); the red page name and the star are unchanged. Every inner-page hero now uses a photo; the dawn-scene styles are no longer used but are kept for reuse.
 - **Homepage hero rebuilt to the new design mockup**, matched within about 1px at 1440px wide:
   - **Copy column:** the eyebrow above the headline is gone. The headline is heavier (weight 500, sturdier text cut) and each sentence stays on one line from 1100px, sized to the column (55px at 1440px). The statement is 22px with more line spacing. The button is smaller and calmer: "Start a conversation →" at 15px, about 221×47px.
   - **Cards column:** wider (47.4% of the container), titled "Let's talk about what matters" in muted grey capitals, with no period.

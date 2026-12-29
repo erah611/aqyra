@@ -104,6 +104,7 @@ aqyra/
 │   ├── fonts/                 # Self-hosted woff2 (Inter, Source Serif 4)
 │   └── images/
 │       ├── logos/             # Web-optimized logos actually used by the site
+│       ├── heroes/            # Hero photos (one set per page, *-hero-960/1600/2560, .webp + .jpg)
 │       └── star-sparkle.png   # Decorative star used in the hero of every page (320×320, transparent)
 │
 └── images/                    # Source material, NOT needed on the server
@@ -128,28 +129,34 @@ aqyra/
 
 | Scene | Used in | What it is |
 | --- | --- | --- |
-| `scene--dawn` | All four inner-page heroes | A family of crisp vector landscapes at sunrise (details below). |
+| `scene--photo` | Every inner-page hero | A full-bleed photo under a theme-aware veil (details below). |
+| `scene--dawn` | Not used (kept for reuse) | A family of crisp vector landscapes at sunrise (details below). |
 | `scene--mountains` | Alliances CTA | Three solid layered ridges with light crest lines (`--scene-ridge-*` tokens). |
 | `scene--sea` | About Us CTA | A sunset glow over streaked water. |
 
-**Dawn hero scenes** (`.scene--dawn` + `svg.dawn`, `--dawn-*` tokens):
+**Photo heroes (every inner page)** (`.scene--photo` + `img.scene__photo` in `pages.css`):
 
-| Page | Landscape | Sun |
-| --- | --- | --- |
-| About Us | Snow-capped alpine peaks, then lower ridges | right |
-| Alliances | Six rolling ridge layers | left |
-| Let's Connect | A rugged, misty range | right |
-| Careers | Pine-forest hills (trees along the ridgelines) | centre, below "Get Started" |
-| Business Consulting | Sand dunes with shaded slip faces (`.dawn-shade`, `--dawn-shade`) | right |
-| Data & Clear Insight | Misty ranges mirrored in a still lake: reflection (`.dawn-reflection`), sun glints (`.dawn-glint`) and ripples (`.dawn-ripple`) | left |
-| Technology & Delivery | Rolling waves with fine contour lines (`.dawn-contour`, `--dawn-contour`) | right |
-| Our Focus Area | Sunburst (short rays, `.dawn-ray`) beside snow-capped mountains | left |
-| Global Talent | Wide, low hazy ranges, with two small flocks of birds (`svg.dawn-birds`, `--dawn-bird`) | low on the left |
+- **Photos**, all free to use under the [Pexels licence](https://www.pexels.com/license/) (no attribution required):
+  - About Us: trees against a dawn sky, [pexels.com/photo/977393](https://www.pexels.com/photo/977393/) (original 5472×3078)
+  - Alliances: an alpine meadow with pines and a misty peak, [pexels.com/photo/34213321](https://www.pexels.com/photo/34213321/) (original 6690×4460)
+  - Careers: a summer meadow between woods under a blue sky, [pexels.com/photo/30807063](https://www.pexels.com/photo/30807063/) (original 5435×3057)
+  - Let's Connect: layered mountain ridges above a forest, [pexels.com/photo/574314](https://www.pexels.com/photo/574314/) (original 5184×2947)
+  - Business Consulting: layered blue ridges in haze with pines in front, [pexels.com/photo/13702221](https://www.pexels.com/photo/13702221/) (original 5448×3648)
+  - Data & Clear Insight: a soft-focus wheat field at sunset, [pexels.com/photo/11817009](https://www.pexels.com/photo/11817009/) (original 5472×3648)
+  - Global Talent: a misty valley with hills at sunrise, [pexels.com/photo/20551859](https://www.pexels.com/photo/20551859/) (original 5472×3648)
+  - Technology & Delivery: a mountain valley with light rays through low cloud, pines in front, [pexels.com/photo/26760527](https://www.pexels.com/photo/26760527/) (original 8192×5464)
+  - Our Focus Area: frost-covered trees above a snowy field, [pexels.com/photo/267045](https://www.pexels.com/photo/267045/) (original 4272×2848)
+- **Files:** `assets/images/heroes/<page>-hero-{960,1600,2560}.{webp,jpg}`, one set per page (`about`, `alliances`, `business-consulting`, `careers`, `contact`, `data-insight`, `focus-area`, `global-talent`, `technology-delivery`). Most are saved at JPEG 80 / WebP 76 (about 25–540 KB). Two detailed photos use lower settings to keep them light: Careers (fine grass) at JPEG 70 / WebP 66, and Our Focus Area (frost) at JPEG 70 / WebP 66 with a very light softening (Gaussian blur of 0.5px per 1600px width), which is invisible under the veil. A `<picture>` with `srcset` and `sizes="100vw"` lets the browser pick the right width; WebP first, JPEG as the fallback.
+- **Fit:** `object-fit: cover`, positioned by `--photo-pos` set inline on the scene (default `50% 72%`; About Us keeps the trees and grass in view with the default, Global Talent uses `50% 45%` to keep the hills, Alliances `50% 30%` so the hill line sits below the text, Careers `50% 60%`, Let's Connect `50% 55%`, Business Consulting `50% 70%`, Data & Clear Insight `50% 15%` to keep the sunset and trees in view, Technology & Delivery `50% 45%`, Our Focus Area `50% 50%`).
+- **Readable text:** `.scene--photo::after` lays a veil of the page colour over the photo: it fades in from the header (no hard edge), is strongest behind the centred copy, and thins towards the bottom so the scenery shows through. The veil colours are `--photo-veil-top`, `-mid`, `-bottom` and `-centre` in `themes.css` (light and dark).
+- **To use another photo:** export it at 960, 1600 and 2560px wide in WebP and JPEG, replace the files (or the paths in the page), bump `?v=` and adjust `--photo-pos` if needed.
+
+**Dawn hero scenes** (`.scene--dawn` + `svg.dawn`, `--dawn-*` tokens). **No page uses them any more**: every inner-page hero switched to a photo. The styles are kept in `pages.css` and `themes.css` so a scene can be brought back. The extras were: shaded dune faces (`.dawn-shade`), a mirrored lake (`.dawn-reflection`, `.dawn-glint`, `.dawn-ripple`), wave contour lines (`.dawn-contour`), sun rays (`.dawn-ray`), snow caps (`.dawn-snow`) and flocks of birds (`svg.dawn-birds`). Earlier versions of each page in git history have the SVG markup.
 
 - **Crisp but faded:** vector shapes with sharp edges, and each layer fades from its colour into morning mist at its base. Distant layers are paler and warmer (sunlit), nearer ones cooler.
 - **Statements stay in front:** a soft veil of the page colour (`--dawn-veil`) sits behind the headline, and the suns are placed beside the text, not behind it.
 - **Every screen:** `preserveAspectRatio="xMidYMax slice"` keeps the shapes in proportion and anchored to the bottom; the scene fills the lower 60% of the hero.
-- **Birds (Global Talent):** two thin-stroke flocks drift slowly beside the headline from 1100px. Below that they move into the open sky above the text, and on short phones (under 700px tall) the left flock is hidden so nothing touches the headline. Reduced motion stops the drift.
+- **Birds** (`svg.dawn-birds`, `--dawn-bird`): two thin-stroke flocks drift slowly beside the headline from 1100px. Below that they move into the open sky above the text, and on short phones (under 700px tall) the left flock is hidden so nothing touches the headline. Reduced motion stops the drift.
 - **Sun glow:** set `--sun-x` / `--sun-y` on the scene element (inline style) to line the sky glow up with the SVG sun.
 - **Regenerating:** the shapes came from a small script (midpoint-displacement ridges, generated pines). To change a scene, edit its `<svg class="dawn">` in the page, or swap it for a photo by giving `.scene` a background image.
 
@@ -159,15 +166,15 @@ The page hero (`.page-hero`) fills the screen below the header and centres its t
 
 | Page | Sections (in order) |
 | --- | --- |
-| `about.html` | `PAGE HERO` (alpine sunrise scene + star) · `WHO WE ARE` · `WHAT MAKES US DIFFERENT` (4 values) · `WHAT DRIVES US` · `CTA` (sea scene) |
-| `alliances.html` | `PAGE HERO` (mountain scene + star) · `THREE MODELS` (Model A, B, C) · `CTA` (mountain scene, two buttons) |
-| `contact.html` | `PAGE HERO` (dawn: misty range + star) · `CONTACT`: form card ("What would you like to achieve?") and contact details ("Reach AQYRA": email, phone, headquarters) |
-| `global-talent.html` | `PAGE HERO` (dawn: hazy ranges, birds + star) · `FOUR WAYS WE HELP YOU BUILD` (4 service cards: kicker, title, red tagline, dot list; 2 × 2 from 900px; the Remote & offshore card has a pill badge) · `CTA` ("Talk to Us →", opens Let's Connect with Global Talent preselected) |
-| `technology-delivery.html` | `PAGE HERO` (red page name "TECHNOLOGY & DELIVERY", "Build on what works. / Change what needs to.", wave scene + star) · `BUILT FOR YOUR ENVIRONMENT` (even split: heading left, copy right) · `HOW WE MAKE IT REAL` (5 practice rows: title left, alternating red / dark; red-dot bullets right) · `UNDERSTAND. SHAPE. DELIVER. IMPROVE.` (4 rows: red title, text) · `CTA` (red gradient card, white "Start a Conversation →" button to the form with Technology & Delivery preselected) |
-| `business-consulting.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Start with your business. / Then shape the path forward.", dune scene + star) · `NO PRESET ANSWERS` · `FIVE WAYS` (5 practice rows) · `ADVICE / EXECUTION` (two-line title, 3 rows) · `CTA` (red card, form opens with Business Consulting preselected) |
-| `data-insight.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Your data should help you / decide what to do next.", lake scene + star) · `START WITH THE DECISION` · `FIVE PLACES WE HELP` (5 practice rows) · `FROM QUESTION TO ACTION` (4 rows) · `CTA` (red card, form opens with the Data option preselected) |
-| `focus-area.html` | Same layout as the other Solutions pages: `PAGE HERO` (red page name, "More capability. More control. / A smarter way forward.", sunburst scene + star) · `CLOSE GUIDANCE. DISTRIBUTED DELIVERY.` · `FOUR PRACTICAL WAYS` (4 practice rows, each with a small pill under its title) · `TALK. ASSESS. RECOMMEND. DECIDE.` (4 rows) · `CTA` (red card, "Talk Through the Work →" opens Let's Connect, no area preselected) |
-| `careers.html` | `PAGE HERO` (dawn: pine hills + star + "Get Started" button to the form) · `WHAT YOU CAN EXPECT` (4 cards with a red top edge) · `INTRODUCE YOURSELF` (centred profile form) |
+| `about.html` | `PAGE HERO` (photo: trees against a dawn sky + star) · `WHO WE ARE` · `WHAT MAKES US DIFFERENT` (4 values) · `WHAT DRIVES US` · `CTA` (sea scene) |
+| `alliances.html` | `PAGE HERO` (photo: alpine meadow, pines and a misty peak + star) · `THREE MODELS` (Model A, B, C) · `CTA` (mountain scene, two buttons) |
+| `contact.html` | `PAGE HERO` (photo: mountain ridges above a forest + star) · `CONTACT`: form card ("What would you like to achieve?") and contact details ("Reach AQYRA": email, phone, headquarters) |
+| `global-talent.html` | `PAGE HERO` (photo: misty valley at sunrise + star) · `FOUR WAYS WE HELP YOU BUILD` (4 service cards: kicker, title, red tagline, dot list; 2 × 2 from 900px; the Remote & offshore card has a pill badge) · `CTA` ("Talk to Us →", opens Let's Connect with Global Talent preselected) |
+| `technology-delivery.html` | `PAGE HERO` (red page name "TECHNOLOGY & DELIVERY", "Build on what works. / Change what needs to.", photo: mountain valley in cloud + star) · `BUILT FOR YOUR ENVIRONMENT` (even split: heading left, copy right) · `HOW WE MAKE IT REAL` (5 practice rows: title left, alternating red / dark; red-dot bullets right) · `UNDERSTAND. SHAPE. DELIVER. IMPROVE.` (4 rows: red title, text) · `CTA` (red gradient card, white "Start a Conversation →" button to the form with Technology & Delivery preselected) |
+| `business-consulting.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Start with your business. / Then shape the path forward.", photo: blue ridges in haze + star) · `NO PRESET ANSWERS` · `FIVE WAYS` (5 practice rows) · `ADVICE / EXECUTION` (two-line title, 3 rows) · `CTA` (red card, form opens with Business Consulting preselected) |
+| `data-insight.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Your data should help you / decide what to do next.", photo: wheat field at sunset + star) · `START WITH THE DECISION` · `FIVE PLACES WE HELP` (5 practice rows) · `FROM QUESTION TO ACTION` (4 rows) · `CTA` (red card, form opens with the Data option preselected) |
+| `focus-area.html` | Same layout as the other Solutions pages: `PAGE HERO` (red page name, "More capability. More control. / A smarter way forward.", photo: frosted trees + star) · `CLOSE GUIDANCE. DISTRIBUTED DELIVERY.` · `FOUR PRACTICAL WAYS` (4 practice rows, each with a small pill under its title) · `TALK. ASSESS. RECOMMEND. DECIDE.` (4 rows) · `CTA` (red card, "Talk Through the Work →" opens Let's Connect, no area preselected) |
+| `careers.html` | `PAGE HERO` (photo: summer meadow + star + "Get Started" button to the form) · `WHAT YOU CAN EXPECT` (4 cards with a red top edge) · `INTRODUCE YOURSELF` (centred profile form) |
 
 **Email forms** (Let's Connect and Careers, handled by section 4 of `main.js`):
 

@@ -160,6 +160,34 @@
 .dawn-snow { fill: var(--dawn-snow); }
 .dawn-snow--2 { opacity: 0.75; }
 
+/* Photo backgrounds (About Us, Global Talent) ------------------------------------------
+   A full-bleed photo under a veil in the page colour: it fades in from the
+   header, is strongest behind the centred copy and thins towards the bottom
+   so the scenery shows through.
+   Veil colours: --photo-veil-* tokens (themes.css). */
+
+.scene--photo {
+    background: var(--color-bg);
+}
+
+.scene__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--photo-pos, 50% 72%);   /* per page: set --photo-pos on the scene */
+}
+
+.scene--photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 46% 36% at 50% 52%, var(--photo-veil-centre), transparent 100%),
+        linear-gradient(180deg, var(--color-bg) 0%, var(--photo-veil-top) 14%, var(--photo-veil-mid) 55%, var(--photo-veil-bottom) 100%);
+}
+
 /* ==========================================================================
    Let's Connect: form card + contact details
    ========================================================================== */

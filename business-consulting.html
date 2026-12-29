@@ -29,11 +29,11 @@
     <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/base.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.6">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.6">
+    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/base.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.7">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.7">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -43,10 +43,10 @@
         <div class="container site-header__inner">
             <a class="brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting">
             </a>
 
@@ -118,26 +118,12 @@
     <main id="main">
         <!-- ============ PAGE HERO ============ -->
         <section class="page-hero" aria-labelledby="page-title">
-            <!-- Dawn scene (sand dunes with shaded slip faces, sun right): colours from --dawn-* tokens -->
-            <div class="scene scene--dawn" style="--sun-x: 80%; --sun-y: 80%;" aria-hidden="true">
-                <svg class="dawn" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" focusable="false">
-                    <defs>
-                        <radialGradient id="bc-sun"><stop offset="0" class="dawn-sun-core"/><stop offset="0.18" class="dawn-sun-core"/><stop offset="0.24" class="dawn-sun-glow"/><stop offset="1" class="dawn-sun-glow dawn-stop--clear"/></radialGradient>
-                        <linearGradient id="bc-l1" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l2"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                        <linearGradient id="bc-l2" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l3"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                        <linearGradient id="bc-l3" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l4"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                        <linearGradient id="bc-l4" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" class="dawn-l5"/><stop offset="1" class="dawn-mist"/></linearGradient>
-                    </defs>
-                    <circle cx="1150" cy="372" r="220" fill="url(#bc-sun)"/>
-                    <path fill="url(#bc-l1)" d="M-184 373C-20 373 46 349 145 349C163 357 268 371 368 371C514 371 572 354 659 354C684 361 826 374 963 374C1115 374 1176 342 1267 342C1285 353 1390 373 1490 373C1652 373 1716 346 1813 346C1825 355 1894 372 1960 372L1960 560L-184 560Z"/>
-                    <path class="dawn-shade" d="M145 349C163 357 268 371 368 371C290 375 149 371 145 349ZM659 354C684 361 826 374 963 374C856 378 665 375 659 354ZM1267 342C1285 353 1390 373 1490 373C1412 377 1271 371 1267 342ZM1813 346C1825 355 1894 372 1960 372C1908 376 1816 372 1813 346Z"/>
-                    <path fill="url(#bc-l2)" d="M-278 409C-135 409 -78 389 7 389C28 397 149 412 264 412C411 412 470 379 558 379C568 391 624 413 677 413C828 413 889 390 979 390C992 397 1067 410 1139 410C1284 410 1342 381 1429 381C1440 392 1504 412 1564 412L1564 560L-278 560Z"/>
-                    <path class="dawn-shade" d="M7 389C28 397 149 412 264 412C174 416 12 413 7 389ZM558 379C568 391 624 413 677 413C636 417 561 411 558 379ZM979 390C992 397 1067 410 1139 410C1083 414 982 411 979 390ZM1429 381C1440 392 1504 412 1564 412C1517 416 1432 410 1429 381Z"/>
-                    <path fill="url(#bc-l3)" d="M-106 451C35 451 91 418 176 418C194 430 300 451 401 451C528 451 578 417 654 417C671 428 770 450 866 450C1006 450 1062 422 1146 422C1162 432 1257 451 1348 451C1474 451 1524 414 1599 414C1613 428 1692 452 1768 452L1768 560L-106 560Z"/>
-                    <path class="dawn-shade" d="M176 418C194 430 300 451 401 451C322 455 180 449 176 418ZM654 417C671 428 770 450 866 450C792 454 658 448 654 417ZM1146 422C1162 432 1257 451 1348 451C1278 455 1150 449 1146 422ZM1599 414C1613 428 1692 452 1768 452C1709 456 1602 449 1599 414Z"/>
-                    <path fill="url(#bc-l4)" d="M-126 492C5 492 57 464 135 464C147 475 216 494 281 494C415 494 468 462 549 462C560 473 628 495 693 495C810 495 857 473 927 473C940 480 1014 492 1085 492C1197 492 1242 462 1309 462C1321 474 1391 496 1457 496C1569 496 1613 460 1680 460C1698 472 1801 494 1901 494L1901 560L-126 560Z"/>
-                    <path class="dawn-shade" d="M135 464C147 475 216 494 281 494C230 498 138 493 135 464ZM549 462C560 473 628 495 693 495C642 499 552 492 549 462ZM927 473C940 480 1014 492 1085 492C1030 496 930 494 927 473ZM1309 462C1321 474 1391 496 1457 496C1405 500 1312 494 1309 462ZM1680 460C1698 472 1801 494 1901 494C1823 498 1684 491 1680 460Z"/>
-                </svg>
+            <!-- Photo background (Pexels photo 13702221: layered blue ridges in haze, pines in front), under a theme-aware veil that keeps the text readable -->
+            <div class="scene scene--photo" style="--photo-pos: 50% 70%;" aria-hidden="true">
+                <picture>
+                    <source type="image/webp" srcset="assets/images/heroes/business-consulting-hero-960.webp?v=0.3.7 960w, assets/images/heroes/business-consulting-hero-1600.webp?v=0.3.7 1600w, assets/images/heroes/business-consulting-hero-2560.webp?v=0.3.7 2560w" sizes="100vw">
+                    <img class="scene__photo" src="assets/images/heroes/business-consulting-hero-1600.jpg?v=0.3.7" srcset="assets/images/heroes/business-consulting-hero-960.jpg?v=0.3.7 960w, assets/images/heroes/business-consulting-hero-1600.jpg?v=0.3.7 1600w, assets/images/heroes/business-consulting-hero-2560.jpg?v=0.3.7 2560w" sizes="100vw" width="2560" height="1714" alt="" decoding="async" fetchpriority="high">
+                </picture>
             </div>
             <div class="container page-hero__inner">
                 <p class="page-hero__kicker">Business Consulting</p>
@@ -147,7 +133,7 @@
                 </h1>
                 <p class="page-hero__lead">Tell us what&rsquo;s happening today, what&rsquo;s in the way and what you want to accomplish. We listen before we recommend.</p>
                     <span class="sparkle page-hero__star" aria-hidden="true">
-                        <img class="sparkle__img" src="assets/images/star-sparkle.png?v=0.3.6" width="320" height="320" alt="" decoding="async">
+                        <img class="sparkle__img" src="assets/images/star-sparkle.png?v=0.3.7" width="320" height="320" alt="" decoding="async">
                     </span>
             </div>
         </section>
@@ -272,10 +258,10 @@
 
             <a class="site-footer__brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.6"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.7"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
             </a>
 
@@ -332,6 +318,6 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=0.3.6" defer></script>
+    <script src="assets/js/main.js?v=0.3.7" defer></script>
 </body>
 </html>
