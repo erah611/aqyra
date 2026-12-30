@@ -237,20 +237,10 @@
 }
 
 .mega-menu__link {
-    display: grid;
-    grid-template-columns: 1.375rem 1fr;   /* numbers line up */
-    align-items: baseline;
-    column-gap: var(--space-3);
+    display: block;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-sm);
     transition: background-color var(--duration) var(--ease);
-}
-
-.mega-menu__num {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: var(--color-accent);
 }
 
 .mega-menu__title {
@@ -260,7 +250,7 @@
     transition: color var(--duration) var(--ease);
 }
 
-/* The mobile list shows number + title only */
+/* The mobile list shows the titles only */
 .mega-menu__text,
 .mega-menu__cta {
     display: none;
@@ -353,33 +343,29 @@
     color: var(--color-accent);
 }
 
-/* Connect with us */
+/* LinkedIn: one small badge (icon + name), centred */
 .footer-social {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-3);
-}
-
-.footer-social__title {
-    font-size: 0.6875rem;
-}
-
-.footer-social__list {
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-2) var(--space-4);
 }
 
 .footer-social__link {
     display: inline-flex;
     align-items: center;
-    gap: 0.4375rem;
-    padding-block: var(--space-1);
+    gap: 0.5rem;
+    padding: 0.4375rem 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
     font-size: var(--fs-sm);
-    font-weight: 500;
+    font-weight: 600;
+    line-height: 1.2;
     color: var(--color-text);
+    transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.footer-social__link:hover {
+    border-color: var(--color-accent);
 }
 
 .footer-social__icon {

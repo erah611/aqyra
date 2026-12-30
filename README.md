@@ -119,7 +119,7 @@ The project holds only the images the site uses. Source files (the original artw
 | `SITE HEADER (shared)` | Logo, navigation, theme toggle, mobile menu button |
 | `SECTION 1: HERO` | Headline, statement, "Let's Connect" button, the three cards |
 | `SECTION 2: HOW AQYRA WORKS` | Section heading, statement, the three steps |
-| `SITE FOOTER (shared)` | Divider, logo, footer links, "Connect with us" social links, copyright + legal links, script tag |
+| `SITE FOOTER (shared)` | Divider, logo, footer links, a LinkedIn badge (`.footer-social`), copyright + legal links, script tag |
 
 ### Inner pages: `about.html` and `alliances.html`
 
@@ -143,7 +143,7 @@ The project holds only the images the site uses. Source files (the original artw
   - Business Consulting: smooth sand dunes in warm light
   - Data & Clear Insight: a calm lake with a misty shoreline
   - Technology & Delivery: a misty farmland view at sunrise
-  - Our Focus Area: a peak above a sea of clouds
+  - Our Focus Areas: a peak above a sea of clouds
 - **Files:** `assets/images/heroes/<page>-hero-{960,1600,2560}.{webp,jpg}`, made from those originals, one set per page (`about`, `alliances`, `business-consulting`, `careers`, `contact`, `data-insight`, `focus-area`, `global-talent`, `technology-delivery`), at JPEG 80 / WebP 78 (the 2560px files are about 15–290 KB). A `<picture>` lets the browser pick the width, WebP first with JPEG as the fallback.
 - **`sizes`:** `(max-width: 639px) 1900px, (max-width: 1599px) 1600px, 100vw`, not `100vw`. Because the photo covers the banner, it's drawn wider than the screen whenever the banner is relatively tall: up to about 1900px wide on phones (banner up to ~675px tall with the navbar) and about 1600px from 640px up (~560px tall × the 2.84 shape). This keeps it sharp on phones and tablets, which load the 2560px file.
 - **Fit:** `object-fit: cover`, anchored to the bottom (`object-position: var(--photo-pos, 50% 100%)`). The banner is never wider than the photo's shape, so the full height always shows; on narrower screens only the sides are trimmed. To shift a photo, set `style="--photo-pos: X% Y%"` on its `.scene--photo`.
@@ -166,12 +166,12 @@ The page hero (`.page-hero`) is a **compact banner, not a full screen** (only th
 | Page | Sections (in order) |
 | --- | --- |
 | `about.html` | `PAGE HERO` (photo: trees against a dawn sky + star) · `WHO WE ARE` · `WHAT MAKES US DIFFERENT` (4 values) · `WHAT DRIVES US` · `CTA` (sea scene) |
-| `alliances.html` | `PAGE HERO` (photo: alpine meadow, pines and a misty peak + star) · `THREE MODELS` (Model A, B, C) · `CTA` (mountain scene, two buttons) |
+| `alliances.html` | `PAGE HERO` (photo: alpine meadow, pines and a misty peak + star) · `THREE MODELS` (Model A, B, C) · `CTA` (mountain scene; heading "Tell us about your firm and the opportunities you want to pursue." with no sub-line; "Let's Talk →" and "Request Our Partner Agreement" buttons) |
 | `contact.html` | `PAGE HERO` (photo: mountain ridges above a forest + star) · `CONTACT`: form card ("What would you like to achieve?") and contact details ("Reach AQYRA": email, phone, headquarters) |
-| `global-talent.html` | `PAGE HERO` (photo: misty valley at sunrise + star) · `FOUR WAYS WE HELP YOU BUILD` (4 service cards: kicker, title, red tagline, dot list; 2 × 2 from 900px; the Remote & offshore card has a pill badge) · `CTA` ("Talk to Us →", opens Let's Connect with Global Talent preselected) |
-| `technology-delivery.html` | `PAGE HERO` (red page name "TECHNOLOGY & DELIVERY", "Build on what works. / Change what needs to.", photo: mountain valley in cloud + star) · `HOW WE MAKE IT REAL` (5 practice rows: title left, alternating red / dark; red-dot bullets right) · `UNDERSTAND. SHAPE. DELIVER. IMPROVE.` (4 rows: red title, text) · `CTA` (red gradient card, white "Start a Conversation →" button to the form with Technology & Delivery preselected) |
-| `business-consulting.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Start with your business. / Then shape the path forward.", photo: blue ridges in haze + star) · `FIVE WAYS` (5 practice rows) · `ADVICE / EXECUTION` (two-line title, 3 rows) · `CTA` (red card, form opens with Business Consulting preselected) |
-| `data-insight.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Your data should help you / decide what to do next.", photo: wheat field at sunset + star) · `FIVE PLACES WE HELP` (5 practice rows) · `FROM QUESTION TO ACTION` (4 rows) · `CTA` (red card, form opens with the Data option preselected) |
+| `global-talent.html` | `PAGE HERO` (photo: misty valley at sunrise + star) · `FOUR WAYS WE HELP YOU BUILD` (4 service cards: kicker, title, red tagline, dot list; 2 × 2 from 900px; the Remote & offshore card has a pill badge) · `CTA` ("Let's Talk →", opens Let's Connect with Global Talent preselected) |
+| `technology-delivery.html` | `PAGE HERO` (red page name "TECHNOLOGY & DELIVERY", "Build on what works. / Change what needs to.", photo: mountain valley in cloud + star) · `FIVE WAYS WE MAKE TECHNOLOGY WORK BETTER` (5 practice rows: title left, alternating red / dark; red-dot bullets right) · `UNDERSTAND. PLAN. DELIVER. IMPROVE.` (4 rows: red title, text) · `CTA` (red gradient card, white "Start a Conversation →" button to the form with Technology & Delivery preselected) |
+| `business-consulting.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Start with your business. / Then shape the path forward.", photo: blue ridges in haze + star) · `FIVE WAYS` (5 practice rows) · `YOU DECIDE HOW INVOLVED WE GET` (one-line title, 3 rows: Consulting only, Consulting & delivery, Ongoing support) · `CTA` (red card, form opens with Business Consulting preselected) |
+| `data-insight.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Your data should help you / decide what to do next.", photo: wheat field at sunset + star) · `FIVE WAYS WE HELP YOU MAKE SENSE OF YOUR DATA` (5 practice rows) · `FROM QUESTION TO ACTION` (4 rows) · `CTA` (red card, form opens with the Data option preselected) |
 | `focus-area.html` | Same layout as the other Solutions pages: `PAGE HERO` (red page name, "More capability. More control. / A smarter way forward.", photo: frosted trees + star) · `FOUR PRACTICAL WAYS` (4 practice rows, each with a small pill under its title) · `TALK. ASSESS. RECOMMEND. DECIDE.` (4 rows) · `CTA` (red card, "Talk Through the Work →" opens Let's Connect, no area preselected) |
 | `careers.html` | `PAGE HERO` (photo: summer meadow + star + "Get Started" button to the form) · `WHAT YOU CAN EXPECT` (4 cards with a red top edge) · `INTRODUCE YOURSELF` (centred profile form) |
 
@@ -183,7 +183,7 @@ The page hero (`.page-hero`) is a **compact banner, not a full screen** (only th
 **Let's Connect form** (`contact.html`):
 
 - **Fields:** first name, last name, work email, phone (country code + number), "How can we help?" (area), subject, message. Required: names, email, area, message.
-- **"How can we help?" options** match the page names exactly: Business Consulting, Data & Clear Insight, Technology & Delivery, Our Focus Area, Global Talent, Alliances, Careers, and "Something else".
+- **"How can we help?" options** match the page names exactly: Business Consulting, Data & Clear Insight, Technology & Delivery, Our Focus Areas, Global Talent, Alliances, Request Partner Agreement, Careers, and "Something else".
 - **Country code picker** (`main.js` section 4b, `.phone-field` / `.country-picker` in `pages.css`), on both the Let's Connect and the Careers phone fields:
   - a button beside the number shows the chosen code (e.g. `US +1`); it opens a panel with a search box and the list of 243 countries and territories, each with its dialling code
   - search by country name (any word, e.g. "kingdom"), ISO code ("de") or dialling code ("+49" or "49"); the best matches come first (ISO code, then names starting with the text)
@@ -193,7 +193,7 @@ The page hero (`.page-hero`) is a **compact banner, not a full screen** (only th
   - the countries live in the `<select id="phone-country">` (each `<option value="ISO" data-dial="+code">`); without JavaScript that native dropdown is shown instead. The same list is copied into `contact.html` and `careers.html`: to add or fix a country, edit its `<option>` in both.
 - **Validation:** submitting shows a red message under each missing or invalid field (`.field__error`), marks it `aria-invalid`, and moves focus to the first problem. Messages clear as the visitor fixes each field.
 - **Sending:** the site is static, so a valid form opens the visitor's **email app** with a message to `hello@aqyra.com` already filled in (subject `[Area] Subject`, plus name, email, phone and message), and a confirmation note appears. Without JavaScript, the form's `mailto:` action does the same, unformatted. To send straight from the page instead, point the form's `action` at a form service or a server script and remove the handler in `main.js`.
-- **Preselected area:** `contact.html?area=alliances` (used by "Request Our Partner Agreement") preselects "Alliances" and fills the subject. `contact.html?area=talent` (used by "Talk to Us" on Global Talent) preselects "Global Talent". The Solutions pages' buttons use `?area=business`, `?area=data`, `?area=technology` and `?area=focus` (Our Focus Area's "Talk Through the Work").
+- **Preselected area:** `contact.html?area=alliances` (used by "Request Our Partner Agreement") preselects "Request Partner Agreement" and fills the subject. `contact.html?area=talent` (used by "Let's Talk" on Global Talent) preselects "Global Talent". The Solutions pages' buttons use `?area=business`, `?area=data`, `?area=technology` and `?area=focus` (Our Focus Areas' "Talk Through the Work").
 - **Area options** live in the `<select id="area">` in `contact.html`. If you change an option's text, update the `AREA_PRESETS` mapping in `main.js` too.
 - Every "Let's Connect" and "Start a conversation" link on the site points to `contact.html`.
 
@@ -201,8 +201,8 @@ The current page's link carries `aria-current="page"`, which shows it in red, in
 
 **Solutions menu** (in the shared header of every page):
 
-- **Desktop (from 1100px):** hovering "Solutions" (or clicking it, or pressing Enter on it) opens a four-column panel under the header with a red top edge: number, title, short text and "Explore →" for Business Consulting, Data & Clear Insight, Technology & Delivery and Our Focus Area. The caret flips and "Solutions" turns red with an underline while it's open. It closes shortly after the pointer leaves, on Escape, on a click outside or when focus moves away. On touch screens a tap toggles it.
-- **Mobile menu:** "Solutions" expands a numbered sub-list (number + title).
+- **Desktop (from 1100px):** hovering "Solutions" (or clicking it, or pressing Enter on it) opens a four-column panel under the header with a red top edge: title, short text and "Explore →" for Business Consulting, Data & Clear Insight, Technology & Delivery and Our Focus Areas (no numbers). The caret flips and "Solutions" turns red with an underline while it's open. It closes shortly after the pointer leaves, on Escape, on a click outside or when focus moves away. On touch screens a tap toggles it.
+- **Mobile menu:** "Solutions" expands a sub-list of the four titles.
 - **Without JavaScript:** the panel opens on hover / focus on desktop, and the sub-list is always shown in the mobile menu.
 - **Markup:** `<li class="site-nav__item site-nav__item--menu" data-submenu>` with the `data-submenu-toggle` button and `div.mega-menu`. Styles: `layout.css` (mobile) and the 1100px block of `responsive.css` (panel). On a Solutions page, the button gets `site-nav__toggle--current` and that page's menu link `aria-current="page"`.
 - **Footer:** the "Solutions" footer link points to `business-consulting.html` (the first solution).
@@ -220,7 +220,7 @@ All content lives directly in `index.html`:
 | Hero headline, statement, button ("Start a conversation →") | `SECTION 1: HERO` (there is no eyebrow above the `<h1>`) |
 | Hero cards (icon, heading, description) | `<li class="hero-card">` items in `SECTION 1: HERO`: heading in `hero-card__title-text` (shown in red capitals), description in `hero-card__text` as two `<span class="hero-card__line">` lines (see [Hero cards](#hero-cards)). The cards are not links. |
 | "How AQYRA Works" statement and steps | `SECTION 2: HOW AQYRA WORKS` (`<li class="step">` items) |
-| "First step" card ("You don't need every answer to take the first step.", "Let's Talk" button to `contact.html`, complimentary-conversation note) | `SECTION 3: FIRST STEP`, styled by `.first-step` in `home.css`: a soft raised card (`--first-step-top` gradient into `--color-surface`, faint red glow rising from the bottom, `--shadow-card`), kept compact at about 360px tall on desktop (vertical padding `clamp(1.25rem, 7.4vw - 2.35rem, 3.2rem)`). The heading is not balanced, so it breaks as in the design ("…to take the / first step."): `max-width: 16.8em` scales with the font, and `text-wrap: pretty` avoids a lone last word on phones. |
+| "First step" card ("You don't need every answer to take the first step.", "Let's Talk" button to `contact.html`) | `SECTION 3: FIRST STEP`, styled by `.first-step` in `home.css`: a soft raised card (`--first-step-top` gradient into `--color-surface`, faint red glow rising from the bottom, `--shadow-card`), kept compact at about 360px tall on desktop (vertical padding `clamp(1.25rem, 7.4vw - 2.35rem, 3.2rem)`). The heading is not balanced, so it breaks as in the design ("…to take the / first step."): `max-width: 16.8em` scales with the font, and `text-wrap: pretty` avoids a lone last word on phones. |
 | Footer links | `<ul class="footer-nav__list">` in `SITE FOOTER`. These are the same links as the header navigation; keep the two in sync. |
 | About Us / Alliances text | Directly in `about.html` / `alliances.html`, under the section comment markers. Red phrases in headings are wrapped in `<span class="heading-accent">`. |
 | Alliances models | `<article class="model">` items in `THREE MODELS`: kicker, title, tagline, intro and `bullet-list` |
@@ -549,7 +549,7 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 
 - [ ] The hero cards point to `#`. Update the `href`s in every page once the targets exist.
 - [ ] The scenic backgrounds are inline SVG/CSS illustrations, not photos: the dawn scenes in the four inner-page heroes, the About Us CTA (sea) and the Alliances CTA (mountain ridges). To use photos, replace the `scene` element with an image and keep text contrast in both themes.
-- [ ] Social media links (LinkedIn, Instagram, Facebook, X) point to `#`. Add the real profile URLs.
+- [ ] The footer LinkedIn badge points to `#`. Add the AQYRA LinkedIn page URL (every page's footer).
 - [ ] No favicon yet.
 - [ ] Go live at the domain root: see [Going live on aqyra.com](#going-live-on-aqyracom).
 - [x] About Us, Alliances, Global Talent, Let's Connect and Careers pages.

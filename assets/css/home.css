@@ -289,12 +289,6 @@
     font-size: 0.9375rem;
 }
 
-.first-step__note {
-    margin-top: var(--space-4);
-    font-size: var(--fs-sm);
-    color: var(--color-text-muted);
-}
-
 .section-header {
     max-width: 56rem;
     margin-inline: auto;

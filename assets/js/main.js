@@ -383,16 +383,16 @@
 
         // ?area=… preselects the area (and sometimes a subject):
         //   alliances  from "Request Our Partner Agreement" (Alliances)
-        //   talent     from "Talk to Us" (Global Talent)
+        //   talent     from "Let's Talk" (Global Talent)
         //   business / data / technology / focus   from the Solutions pages' CTA buttons
         // The area names match the page names (and the <option> values).
         var AREA_PRESETS = {
-            alliances: { area: 'Alliances', subject: 'Partner agreement request' },
+            alliances: { area: 'Request Partner Agreement', subject: 'Partner agreement request' },
             talent: { area: 'Global Talent' },
             business: { area: 'Business Consulting' },
             data: { area: 'Data & Clear Insight' },
             technology: { area: 'Technology & Delivery' },
-            focus: { area: 'Our Focus Area' }
+            focus: { area: 'Our Focus Areas' }
         };
         if (form.hasAttribute('data-area-param')) {
             var params = new URLSearchParams(window.location.search);

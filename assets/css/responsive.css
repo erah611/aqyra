@@ -86,10 +86,6 @@
         padding-block: var(--space-10) var(--space-9);
     }
 
-    .footer-social__list {
-        column-gap: var(--space-5);
-    }
-
     /* Inner pages */
     .values {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -478,13 +474,7 @@
         background-color: transparent;
     }
 
-    .mega-menu__num {
-        font-size: 0.8125rem;
-        letter-spacing: 0.14em;
-    }
-
     .mega-menu__title {
-        margin-top: var(--space-4);
         font-family: var(--font-serif);
         font-size: clamp(1.25rem, 0.8rem + 0.75vw, 1.625rem);
         font-weight: 600;
@@ -498,6 +488,7 @@
         font-size: clamp(0.9375rem, 0.8rem + 0.2vw, 1.0625rem);
         line-height: 1.65;
         color: var(--color-text-body);
+        text-wrap: pretty;   /* no single word alone on the last line */
     }
 
     .mega-menu__cta {
