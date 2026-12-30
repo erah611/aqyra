@@ -91,7 +91,7 @@
     --header-bar-border: rgba(255, 255, 255, 0.6);
 
     /* Photo hero veils (About Us, pages.css) */
-    --photo-veil-top: rgba(243, 244, 246, 0.72);
+    --photo-veil-top: rgba(243, 244, 246, 0.5);
     --photo-veil-mid: rgba(243, 244, 246, 0.5);
     --photo-veil-bottom: rgba(243, 244, 246, 0.12);
     --photo-veil-centre: rgba(243, 244, 246, 0.72);
@@ -169,7 +169,7 @@
     --header-scrolled-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.75);
     --header-bar-border: rgba(255, 255, 255, 0.08);
 
-    --photo-veil-top: rgba(13, 14, 17, 0.78);
+    --photo-veil-top: rgba(13, 14, 17, 0.6);
     --photo-veil-mid: rgba(13, 14, 17, 0.6);
     --photo-veil-bottom: rgba(13, 14, 17, 0.3);
     --photo-veil-centre: rgba(13, 14, 17, 0.62);

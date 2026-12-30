@@ -107,12 +107,9 @@ aqyra/
 │       ├── logos/             # Web-optimized logos actually used by the site
 │       ├── heroes/            # Hero photos (one set per page, *-hero-960/1600/2560, .webp + .jpg)
 │       └── star-sparkle.png   # Decorative star used in the hero of every page (320×320, transparent)
-│
-└── images/                    # Source material, NOT needed on the server
-    ├── home-page-design.png   # Homepage design reference
-    ├── Crimson Glossy Star Sparkle.png  # Original star artwork (1536×1024)
-    └── logos/                 # Original full-resolution logo files
 ```
+
+The project holds only the images the site uses. Source files (the original artwork, the full-size logos, the design reference and the hero originals) were removed to keep the project lean; the tracked ones are still in git history (the `images/` folder, removed in v0.3.17) if they are ever needed.
 
 `index.html` is organised with comment markers, so each part is easy to find:
 
@@ -137,20 +134,21 @@ aqyra/
 
 **Photo heroes (every inner page)** (`.scene--photo` + `img.scene__photo` in `pages.css`):
 
-- **Photos**, all free to use under the [Pexels licence](https://www.pexels.com/license/) (no attribution required):
-  - About Us: trees against a dawn sky, [pexels.com/photo/977393](https://www.pexels.com/photo/977393/) (original 5472×3078)
-  - Alliances: an alpine meadow with pines and a misty peak, [pexels.com/photo/34213321](https://www.pexels.com/photo/34213321/) (original 6690×4460)
-  - Careers: a summer meadow between woods under a blue sky, [pexels.com/photo/30807063](https://www.pexels.com/photo/30807063/) (original 5435×3057)
-  - Let's Connect: layered mountain ridges above a forest, [pexels.com/photo/574314](https://www.pexels.com/photo/574314/) (original 5184×2947)
-  - Business Consulting: layered blue ridges in haze with pines in front, [pexels.com/photo/13702221](https://www.pexels.com/photo/13702221/) (original 5448×3648)
-  - Data & Clear Insight: a soft-focus wheat field at sunset, [pexels.com/photo/11817009](https://www.pexels.com/photo/11817009/) (original 5472×3648)
-  - Global Talent: a misty valley with hills at sunrise, [pexels.com/photo/20551859](https://www.pexels.com/photo/20551859/) (original 5472×3648)
-  - Technology & Delivery: a mountain valley with light rays through low cloud, pines in front, [pexels.com/photo/26760527](https://www.pexels.com/photo/26760527/) (original 8192×5464)
-  - Our Focus Area: frost-covered trees above a snowy field, [pexels.com/photo/267045](https://www.pexels.com/photo/267045/) (original 4272×2848)
-- **Files:** `assets/images/heroes/<page>-hero-{960,1600,2560}.{webp,jpg}`, one set per page (`about`, `alliances`, `business-consulting`, `careers`, `contact`, `data-insight`, `focus-area`, `global-talent`, `technology-delivery`). Most are saved at JPEG 80 / WebP 76 (about 25–540 KB). Two detailed photos use lower settings to keep them light: Careers (fine grass) at JPEG 70 / WebP 66, and Our Focus Area (frost) at JPEG 70 / WebP 66 with a very light softening (Gaussian blur of 0.5px per 1600px width), which is invisible under the veil. A `<picture>` with `srcset` and `sizes="100vw"` lets the browser pick the right width; WebP first, JPEG as the fallback.
-- **Fit:** `object-fit: cover`, positioned by `--photo-pos` set inline on the scene (default `50% 72%`; About Us keeps the trees and grass in view with the default, Global Talent uses `50% 45%` to keep the hills, Alliances `50% 30%` so the hill line sits below the text, Careers `50% 60%`, Let's Connect `50% 55%`, Business Consulting `50% 70%`, Data & Clear Insight `50% 15%` to keep the sunset and trees in view, Technology & Delivery `50% 45%`, Our Focus Area `50% 50%`).
-- **Readable text:** `.scene--photo::after` lays a veil of the page colour over the photo: it fades in from the header (no hard edge), is strongest behind the centred copy, and thins towards the bottom so the scenery shows through. The veil colours are `--photo-veil-top`, `-mid`, `-bottom` and `-centre` in `themes.css` (light and dark).
-- **To use another photo:** export it at 960, 1600 and 2560px wide in WebP and JPEG, replace the files (or the paths in the page), bump `?v=` and adjust `--photo-pos` if needed.
+- **Photos:** supplied for the site as 2560×900 banners, made to fit the banner shape. The full-size originals are not kept in the project; only the web versions below are:
+  - About Us: misty mountain ridges under a pastel sky
+  - Alliances: a bridge through golden morning fog
+  - Global Talent: birds against soft clouds
+  - Careers: a country road through grassy hills at sunset
+  - Let's Connect: a wooden pier on a still, misty lake
+  - Business Consulting: smooth sand dunes in warm light
+  - Data & Clear Insight: a calm lake with a misty shoreline
+  - Technology & Delivery: a misty farmland view at sunrise
+  - Our Focus Area: a peak above a sea of clouds
+- **Files:** `assets/images/heroes/<page>-hero-{960,1600,2560}.{webp,jpg}`, made from those originals, one set per page (`about`, `alliances`, `business-consulting`, `careers`, `contact`, `data-insight`, `focus-area`, `global-talent`, `technology-delivery`), at JPEG 80 / WebP 78 (the 2560px files are about 15–290 KB). A `<picture>` lets the browser pick the width, WebP first with JPEG as the fallback.
+- **`sizes`:** `(max-width: 639px) 1900px, (max-width: 1599px) 1600px, 100vw`, not `100vw`. Because the photo covers the banner, it's drawn wider than the screen whenever the banner is relatively tall: up to about 1900px wide on phones (banner up to ~675px tall with the navbar) and about 1600px from 640px up (~560px tall × the 2.84 shape). This keeps it sharp on phones and tablets, which load the 2560px file.
+- **Fit:** `object-fit: cover`, anchored to the bottom (`object-position: var(--photo-pos, 50% 100%)`). The banner is never wider than the photo's shape, so the full height always shows; on narrower screens only the sides are trimmed. To shift a photo, set `style="--photo-pos: X% Y%"` on its `.scene--photo`.
+- **Readable text:** `.scene--photo::after` lays a light veil of the page colour over the photo: even from the top (no dark band under the header, so the sky shows), a little stronger behind the centred copy, and thinning towards the bottom so the scenery shows through. The veil colours are `--photo-veil-top`, `-mid`, `-bottom` and `-centre` in `themes.css` (light and dark).
+- **To use another photo:** make it 2560×900 (subject near the centre), export it at 960, 1600 and 2560px wide in WebP and JPEG, replace that page's files, set the `<img>` `width`/`height` if the shape differs, and bump `?v=`.
 
 **Dawn hero scenes** (`.scene--dawn` + `svg.dawn`, `--dawn-*` tokens). **No page uses them any more**: every inner-page hero switched to a photo. The styles are kept in `pages.css` and `themes.css` so a scene can be brought back. The extras were: shaded dune faces (`.dawn-shade`), a mirrored lake (`.dawn-reflection`, `.dawn-glint`, `.dawn-ripple`), wave contour lines (`.dawn-contour`), sun rays (`.dawn-ray`), snow caps (`.dawn-snow`) and flocks of birds (`svg.dawn-birds`). Earlier versions of each page in git history have the SVG markup.
 
@@ -163,7 +161,7 @@ aqyra/
 
 Both use the same header and the same footer as the homepage, but load `pages.css` instead of `home.css`. **Every page has an identical header and footer**: copy any change to every `.html` file.
 
-The page hero (`.page-hero`) is a **compact banner, not a full screen** (only the homepage hero fills the screen). From 640px every inner page uses the same height: `min-height: 28.2rem` (about 450px: the reference design's 375px plus 20%) with 2.5rem padding top and bottom, and the text centred vertically and horizontally. It's a `min-height`, so longer copy (or the star stacked below the text on tablets) makes it grow instead of overflowing. On phones (below 640px) there's no fixed height: the hero wraps its content with `clamp(4.25rem, 10vh, 5.5rem)` padding (roughly 20% taller than the copy alone needs), and `.page-hero__inner` adds `--container-pad` side padding, matching the homepage hero's margins. To change the height, edit `min-height` in the `@media (min-width: 640px)` rule after `.page-hero` in `pages.css`. For background photos, about 900px tall (twice the display height, for sharp high-resolution screens) and at least 2560px wide works well; keep the subject near the centre, since phones crop the sides.
+The page hero (`.page-hero`) is a **compact banner, not a full screen** (only the homepage hero fills the screen). The hero **runs under the transparent navbar**: `margin-top: calc(-1 * var(--header-h))` pulls it up behind the sticky header, and the same amount is added to its top padding so the copy stays centred in the area below the navbar (the homepage is not affected). From 640px every inner page uses the same height rule: `min-height: max(28.2rem + var(--header-h), 100vw * 900 / 2560)`, i.e. about 450px below the navbar (the reference design's 375px plus 20%), and never less than the photos' 2560×900 shape, so the whole photo shows from top to bottom at every width (about 560px in all at 1440, 675px at 1920, 900px at 2560) with 2.5rem padding top and bottom, and the text centred vertically and horizontally. It's a `min-height`, so longer copy (or the star stacked below the text on tablets) makes it grow instead of overflowing. On phones (below 640px) there's no fixed height: the hero wraps its content with `clamp(4.25rem, 10vh, 5.5rem)` padding (roughly 20% taller than the copy alone needs), and `.page-hero__inner` adds `--container-pad` side padding, matching the homepage hero's margins. To change the height, edit `min-height` in the `@media (min-width: 640px)` rule after `.page-hero` in `pages.css`. For background photos, about 900px tall (twice the display height, for sharp high-resolution screens) and at least 2560px wide works well; keep the subject near the centre, since phones crop the sides.
 
 | Page | Sections (in order) |
 | --- | --- |
@@ -406,7 +404,7 @@ The star's look and hover animation live in the shared `.sparkle` component in `
 - **Narrow two-column layouts:** between about 900px and 1000px wide, the star is hidden because it can't fit beside the button. This uses `@container (max-width: 23rem)` on `.hero__actions` in `responsive.css`.
 - **Hover:** the wrapper zooms to 118% with a soft spring and its glow strengthens. The image wobbles once (`@keyframes star-wobble`, 0.9s) and eases back when the mouse leaves.
 - **Accessibility:** it's purely decorative (`aria-hidden="true"`, empty `alt`). The animation is effectively disabled for visitors who prefer reduced motion.
-- **Updating the artwork:** the source is `images/Crimson Glossy Star Sparkle.png`. The web copy is a 960×960 crop around the star, scaled to 320×320 with transparency kept. Bump the `?v=` version after replacing it.
+- **Updating the artwork:** the original artwork (`images/Crimson Glossy Star Sparkle.png`, 1536×1024) is no longer in the project but can be restored from git history. The web copy is a 960×960 crop around the star, scaled to 320×320 with transparency kept. Bump the `?v=` version after replacing it.
 
 ## JavaScript
 
@@ -427,24 +425,7 @@ Without JavaScript, the theme toggle is hidden and the nav links are shown inlin
 
 ## Assets: logos and fonts
 
-**Logos:** the originals in `images/logos/` are 4800×882 px (~600 KB). The site uses 960×176 px copies in `assets/images/logos/` (~45 KB each), with the same aspect ratio and transparency. If the originals change, regenerate the copies on Windows with PowerShell (then bump the `?v=` version):
-
-```powershell
-Add-Type -AssemblyName System.Drawing
-foreach ($n in 'aqyra-logo-light-theme','aqyra-logo-dark-theme') {
-  $src = [System.Drawing.Bitmap]::new("images\logos\$n.png")
-  $w = 960; $h = [int][math]::Round($src.Height * $w / $src.Width)
-  $dst = [System.Drawing.Bitmap]::new($w, $h, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
-  $g = [System.Drawing.Graphics]::FromImage($dst)
-  $g.InterpolationMode = 'HighQualityBicubic'; $g.SmoothingMode = 'HighQuality'
-  $g.PixelOffsetMode = 'HighQuality'; $g.CompositingQuality = 'HighQuality'
-  $g.DrawImage($src, 0, 0, $w, $h)
-  $dst.Save("assets\images\logos\$n.png", [System.Drawing.Imaging.ImageFormat]::Png)
-  $g.Dispose(); $dst.Dispose(); $src.Dispose()
-}
-```
-
-The `-solid` logo files include a background colour and are not used on the site.
+**Logos:** the site uses 960×176 px logos in `assets/images/logos/` (~45 KB each, transparent): `aqyra-logo-light-theme.png` and `aqyra-logo-dark-theme.png`. They were scaled down from 4800×882 px originals, which are no longer in the project; restore them from git history (`images/logos/`, removed in v0.3.17) if a larger size is ever needed. To swap in a new logo, export it at 960px wide with a transparent background, keep the file names and bump `?v=`.
 
 **Fonts:** both fonts are self-hosted variable fonts (Latin subset) under the SIL Open Font License:
 
@@ -496,7 +477,7 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 
 - **Copied:** `index.html`, `.htaccess`, `assets/`
 - **Target folder:** `$HOME/aqyra.com/testing/`
-- **Never copied:** `images/`, docs, `.git`
+- **Never copied:** docs, `.git` and anything else not listed
 - **Cleaned up:** each deploy also deletes `index.php` and `includes/` left in `aqyra.com/testing/` by the old PHP version. This step is hard-coded to the testing folder only.
 
 **First-time setup**
