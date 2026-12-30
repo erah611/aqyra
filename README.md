@@ -136,7 +136,7 @@ The project holds only the images the site uses. Source files (the original artw
 
 - **Photos:** supplied for the site as 2560×900 banners, made to fit the banner shape. The full-size originals are not kept in the project; only the web versions below are:
   - About Us: misty mountain ridges under a pastel sky
-  - Alliances: a bridge through golden morning fog
+  - Alliances: a bridge over a misty lake under a clear blue morning sky (from `Alliances GPT.jpg`)
   - Global Talent: birds against soft clouds
   - Careers: a country road through grassy hills at sunset
   - Let's Connect: a wooden pier on a still, misty lake
@@ -166,7 +166,7 @@ The page hero (`.page-hero`) is a **compact banner, not a full screen** (only th
 | Page | Sections (in order) |
 | --- | --- |
 | `about.html` | `PAGE HERO` (photo: trees against a dawn sky + star) · `WHO WE ARE` · `WHAT MAKES US DIFFERENT` (4 values) · `WHAT DRIVES US` · `CTA` (sea scene) |
-| `alliances.html` | `PAGE HERO` (photo: alpine meadow, pines and a misty peak + star) · `THREE MODELS` (Model A, B, C) · `CTA` (mountain scene; heading "Tell us about your firm and the opportunities you want to pursue." with no sub-line; "Let's Talk →" and "Request Our Partner Agreement" buttons) |
+| `alliances.html` | `PAGE HERO` (photo: bridge over a misty lake at sunrise + star) · `THREE MODELS` (Model A, B, C) · `CTA` (mountain scene; heading "Tell us about your firm and the opportunities you want to pursue." with no sub-line; "Let's Talk →" and "Request Our Partner Agreement" buttons) |
 | `contact.html` | `PAGE HERO` (photo: mountain ridges above a forest + star) · `CONTACT`: form card ("What would you like to achieve?") and contact details ("Reach AQYRA": email, phone, headquarters) |
 | `global-talent.html` | `PAGE HERO` (photo: misty valley at sunrise + star) · `FOUR WAYS WE HELP YOU BUILD` (4 service cards: kicker, title, red tagline, dot list; 2 × 2 from 900px; the Remote & offshore card has a pill badge) · `CTA` ("Let's Talk →", opens Let's Connect with Global Talent preselected) |
 | `technology-delivery.html` | `PAGE HERO` (red page name "TECHNOLOGY & DELIVERY", "Build on what works. / Change what needs to.", photo: mountain valley in cloud + star) · `FIVE WAYS WE MAKE TECHNOLOGY WORK BETTER` (5 practice rows: title left, alternating red / dark; red-dot bullets right) · `UNDERSTAND. PLAN. DELIVER. IMPROVE.` (4 rows: red title, text) · `CTA` (red gradient card, white "Start a Conversation →" button to the form with Technology & Delivery preselected) |
