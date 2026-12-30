@@ -13,6 +13,7 @@ The marketing website for **AQYRA Consulting**, built as a **static site** in pl
 - [Running locally](#running-locally)
 - [Project structure](#project-structure)
 - [Editing content](#editing-content)
+- [Clean URLs](#clean-urls)
 - [Cache-busting versions](#cache-busting-versions)
 - [Styling and CSS architecture](#styling-and-css-architecture)
 - [Light and dark themes](#light-and-dark-themes)
@@ -55,19 +56,18 @@ The marketing website for **AQYRA Consulting**, built as a **static site** in pl
 
 ## Running locally
 
-Use any static file server from the project root. For example:
+The site links to pages without `.html` (see [Clean URLs](#clean-urls)), so use the small preview server in the project root, which does the same:
 
 ```bash
-python -m http.server 8000
-# or, to try the forms too (needs PHP):
-php -S localhost:8000
+python dev-server.py          # http://localhost:8000
+python dev-server.py 8080     # another port
 ```
 
-Then open <http://localhost:8000>. With the Python server the forms show an error when sent, because `send-form.php` needs PHP. With `php -S` on your own computer they need a mail server to deliver to (`php -d SMTP=… -d smtp_port=…`), so the real test is on the live site.
+Then open <http://localhost:8000>. A plain `python -m http.server` or `php -S` also serves the site, but clicking a link gives a 404 there (they don't know `/careers` means `careers.html`). With the preview server the forms show an error when sent, because `send-form.php` needs PHP. With `php -S` on your own computer they need a mail server to deliver to (`php -d SMTP=… -d smtp_port=…`), so the real test is on the live site.
 
 > Opening `index.html` directly from disk (`file://`) mostly works, but some browsers block web fonts and `localStorage` on `file://` pages. Use a local server for accurate testing.
 >
-> Local servers ignore `.htaccess`, so the caching, compression, security and `noindex` rules only take effect on Apache. Everything else behaves the same.
+> Local servers ignore `.htaccess`, so the caching, compression and security rules only take effect on Apache (`dev-server.py` copies just the clean URLs). Everything else behaves the same.
 
 ## Project structure
 
@@ -78,6 +78,7 @@ aqyra/
 ├── contact.html               # Let's Connect page (contact form + details)
 ├── legal.html                 # Privacy Policy + Disclaimer (also loaded into the pop-up)
 ├── send-form.php              # Emails the Let's Connect and Careers forms (see Forms)
+├── dev-server.py              # Local preview with clean URLs (not deployed)
 ├── careers.html               # Careers page (expectations + candidate profile form)
 ├── alliances.html             # Alliances page
 ├── global-talent.html         # Global Talent page (four service cards + CTA)
@@ -85,7 +86,7 @@ aqyra/
 ├── data-insight.html          # Solutions 02: full page
 ├── technology-delivery.html   # Solutions 03: full page
 ├── focus-area.html            # Solutions 04: full page
-├── .htaccess                  # Apache config: caching, compression, security, old /testing/ links
+├── .htaccess                  # Apache config: clean URLs, caching, compression, security, old /testing/ links
 ├── .cpanel.yml                # cPanel Git deployment: which files go to the web folder
 ├── .gitignore
 ├── LICENSE
@@ -139,13 +140,13 @@ The project holds only the images the site uses. Source files (the original artw
   - Careers: a country road through grassy hills at sunset
   - Let's Connect: a wooden pier on a still, misty lake
   - Business Consulting: smooth sand dunes in warm light
-  - Data & Clear Insight: a calm lake with a misty shoreline
+  - Data & Clear Insight: a still, misty blue lake with a small wooded island low in the frame (updated in 1.0.4)
   - Technology & Delivery: a misty farmland view at sunrise
   - Our Focus Areas: a peak above a sea of clouds
 - **Files:** `assets/images/heroes/<page>-hero-{960,1600,2560}.{webp,jpg}`, made from those originals, one set per page (`about`, `alliances`, `business-consulting`, `careers`, `contact`, `data-insight`, `focus-area`, `global-talent`, `technology-delivery`), saved for full clarity: the 2560px JPEG is the supplied original, unchanged; the 2560px WebP is quality 92; the 1600 and 960px sizes are resized with Lanczos, lightly sharpened (unsharp mask 0.6px / 45%) and saved at JPEG 90 (no colour subsampling) / WebP 90. The WebP files browsers load are about 90–390 KB at 2560px. A `<picture>` lets the browser pick the width, WebP first with JPEG as the fallback.
 - **`sizes`:** `(max-width: 639px) 1900px, (max-width: 1599px) 1600px, 100vw`, not `100vw`. Because the photo covers the banner, it's drawn wider than the screen whenever the banner is relatively tall: up to about 1900px wide on phones (banner up to ~675px tall with the navbar) and about 1600px from 640px up (~560px tall × the 2.84 shape). This keeps it sharp on phones and tablets, which load the 2560px file.
 - **Fit:** `object-fit: cover`, anchored to the bottom (`object-position: var(--photo-pos, 50% 100%)`). The banner is never wider than the photo's shape, so the full height always shows; on narrower screens only the sides are trimmed. To shift a photo, set `style="--photo-pos: X% Y%"` on its `.scene--photo`.
-- **Readable text:** `.scene--photo::after` lays a light veil of the page colour over the photo (about 30% in dark mode, 25% in light, thinning towards the bottom), with a stronger soft glow behind the centred copy, so the photos stay clear and bright. The hero kicker, title and lead also get a soft halo in the page colour (`--photo-text-halo`), and over a photo the lead uses the full text colour at weight 500, so the copy reads over bright or busy parts of a photo. The veil colours are `--photo-veil-top`, `-mid`, `-bottom` and `-centre` in `themes.css` (light and dark).
+- **Readable text:** `.scene--photo::after` lays a light veil of the page colour over the photo (about 30% in dark mode, 25% in light, thinning towards the bottom), with a stronger soft glow behind the centred copy, so the photos stay clear and bright. The hero kicker, title and lead also get a soft halo in the page colour (`--photo-text-halo`), and over a photo the lead uses the full text colour at weight 500, so the copy reads over bright or busy parts of a photo. The veil colours are `--photo-veil-top`, `-mid`, `-bottom` and `-centre` in `themes.css` (light and dark). **Clear variant:** `scene--photo-clear` (used on Data & Clear Insight, whose photo is already pale and misty) removes the veil so the photo shows at full clarity; in dark mode only a soft patch (35%) stays behind the copy. The text halo keeps the copy readable. Add the class next to `scene--photo` to use it on another page.
 - **To use another photo:** make it 2560×900 (subject near the centre), export it at 960, 1600 and 2560px wide in WebP and JPEG with the settings above, replace that page's files, set the `<img>` `width`/`height` if the shape differs, and bump `?v=`.
 
 Both use the same header and the same footer as the homepage, but load `pages.css` instead of `home.css`. **Every page has an identical header and footer**: copy any change to every `.html` file.
@@ -160,7 +161,7 @@ The page hero (`.page-hero`) is a **compact banner, not a full screen** (only th
 | `global-talent.html` | `PAGE HERO` (photo: misty valley at sunrise + star) · `FOUR WAYS WE HELP YOU BUILD` (4 service cards: kicker, title, red tagline, dot list; 2 × 2 from 900px; the Remote & offshore card has a pill badge) · `CTA` ("Let's Talk →", opens Let's Connect with Global Talent preselected) |
 | `technology-delivery.html` | `PAGE HERO` (red page name "TECHNOLOGY & DELIVERY", "Build on what works. / Change what needs to.", photo: mountain valley in cloud + star) · `FIVE WAYS WE MAKE TECHNOLOGY WORK BETTER` (5 practice rows: title left, alternating red / dark; red-dot bullets right) · `UNDERSTAND. PLAN. DELIVER. IMPROVE.` (4 rows: red title, text) · `CTA` (red gradient card, white "Start a Conversation →" button to the form with Technology & Delivery preselected) |
 | `business-consulting.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Start with your business. / Then shape the path forward.", photo: blue ridges in haze + star) · `FIVE WAYS` (5 practice rows) · `YOU DECIDE HOW INVOLVED WE GET` (one-line title, 3 rows: Consulting only, Consulting & delivery, Ongoing support) · `CTA` (red card, form opens with Business Consulting preselected) |
-| `data-insight.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Your data should help you / decide what to do next.", photo: wheat field at sunset + star) · `FIVE WAYS WE HELP YOU MAKE SENSE OF YOUR DATA` (5 practice rows) · `FROM QUESTION TO ACTION` (4 rows) · `CTA` (red card, form opens with the Data option preselected) |
+| `data-insight.html` | Same layout as Technology & Delivery: `PAGE HERO` (red page name, "Your data should help you / decide what to do next.", photo: misty blue lake with a small island + star) · `FIVE WAYS WE HELP YOU MAKE SENSE OF YOUR DATA` (5 practice rows) · `FROM QUESTION TO ACTION` (4 rows) · `CTA` (red card, form opens with the Data option preselected) |
 | `focus-area.html` | Same layout as the other Solutions pages: `PAGE HERO` (red page name, "More capability. More control. / A smarter way forward.", photo: frosted trees + star) · `FOUR PRACTICAL WAYS` (4 practice rows, each with a small pill under its title) · `TALK. ASSESS. RECOMMEND. DECIDE.` (4 rows) · `CTA` (red card, "Talk Through the Work →" opens Let's Connect, no area preselected) |
 | `careers.html` | `PAGE HERO` (photo: summer meadow + star + "Get Started" button to the form) · `WHAT YOU CAN EXPECT` (4 cards with a red top edge) · `INTRODUCE YOURSELF` (centred profile form) |
 
@@ -186,7 +187,7 @@ The page hero (`.page-hero`) is a **compact banner, not a full screen** (only th
   - the email shows "Phone number: +91 98765 43210"; no phone line is sent when the number is empty
   - the countries live in the `<select id="phone-country">` (each `<option value="ISO" data-dial="+code">`); without JavaScript that native dropdown is shown instead. The same list is copied into `contact.html` and `careers.html`: to add or fix a country, edit its `<option>` in both.
 - **Validation:** submitting shows a red message under each missing or invalid field (`.field__error`), marks it `aria-invalid`, and moves focus to the first problem. Messages clear as the visitor fixes each field.
-- **Preselected area:** `contact.html?area=alliances` (used by "Request Our Partner Agreement") preselects "Request Partner Agreement" and fills the subject. `contact.html?area=talent` (used by "Let's Talk" on Global Talent) preselects "Global Talent". The Solutions pages' buttons use `?area=business`, `?area=data`, `?area=technology` and `?area=focus` (Our Focus Areas' "Talk Through the Work").
+- **Preselected area:** `contact?area=alliances` (used by "Request Our Partner Agreement") preselects "Request Partner Agreement" and fills the subject. `contact?area=talent` (used by "Let's Talk" on Global Talent) preselects "Global Talent". The Solutions pages' buttons use `?area=business`, `?area=data`, `?area=technology` and `?area=focus` (Our Focus Areas' "Talk Through the Work").
 - **Area options** live in the `<select id="area">` in `contact.html`. If you change an option's text, update the `AREA_PRESETS` mapping in `main.js` too.
 - Every "Let's Connect" and "Start a conversation" link on the site points to `contact.html`.
 
@@ -225,7 +226,7 @@ All content lives directly in `index.html`:
 ### Legal pop-up (Privacy Policy and Disclaimer)
 
 - **Where the text lives:** only in `legal.html`, as two `<article data-legal-doc="privacy|disclaimer">` blocks. They were converted word for word from the client's Word files `Privacy Policy CONTENT.docx` and `Disclaimer CONTENT.docx`, which are no longer in the project but remain in the git history before 1.0.0 (headings, sub-headings, bullet lists, the contact block). To change the text, edit those articles; every page picks the change up.
-- **Links:** any link with `data-legal-open="privacy"` or `data-legal-open="disclaimer"` and `href="legal.html#privacy-policy"` / `#disclaimer`. Today: the footer links on every page and the note under the Let's Connect form.
+- **Links:** any link with `data-legal-open="privacy"` or `data-legal-open="disclaimer"` and `href="legal#privacy-policy"` / `#disclaimer`. Today: the footer links on every page and the note under the Let's Connect form.
 - **Pop-up (section 5 of `main.js`):** on the first click (prefetched on hover / focus) `legal.html` is fetched and both documents go into a `<dialog>`: company name, title and "Last updated" in the header, **Privacy Policy | Disclaimer** tabs side by side (arrow keys switch), a scrolling body with the collapsible "In this document" contents, and a Close button. Escape, the ✕, Close or a click on the dimmed backdrop close it, and focus returns to the link. The page behind doesn't scroll. The Privacy Policy link inside the Disclaimer switches tabs; "Section 17" links jump to the contact section.
 - **Fallback:** without JavaScript, or if the fetch fails, the links open `legal.html`, a normal page with both documents.
 - **Styles:** document and pop-up styles in `layout.css` (loaded on every page, including the homepage); the `legal.html` page layout in `pages.css`.
@@ -235,6 +236,17 @@ All content lives directly in `index.html`:
 - Small labels (eyebrows, step titles) are written in normal case. CSS (`text-transform: uppercase`) turns them into letter-spaced capitals, so keep the source text readable. Hero card headings are written in sentence case but shown in red capitals (CSS `text-transform: uppercase`).
 - Escape special characters in content: `&amp;` for `&`, `&lt;` for `<`. Apostrophes (`'`) are fine as they are.
 - Icons are inline SVGs. To change a card icon, replace its `<svg class="icon hero-card__icon">` element and keep the class names. All icons use a 24×24 `viewBox` with `stroke="currentColor"`, so they take on the text colour in both themes.
+
+## Clean URLs
+
+Pages are served without the `.html` extension: **aqyra.com/careers**, not aqyra.com/careers.html. The files keep their `.html` names; `.htaccess` (Apache `mod_rewrite`) does the mapping:
+
+- `/careers` quietly serves `careers.html` (and `/contact?area=data` serves `contact.html` with the query kept).
+- Old or typed `.html` addresses redirect permanently (301) to the clean one: `/careers.html` → `/careers`, `/index.html` → `/`. Bookmarks and search results keep working.
+- A trailing slash on a page is dropped: `/careers/` → `/careers`.
+- Files with an extension (`assets/…`, `send-form.php`) and real folders are left alone. `Options -MultiViews` stops Apache's own guessing from getting in the way.
+- **Links in the HTML have no `.html`** (`href="careers"`, `href="contact?area=focus"`, `href="legal#privacy-policy"`; the homepage is `href="./"`), and the legal pop-up fetches `legal`. Keep new links the same way, otherwise every click goes through a redirect.
+- Locally, use `python dev-server.py` (see [Running locally](#running-locally)).
 
 ## Cache-busting versions
 
@@ -435,7 +447,7 @@ Pages are separate HTML files. The header and footer are **copied into each page
 2. Update `<title>` and `<meta name="description">`.
 3. Replace everything inside `<main id="main">…</main>` with the new page's content. Reuse the `pages.css` components (`page-hero`, `split`, `values`, `cta-band`…) before writing new CSS. Keep the `SITE HEADER` and `SITE FOOTER` blocks unchanged.
 4. Move `aria-current="page"` to the new page's link, in both the header and the footer.
-5. Update the link (e.g. `href="careers.html"`) in the header **and** the footer of **every** page.
+5. Update the link in the header **and** the footer of **every** page, **without `.html`** (e.g. `href="careers"`; see [Clean URLs](#clean-urls)). The file itself keeps its `.html` name.
 6. **Add the file to the `cp` line in `.cpanel.yml`**, or it won't be deployed.
 
 > **Keep shared blocks identical.** Any change to the header or footer (a nav link, the logo, the CTA) must be repeated in every HTML file. Search all `.html` files for the old text to make sure none are missed.

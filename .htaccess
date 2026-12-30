@@ -7,7 +7,7 @@ DirectoryIndex index.html
 AddDefaultCharset UTF-8
 
 # Disable directory listings
-Options -Indexes
+Options -Indexes -MultiViews
 
 # Correct MIME types
 <IfModule mod_mime.c>
@@ -24,6 +24,23 @@ Options -Indexes
     # The review copy used to live at /testing/: send old links to the live pages
     # (works once the aqyra.com/testing/ folder is deleted from the server)
     RewriteRule ^testing/?(.*)$ /$1 [R=301,L]
+
+    # Clean URLs: pages are served without ".html" (aqyra.com/careers).
+    # 1. Old or typed ".html" addresses redirect to the clean one
+    #    (THE_REQUEST = what the browser asked for, so step 3 can't loop).
+    RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+    RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L,NC]
+    RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?] [NC]
+    RewriteRule ^(.+)\.html$ /$1 [R=301,L,NC]
+    # 2. A trailing slash on a page ("/careers/") is dropped
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+    RewriteRule ^(.+)/$ /$1 [R=301,L]
+    # 3. "/careers" quietly serves careers.html
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+    RewriteRule ^([^./]+)$ $1.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>

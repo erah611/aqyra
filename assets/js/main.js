@@ -881,7 +881,7 @@
             return;
         }
 
-        var LEGAL_URL = 'legal.html';
+        var LEGAL_URL = 'legal'; // clean URL: .htaccess serves legal.html
         var KEYS = ['privacy', 'disclaimer'];
         var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var docsPromise = null;

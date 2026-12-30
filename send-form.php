@@ -78,11 +78,11 @@ function respond(int $status, bool $ok, string $message): void
         exit;
     }
 
-    $back = 'index.html';
+    $back = './';
     $ref  = parse_url($_SERVER['HTTP_REFERER'] ?? '');
     if (!empty($ref['path']) && ($ref['host'] ?? '') === ($_SERVER['HTTP_HOST'] ?? '')
-        && preg_match('#/([a-z0-9-]+\.html)$#', $ref['path'], $m)) {
-        $back = $m[1];
+        && preg_match('#/([a-z0-9-]+)(?:\.html)?$#', $ref['path'], $m)) {
+        $back = $m[1]; // clean page URL, e.g. "careers"
     }
     $msg = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
     header('Content-Type: text/html; charset=utf-8');

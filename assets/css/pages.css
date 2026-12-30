@@ -123,6 +123,19 @@
         linear-gradient(180deg, var(--photo-veil-top) 0%, var(--photo-veil-mid) 55%, var(--photo-veil-bottom) 100%);
 }
 
+/* Clear photo (Data & Clear Insight): the photo is already pale and misty,
+   so it gets no overall veil, just a soft patch behind the copy in dark mode. */
+.scene--photo-clear {
+    --photo-veil-top: transparent;
+    --photo-veil-mid: transparent;
+    --photo-veil-bottom: transparent;
+    --photo-veil-centre: transparent;
+}
+
+[data-theme="dark"] .scene--photo-clear {
+    --photo-veil-centre: rgba(13, 14, 17, 0.35);
+}
+
 /* The veil is light, so the hero copy carries its own soft halo (theme colour)
    to stay readable over bright or detailed parts of a photo. */
 .page-hero:has(.scene--photo) :is(.page-hero__kicker, .page-hero__title, .page-hero__lead) {
