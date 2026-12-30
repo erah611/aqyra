@@ -12,6 +12,7 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 - **Let's Connect: searchable country code picker** beside the phone number. A button shows the chosen code (e.g. "US +1") and opens a panel with a search box and 243 countries and territories with their dialling codes. Search by country name, ISO code or dialling code; pick with the mouse, touch or keyboard (arrows, Enter, Escape). The first visit guesses the country from the browser language, otherwise United States +1. The email now reads "Phone number: +91 98765 43210". Without JavaScript a plain country dropdown is shown instead.
 
 ### Changed
+- **New hero photos on the other eight inner pages** (About Us, Global Talent, Careers, Let's Connect, Business Consulting, Data & Clear Insight, Technology & Delivery, Our Focus Areas): the supplied 2560×900 "GPT" banners, sharper versions of the same scenes, exported at 960, 1600 and 2560px in WebP and JPEG over the previous files. Asset version bumped to `?v=0.3.22`.
 - **Alliances: new hero photo**, a bridge over a misty lake under a clear blue morning sky (2560×900, supplied as `Alliances GPT.jpg`), exported at 960, 1600 and 2560px in WebP and JPEG over the previous Alliances files. Asset version bumped to `?v=0.3.21`.
 - **Copy updates from the "Last Changes – Dec 29 2026" review:**
   - Homepage: step 3 text now reads "We turn decisions into action, stay focused on your business objectives, and take responsibility for what we deliver."; the note under "Let's Talk" is removed.

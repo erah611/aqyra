@@ -134,9 +134,9 @@ The project holds only the images the site uses. Source files (the original artw
 
 **Photo heroes (every inner page)** (`.scene--photo` + `img.scene__photo` in `pages.css`):
 
-- **Photos:** supplied for the site as 2560×900 banners, made to fit the banner shape. The full-size originals are not kept in the project; only the web versions below are:
+- **Photos:** supplied for the site as 2560×900 banners, made to fit the banner shape (the current set is the "GPT" versions, e.g. `About Us GPT.jpg`). The full-size originals are not committed; only the web versions below are:
   - About Us: misty mountain ridges under a pastel sky
-  - Alliances: a bridge over a misty lake under a clear blue morning sky (from `Alliances GPT.jpg`)
+  - Alliances: a bridge over a misty lake under a clear blue morning sky
   - Global Talent: birds against soft clouds
   - Careers: a country road through grassy hills at sunset
   - Let's Connect: a wooden pier on a still, misty lake
