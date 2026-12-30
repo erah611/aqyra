@@ -40,6 +40,20 @@
     }
 }
 
+/* Shorter banner (trial on About Us): 10% less tall at every width.
+   The photo stays anchored to its bottom edge, so only its top is trimmed
+   on wide screens. Phones: less padding around the copy instead. */
+.page-hero--short {
+    --page-hero-pad: clamp(2rem, 6vh, 3.25rem);
+}
+
+@media (min-width: 640px) {
+    .page-hero--short {
+        --page-hero-pad: 2rem;
+        min-height: calc(0.9 * max(28.2rem + var(--header-h), 100vw * 900 / 2560));
+    }
+}
+
 .page-hero__inner {
     position: relative;
     width: 100%;
@@ -94,48 +108,7 @@
 
 /* .scene and the waves (.scene--mountains) live in layout.css: shared with the homepage */
 
-/* Dawn scenes: the inner-page hero backgrounds ---------------------------
-   One family of crisp vector landscapes at sunrise (About: alpine peaks,
-   Alliances: rolling ridges, Let's Connect: misty range, Careers: pine
-   hills). Each layer fades from its colour into morning mist at its base,
-   so the edges stay crisp while the scene stays faded. A soft veil behind
-   the headline keeps the statement in front. Colours: --dawn-* tokens.
-   Set --sun-x / --sun-y on the scene to match the SVG sun position. */
-
-.scene--dawn {
-    --sun-x: 70%;
-    --sun-y: 62%;
-
-    background:
-        radial-gradient(ellipse 46% 30% at 50% 46%, var(--dawn-veil), transparent 72%),
-        radial-gradient(ellipse 38% 30% at var(--sun-x) var(--sun-y), var(--dawn-sky), transparent 70%),
-        linear-gradient(180deg, transparent 22%, var(--dawn-sky-soft) 55%, transparent 88%);
-}
-
-.dawn {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: clamp(14rem, 60%, 34rem);
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 86%, transparent 100%);
-}
-
-.dawn-l1 { stop-color: var(--dawn-l1); }
-.dawn-l2 { stop-color: var(--dawn-l2); }
-.dawn-l3 { stop-color: var(--dawn-l3); }
-.dawn-l4 { stop-color: var(--dawn-l4); }
-.dawn-l5 { stop-color: var(--dawn-l5); }
-.dawn-l6 { stop-color: var(--dawn-l6); }
-.dawn-mist { stop-color: var(--color-bg); stop-opacity: 0.9; }
-.dawn-sun-core { stop-color: var(--dawn-sun-core); }
-.dawn-sun-glow { stop-color: var(--dawn-sun-glow); }
-.dawn-stop--clear { stop-opacity: 0; }
-.dawn-snow { fill: var(--dawn-snow); }
-.dawn-snow--2 { opacity: 0.75; }
-
-/* Photo backgrounds (About Us, Global Talent) ------------------------------------------
+/* Photo backgrounds (every inner-page hero) -------------------------------------------
    A full-bleed photo under a light veil in the page colour: even at the top
    (no dark band under the header), a little stronger behind the centred
    copy, and thinning towards the bottom so the scenery shows through.
@@ -210,6 +183,7 @@
 }
 
 .contact-form {
+    position: relative;
     display: grid;
     gap: var(--space-5);
     margin-top: var(--space-6);
@@ -500,6 +474,19 @@
 
 .contact-form__status:empty {
     display: none;
+}
+
+.contact-form__status.is-error {
+    color: var(--color-accent);
+}
+
+/* Spam trap: off screen, never seen or focused by people */
+.contact-form__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 /* Contact details ------------------------------------------------------- */
@@ -880,48 +867,9 @@
 }
 
 /* ==========================================================================
-   Global Talent: dawn birds, service cards, plain CTA band
+   Global Talent: service cards, plain CTA band
    ========================================================================== */
 
-/* Small gull flocks in the dawn sky (thin strokes, slow drift) */
-.dawn-birds {
-    position: absolute;
-    height: auto;
-    fill: none;
-    stroke: var(--dawn-bird);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    animation: birds-drift 9s ease-in-out infinite alternate;
-}
-
-.dawn-birds path {
-    vector-effect: non-scaling-stroke;
-}
-
-/* Phones: one flock in the open sky above the headline */
-.dawn-birds--left {
-    top: 7%;
-    left: 6%;
-    width: clamp(8rem, 30vw, 18rem);
-}
-
-.dawn-birds--right {
-    display: none;
-    animation-delay: -4s;
-}
-
-/* Short phones: no free sky above the headline */
-@media (max-width: 639px) and (max-height: 700px) {
-    .dawn-birds--left {
-        display: none;
-    }
-}
-
-@keyframes birds-drift {
-    from { translate: 0 0; }
-    to   { translate: 1.25rem -0.5rem; }
-}
 
 /* Four service cards (2 × 2 from 900px) */
 .service-grid {
@@ -1036,17 +984,9 @@
 }
 
 /* ==========================================================================
-   Business Consulting: wave scene, intro split, practice rows, cycle rows,
+   Solutions pages: barred section titles, practice rows, cycle rows,
    red CTA card
    ========================================================================== */
-
-/* Fine contour lines that follow each wave */
-.dawn-contour {
-    fill: none;
-    stroke: var(--dawn-contour);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-}
 
 /* Section title with a short red bar under it */
 .section-title--barred::after {
@@ -1165,51 +1105,8 @@
 }
 
 /* ==========================================================================
-   Data & Clear Insight: dune shading, two-line section title
+   Our Focus Areas: a small pill under each practice title
    ========================================================================== */
-
-/* Shaded slip face on the lee side of each dune */
-.dawn-shade {
-    fill: var(--dawn-shade);
-}
-
-.section-title__line {
-    display: block;
-}
-
-/* Bold lead-in inside body copy ("Our first conversation is complimentary.") */
-.split__body strong {
-    font-weight: 600;
-    color: var(--color-text);
-}
-
-/* Data & Clear Insight: lake reflection (mirrored ranges) and ripple lines */
-.dawn-reflection {
-    opacity: 0.45;
-}
-
-.dawn-ripple {
-    fill: none;
-    stroke: var(--dawn-contour);
-    stroke-width: 1.25;
-    stroke-linecap: round;
-    opacity: 0.7;
-    vector-effect: non-scaling-stroke;
-}
-
-/* The sun's broken reflection on the water */
-.dawn-glint {
-    fill: none;
-    stroke: var(--dawn-sun-glow);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-}
-
-/* Our Focus Area: sun rays, and a small pill under each practice title */
-.dawn-ray {
-    opacity: 0.4;
-}
 
 .practice-row__badge {
     margin-top: var(--space-2);

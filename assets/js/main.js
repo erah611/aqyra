@@ -419,25 +419,22 @@
     });
 
     /* ------------------------------------------------------------------
-       4. Email forms (Let's Connect, Careers)
-       The site is static, so messages go through the visitor's email app:
-       after validation a mailto: link opens with everything pre-filled.
-       To send directly from the page instead, point the form's action at a
-       form service or server script and remove this handler.
+       4. Forms (Let's Connect, Careers)
+       Each form posts to send-form.php, which emails it through the
+       site's own mail server (recipients are set there; see README → Forms).
+       Here the fields are checked first, then the form is sent in the
+       background and the answer shown under the button, without leaving
+       the page. Without JavaScript the form posts normally and
+       send-form.php answers with a small thank-you page.
 
        Configured in the HTML, per form:
-         data-mailto-form          enables this handler
-         data-mailto="…"           recipient
-         data-subject-prefix="…"   fixed start of the subject   (optional)
-         data-subject-tag="id"     field shown as [value] first  (optional)
-         data-subject-field="id"   field used as the subject     (optional)
+         data-email-form           enables this handler
          data-area-param           ?area=… preselects the area (see AREA_PRESETS)
        Each required control carries its own message in data-error="…".
-       A file input can't travel in a mailto: link, so if one is chosen
-       the visitor is asked to attach it in their email app.
+       A file input may set data-max-bytes="…" (checked before sending).
        ------------------------------------------------------------------ */
 
-    var emailForms = document.querySelectorAll('[data-mailto-form]');
+    var emailForms = document.querySelectorAll('[data-email-form]');
 
     for (var f = 0; f < emailForms.length; f++) {
         setUpEmailForm(emailForms[f]);
@@ -450,13 +447,12 @@
         var field = function (id) {
             return id ? form.querySelector('#' + id) : null;
         };
-        var valueOf = function (id) {
-            var el = field(id);
-            return el ? el.value.trim() : '';
-        };
-        var labelOf = function (el) {
-            var label = form.querySelector('label[for="' + el.id + '"]');
-            return label ? label.textContent.trim() : el.name;
+        var submitButton = form.querySelector('[type="submit"]');
+        var FALLBACK_ERROR = 'Sorry, your message couldn\'t be sent. Please try again, or email us at hello@aqyra.com.';
+
+        var showStatus = function (message, isError) {
+            statusEl.textContent = message;
+            statusEl.classList.toggle('is-error', !!isError);
         };
 
         // ?area=… preselects the area (and sometimes a subject):
@@ -501,6 +497,13 @@
 
         var validate = function (el) {
             var valid = el.checkValidity() && !(el.required && !el.value.trim());
+            var maxBytes = parseInt(el.getAttribute('data-max-bytes'), 10);
+            if (valid && el.type === 'file' && el.files && el.files[0]) {
+                var accepted = (el.getAttribute('accept') || '').split(',');
+                var ext = '.' + el.files[0].name.split('.').pop().toLowerCase();
+                valid = (!maxBytes || el.files[0].size <= maxBytes) &&
+                    (accepted[0] === '' || accepted.indexOf(ext) !== -1);
+            }
             setError(el, valid ? '' : (el.getAttribute('data-error') || 'Please check this field.'));
             return valid;
         };
@@ -524,50 +527,54 @@
                 }
             }
             if (firstInvalid) {
-                statusEl.textContent = '';
+                showStatus('');
                 firstInvalid.focus();
                 return;
             }
 
-            // Subject: [tag] prefix: subject-field (each part optional)
-            var tag = valueOf(form.getAttribute('data-subject-tag'));
-            var main = valueOf(form.getAttribute('data-subject-field')) || tag;
-            var prefix = form.getAttribute('data-subject-prefix') || '';
-            var subject = (tag ? '[' + tag + '] ' : '') + (prefix && main ? prefix + ': ' + main : (prefix || main));
-
-            // Body: "Label: value" for every filled field; long text goes last.
-            var lines = [];
-            var longText = '';
-            var fileName = '';
-            for (var k = 0; k < controls.length; k++) {
-                var el = controls[k];
-                if (el.type === 'file') {
-                    fileName = el.files && el.files[0] ? el.files[0].name : '';
-                } else if (el.tagName === 'TEXTAREA') {
-                    longText = el.value.trim();
-                } else if (el.value.trim()) {
-                    // data-dial-from="id": put the chosen country code first (phone)
-                    var dialSelect = field(el.getAttribute('data-dial-from'));
-                    var dialOption = dialSelect && dialSelect.options[dialSelect.selectedIndex];
-                    var dial = dialOption ? dialOption.getAttribute('data-dial') + ' ' : '';
-                    lines.push(labelOf(el) + ': ' + dial + el.value.trim());
-                }
-            }
-            if (fileName) {
-                lines.push(labelOf(form.querySelector('input[type="file"]')) + ': ' + fileName + ' (attached)');
-            }
-            if (longText) {
-                lines.push('', longText);
+            var data = new FormData(form);
+            // Phone: send the chosen country's dialling code too ("+91")
+            var phone = form.querySelector('[data-dial-from]');
+            var dialSelect = phone && field(phone.getAttribute('data-dial-from'));
+            var dialOption = dialSelect && dialSelect.options[dialSelect.selectedIndex];
+            if (dialOption && dialOption.getAttribute('data-dial')) {
+                data.append('phone_dial', dialOption.getAttribute('data-dial'));
             }
 
-            var to = form.getAttribute('data-mailto');
-            window.location.href = 'mailto:' + to +
-                '?subject=' + encodeURIComponent(subject) +
-                '&body=' + encodeURIComponent(lines.join('\n'));
+            submitButton.disabled = true;
+            form.setAttribute('aria-busy', 'true');
+            showStatus('Sending\u2026');
 
-            statusEl.textContent = fileName
-                ? 'Your email app should open with your details filled in. Please attach ' + fileName + ' before sending.'
-                : 'Your email app should open with your message ready to send. If it doesn\'t, email us at ' + to + '.';
+            fetch(form.getAttribute('action'), {
+                method: 'POST',
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            })
+                .then(function (res) {
+                    return res.json().catch(function () {
+                        return { ok: false };
+                    });
+                })
+                .then(function (result) {
+                    if (result.ok) {
+                        var country = dialSelect ? dialSelect.value : '';
+                        form.reset();
+                        if (dialSelect) {
+                            dialSelect.value = country; // keep the visitor's country code
+                            dialSelect.dispatchEvent(new Event('change'));
+                        }
+                        showStatus(result.message || 'Thank you. Your message has been sent.');
+                    } else {
+                        showStatus(result.message || FALLBACK_ERROR, true);
+                    }
+                })
+                .catch(function () {
+                    showStatus(FALLBACK_ERROR, true);
+                })
+                .then(function () {
+                    submitButton.disabled = false;
+                    form.removeAttribute('aria-busy');
+                });
         });
     }
 

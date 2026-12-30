@@ -907,11 +907,6 @@ html.has-legal-modal {
     margin-top: 0;
 }
 
-.legal-modal__status {
-    padding: var(--space-6) 0;
-    color: var(--color-text-muted);
-}
-
 .legal-modal__foot {
     display: flex;
     justify-content: flex-end;

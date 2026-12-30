@@ -21,8 +21,9 @@ Options -Indexes
     # Block access to hidden files (e.g. .git, .env) except .well-known
     RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
-    # Block leftovers from the old PHP version of the site, if still on the server
-    RewriteRule ^includes(/|$) - [F,L]
+    # The review copy used to live at /testing/: send old links to the live pages
+    # (works once the aqyra.com/testing/ folder is deleted from the server)
+    RewriteRule ^testing/?(.*)$ /$1 [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -30,12 +31,6 @@ Options -Indexes
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
-
-    # Testing copy (e.g. aqyra.com/testing/): ask search engines not to index it.
-    # Served from the domain root, this does not apply, so going live needs no change.
-    <If "%{REQUEST_URI} =~ m#^/testing(/|$)#i">
-        Header always set X-Robots-Tag "noindex, nofollow"
-    </If>
 </IfModule>
 
 # Compression
@@ -44,7 +39,7 @@ Options -Indexes
 </IfModule>
 
 # Browser caching
-# CSS/JS/logo URLs in index.html carry a "?v=" version: bump it when those files change.
+# CSS/JS/image URLs in every page carry a "?v=" version: bump it when those files change.
 # Lifetimes are kept moderate so a forgotten bump only shows stale files for a week at most.
 <IfModule mod_expires.c>
     ExpiresActive On
@@ -54,6 +49,8 @@ Options -Indexes
     ExpiresByType application/javascript "access plus 1 week"
     ExpiresByType text/javascript "access plus 1 week"
     ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
     ExpiresByType image/svg+xml "access plus 1 month"
     ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>

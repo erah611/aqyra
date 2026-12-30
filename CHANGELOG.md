@@ -8,6 +8,35 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 ## [Unreleased]
 
 ### Added
+- **Forms send straight from the site** through cPanel's mail server: new `send-form.php` (added to the deploy in `.cpanel.yml`). Let's Connect and Careers no longer open the visitor's email app; the form is checked, sent in the background ("Sending…"), and a thank-you or error message appears under the button. The Careers résumé (PDF, Word, RTF or text, up to 5 MB) is attached to the email. Reply-To is the visitor. Works without JavaScript too (a small thank-you page).
+  - **Recipients:** `hello@aqyra.com`, plus any address in `aqyra-form-recipients.txt` in the server's home folder (outside the website and the public repository; see README → Forms).
+  - **Spam protection:** a hidden trap field, at most 5 submissions per visitor every 10 minutes, and header-injection checks.
+- **About Us: shorter banner (trial).** New `page-hero--short` modifier makes the hero 10% less tall at every width (e.g. 561 → 505px at 1440, 675 → 608px on a 390px phone); the photo keeps its bottom edge, trimming a little sky on wide screens. Only About Us uses it so far.
+
+### Changed
+- **Footer LinkedIn badge** now opens https://www.linkedin.com/company/aqyra in a new tab (`target="_blank" rel="noopener noreferrer"`, labelled "opens in a new tab"), on every page.
+- Asset version bumped to `?v=1.0.1`.
+
+## [1.0.0] - 2026-12-30
+
+First release for the live site at **https://aqyra.com/** (previously reviewed at aqyra.com/testing/). This entry also covers every change since 0.3.5 listed below it.
+
+### Changed
+- **Deployment now goes to the domain root.** `.cpanel.yml` copies the site to `$HOME/aqyra.com/` instead of `$HOME/aqyra.com/testing/`, and the clean-up step for the old PHP testing copy is gone. README "Deploying to cPanel" is rewritten for the live site, with the one-time go-live steps.
+- **`.htaccess`:** old `aqyra.com/testing/…` links now redirect (301) to the same page at the root, once the testing folder is deleted from the server. JPEG and WebP images (the hero photos) are now cached for a month, like PNGs.
+- Asset version bumped to `?v=1.0.0` on every page.
+
+### Removed
+- **Testing-only rules in `.htaccess`:** the `noindex, nofollow` header for `/testing/` and the block on the old PHP `includes/` folder.
+- **Unused CSS** left from the illustrated scenes the photos replaced: the dawn hero scenes and gull flocks, dune shading and ripples, `.section-title__line`, `.dawn-contour` and `.legal-modal__status`, plus the tokens only they used (`--dawn-*`, `--scene-sun`, `--scene-water`, `--scene-water-line`) and other unused tokens (`--color-arc`, `--color-surface-hover`, `--color-text-faint`, `--space-11`). The pages look exactly the same.
+- **`docs/` folder** (the Word sources of the Privacy Policy and Disclaimer, never deployed; the text lives in `legal.html`, and the files remain in the git history).
+- **Local working files:** the full-size "GPT" hero originals, the review PDF and `animation.mp4` (none were in the repository or the site).
+
+## [0.3.26] - 2026-12-29
+
+All changes between 0.3.5 and 0.3.26, as reviewed on aqyra.com/testing/.
+
+### Added
 - **Footer: Solutions drop-up.** "Solutions" in the footer now opens a small panel upwards with the four Solutions pages side by side (a 2 × 2 grid below 900px wide): hover with a mouse, tap on touch screens, or Enter / Space / Escape from the keyboard. It matches the header menu (frosted card, red top edge), has a caret pointing at the link, staggered items, a red underline and sliding arrow on hover, marks the current page, and stays inside the screen at every width. Works without JavaScript on hover / focus. Asset version bumped to `?v=0.3.26`.
 - **Homepage: "first step" card after "How AQYRA Works"**, from the design: "You don't need every answer to take the first step.", "Tell AQYRA what's happening or what you want to achieve.", a "Let's Talk" button (opens Let's Connect) and "The first conversation is complimentary and centered on your priorities." A soft raised card with a faint red glow, in both themes; the heading breaks as in the design. Kept compact: about 360px tall on desktop (padding scales from 1.25rem on phones to 3.2rem), with tighter gaps around the button. Asset version bumped to `?v=0.3.14`.
 - **Let's Connect: searchable country code picker** beside the phone number. A button shows the chosen code (e.g. "US +1") and opens a panel with a search box and 243 countries and territories with their dialling codes. Search by country name, ISO code or dialling code; pick with the mouse, touch or keyboard (arrows, Enter, Escape). The first visit guesses the country from the browser language, otherwise United States +1. The email now reads "Phone number: +91 98765 43210". Without JavaScript a plain country dropdown is shown instead.

@@ -1,8 +1,8 @@
 # AQYRA Consulting: Website
 
-The marketing website for **AQYRA Consulting**, built as a **static site** in plain HTML, CSS and JavaScript. It needs no PHP, database, frameworks, build tools or Node.js, so it runs on any web host, including standard cPanel / shared hosting.
+The marketing website for **AQYRA Consulting**, built as a **static site** in plain HTML, CSS and JavaScript. It needs no database, frameworks, build tools or Node.js; the only server code is one small PHP file that emails the two forms. It runs on any web host with PHP, including standard cPanel / shared hosting.
 
-> **Status:** Homepage in progress: the hero, "How AQYRA Works" and the "first step" card are complete, with light and dark themes. Deployed for review at **aqyra.com/testing/** (not yet live at the root).
+> **Status:** Version 1.0.0, ready to go live at **https://aqyra.com/**: all eleven pages in light and dark themes. (The review copy that lived at aqyra.com/testing/ is retired.)
 
 ---
 
@@ -45,13 +45,13 @@ The marketing website for **AQYRA Consulting**, built as a **static site** in pl
 - Self-hosted fonts and optimized logos (no third-party requests)
 - Cache-busting asset URLs (`?v=` version strings)
 - cPanel-ready `.htaccess`: compression, caching, security headers
-- One-click cPanel Git deployment (`.cpanel.yml`) to a testing folder (`aqyra.com/testing/`). Testing copies are automatically hidden from search engines.
+- One-click cPanel Git deployment (`.cpanel.yml`) to the live site at the root of `aqyra.com/`.
 
 ## Requirements
 
 - Any web server that can serve static files
 - For production: Apache with `.htaccess` support (standard on cPanel), which enables the caching, compression, security and `noindex` rules
-- No PHP, database, Composer or Node.js required
+- PHP 7.4 or newer with `mail()` enabled (standard on cPanel) for the forms; no database, Composer or Node.js
 
 ## Running locally
 
@@ -59,11 +59,11 @@ Use any static file server from the project root. For example:
 
 ```bash
 python -m http.server 8000
-# or, if PHP happens to be installed:
+# or, to try the forms too (needs PHP):
 php -S localhost:8000
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:8000>. With the Python server the forms show an error when sent, because `send-form.php` needs PHP. With `php -S` on your own computer they need a mail server to deliver to (`php -d SMTP=… -d smtp_port=…`), so the real test is on the live site.
 
 > Opening `index.html` directly from disk (`file://`) mostly works, but some browsers block web fonts and `localStorage` on `file://` pages. Use a local server for accurate testing.
 >
@@ -77,7 +77,7 @@ aqyra/
 ├── about.html                 # About Us page
 ├── contact.html               # Let's Connect page (contact form + details)
 ├── legal.html                 # Privacy Policy + Disclaimer (also loaded into the pop-up)
-├── docs/                      # Source .docx files for the legal text (not deployed)
+├── send-form.php              # Emails the Let's Connect and Careers forms (see Forms)
 ├── careers.html               # Careers page (expectations + candidate profile form)
 ├── alliances.html             # Alliances page
 ├── global-talent.html         # Global Talent page (four service cards + CTA)
@@ -85,7 +85,7 @@ aqyra/
 ├── data-insight.html          # Solutions 02: full page
 ├── technology-delivery.html   # Solutions 03: full page
 ├── focus-area.html            # Solutions 04: full page
-├── .htaccess                  # Apache config: caching, compression, security, testing noindex
+├── .htaccess                  # Apache config: caching, compression, security, old /testing/ links
 ├── .cpanel.yml                # cPanel Git deployment: which files go to the web folder
 ├── .gitignore
 ├── LICENSE
@@ -119,21 +119,20 @@ The project holds only the images the site uses. Source files (the original artw
 | `SITE HEADER (shared)` | Logo, navigation, theme toggle, mobile menu button |
 | `SECTION 1: HERO` | Headline, statement, "Let's Connect" button, the three cards |
 | `SECTION 2: HOW AQYRA WORKS` | Section heading, statement, the three steps |
-| `SITE FOOTER (shared)` | Divider, logo, footer links, a LinkedIn badge (`.footer-social`), copyright + legal links, script tag |
+| `SITE FOOTER (shared)` | Divider, logo, footer links, a LinkedIn badge (`.footer-social`, opens https://www.linkedin.com/company/aqyra in a new tab), copyright + legal links, script tag |
 
 ### Inner pages: `about.html` and `alliances.html`
 
-**Scenic backgrounds** (`.scene` and the waves in `layout.css`, the others in `pages.css`; colours in `themes.css` so both themes work):
+**Scenic backgrounds** (`.scene` and the waves in `layout.css`, the photo hero in `pages.css`; colours in `themes.css` so both themes work):
 
 | Scene | Used in | What it is |
 | --- | --- | --- |
 | `scene--photo` | Every inner-page hero | A full-bleed photo under a theme-aware veil (details below). |
-| `scene--dawn` | Not used (kept for reuse) | A family of crisp vector landscapes at sunrise (details below). |
 | `scene--mountains` ("waves") | The closing section of every page that has one: Alliances, About Us and Global Talent CTA bands, the four Solutions pages' red CTA card, and the homepage "first step" card | Three solid layered ridges with light crest lines and a warm haze (`--scene-ridge-*` tokens), taking the lower 55% of the section. In a `.cta-band` it sits behind the copy; a section with a card gets `.has-waves` and a `clamp(7rem, 16vw, 10rem)` bottom padding so the waves show below and just behind the card. To add it to another section, copy the `<div class="scene scene--mountains">` block (with its SVG) from `alliances.html` as the section's first child. |
 
 **Photo heroes (every inner page)** (`.scene--photo` + `img.scene__photo` in `pages.css`):
 
-- **Photos:** supplied for the site as 2560×900 banners, made to fit the banner shape (the current set is the "GPT" versions, e.g. `About Us GPT.jpg`). The full-size originals are not committed; only the web versions below are:
+- **Photos:** supplied for the site as 2560×900 banners, made to fit the banner shape The full-size originals are kept outside the project; only the web versions below are committed:
   - About Us: misty mountain ridges under a pastel sky
   - Alliances: a bridge over a misty lake under a clear blue morning sky
   - Global Talent: birds against soft clouds
@@ -149,18 +148,9 @@ The project holds only the images the site uses. Source files (the original artw
 - **Readable text:** `.scene--photo::after` lays a light veil of the page colour over the photo (about 30% in dark mode, 25% in light, thinning towards the bottom), with a stronger soft glow behind the centred copy, so the photos stay clear and bright. The hero kicker, title and lead also get a soft halo in the page colour (`--photo-text-halo`), and over a photo the lead uses the full text colour at weight 500, so the copy reads over bright or busy parts of a photo. The veil colours are `--photo-veil-top`, `-mid`, `-bottom` and `-centre` in `themes.css` (light and dark).
 - **To use another photo:** make it 2560×900 (subject near the centre), export it at 960, 1600 and 2560px wide in WebP and JPEG with the settings above, replace that page's files, set the `<img>` `width`/`height` if the shape differs, and bump `?v=`.
 
-**Dawn hero scenes** (`.scene--dawn` + `svg.dawn`, `--dawn-*` tokens). **No page uses them any more**: every inner-page hero switched to a photo. The styles are kept in `pages.css` and `themes.css` so a scene can be brought back. The extras were: shaded dune faces (`.dawn-shade`), a mirrored lake (`.dawn-reflection`, `.dawn-glint`, `.dawn-ripple`), wave contour lines (`.dawn-contour`), sun rays (`.dawn-ray`), snow caps (`.dawn-snow`) and flocks of birds (`svg.dawn-birds`). Earlier versions of each page in git history have the SVG markup.
-
-- **Crisp but faded:** vector shapes with sharp edges, and each layer fades from its colour into morning mist at its base. Distant layers are paler and warmer (sunlit), nearer ones cooler.
-- **Statements stay in front:** a soft veil of the page colour (`--dawn-veil`) sits behind the headline, and the suns are placed beside the text, not behind it.
-- **Every screen:** `preserveAspectRatio="xMidYMax slice"` keeps the shapes in proportion and anchored to the bottom; the scene fills the lower 60% of the hero.
-- **Birds** (`svg.dawn-birds`, `--dawn-bird`): two thin-stroke flocks drift slowly beside the headline from 1100px. Below that they move into the open sky above the text, and on short phones (under 700px tall) the left flock is hidden so nothing touches the headline. Reduced motion stops the drift.
-- **Sun glow:** set `--sun-x` / `--sun-y` on the scene element (inline style) to line the sky glow up with the SVG sun.
-- **Regenerating:** the shapes came from a small script (midpoint-displacement ridges, generated pines). To change a scene, edit its `<svg class="dawn">` in the page, or swap it for a photo by giving `.scene` a background image.
-
 Both use the same header and the same footer as the homepage, but load `pages.css` instead of `home.css`. **Every page has an identical header and footer**: copy any change to every `.html` file.
 
-The page hero (`.page-hero`) is a **compact banner, not a full screen** (only the homepage hero fills the screen). The hero **runs under the transparent navbar**: `margin-top: calc(-1 * var(--header-h))` pulls it up behind the sticky header, and the same amount is added to its top padding so the copy stays centred in the area below the navbar (the homepage is not affected). From 640px every inner page uses the same height rule: `min-height: max(28.2rem + var(--header-h), 100vw * 900 / 2560)`, i.e. about 450px below the navbar (the reference design's 375px plus 20%), and never less than the photos' 2560×900 shape, so the whole photo shows from top to bottom at every width (about 560px in all at 1440, 675px at 1920, 900px at 2560) with 2.5rem padding top and bottom, and the text centred vertically and horizontally. It's a `min-height`, so longer copy (or the star stacked below the text on tablets) makes it grow instead of overflowing. On phones (below 640px) there's no fixed height: the hero wraps its content with `clamp(4.25rem, 10vh, 5.5rem)` padding (roughly 20% taller than the copy alone needs), and `.page-hero__inner` adds `--container-pad` side padding, matching the homepage hero's margins. To change the height, edit `min-height` in the `@media (min-width: 640px)` rule after `.page-hero` in `pages.css`. For background photos, about 900px tall (twice the display height, for sharp high-resolution screens) and at least 2560px wide works well; keep the subject near the centre, since phones crop the sides.
+The page hero (`.page-hero`) is a **compact banner, not a full screen** (only the homepage hero fills the screen). The hero **runs under the transparent navbar**: `margin-top: calc(-1 * var(--header-h))` pulls it up behind the sticky header, and the same amount is added to its top padding so the copy stays centred in the area below the navbar (the homepage is not affected). From 640px every inner page uses the same height rule: `min-height: max(28.2rem + var(--header-h), 100vw * 900 / 2560)`, i.e. about 450px below the navbar (the reference design's 375px plus 20%), and never less than the photos' 2560×900 shape, so the whole photo shows from top to bottom at every width (about 560px in all at 1440, 675px at 1920, 900px at 2560) with 2.5rem padding top and bottom, and the text centred vertically and horizontally. It's a `min-height`, so longer copy (or the star stacked below the text on tablets) makes it grow instead of overflowing. On phones (below 640px) there's no fixed height: the hero wraps its content with `clamp(4.25rem, 10vh, 5.5rem)` padding (roughly 20% taller than the copy alone needs), and `.page-hero__inner` adds `--container-pad` side padding, matching the homepage hero's margins. To change the height, edit `min-height` in the `@media (min-width: 640px)` rule after `.page-hero` in `pages.css`. **Shorter variant (trial):** adding `page-hero--short` to the section makes the banner 10% less tall at every width (`calc(0.9 * …)` from 640px; smaller padding on phones). Only About Us uses it for now; the photo stays anchored to its bottom edge, so wide screens trim a little of the sky at the top. To roll it out, add the class to the other pages' `<section class="page-hero">`. For background photos, about 900px tall (twice the display height, for sharp high-resolution screens) and at least 2560px wide works well; keep the subject near the centre, since phones crop the sides.
 
 | Page | Sections (in order) |
 | --- | --- |
@@ -174,10 +164,15 @@ The page hero (`.page-hero`) is a **compact banner, not a full screen** (only th
 | `focus-area.html` | Same layout as the other Solutions pages: `PAGE HERO` (red page name, "More capability. More control. / A smarter way forward.", photo: frosted trees + star) · `FOUR PRACTICAL WAYS` (4 practice rows, each with a small pill under its title) · `TALK. ASSESS. RECOMMEND. DECIDE.` (4 rows) · `CTA` (red card, "Talk Through the Work →" opens Let's Connect, no area preselected) |
 | `careers.html` | `PAGE HERO` (photo: summer meadow + star + "Get Started" button to the form) · `WHAT YOU CAN EXPECT` (4 cards with a red top edge) · `INTRODUCE YOURSELF` (centred profile form) |
 
-**Email forms** (Let's Connect and Careers, handled by section 4 of `main.js`):
+**Forms** (Let's Connect and Careers: `send-form.php`, plus section 4 of `main.js`):
 
-- **Configured in the HTML:** `data-mailto-form` turns the handler on, and `data-mailto` sets the recipient. The subject is built from `data-subject-prefix` / `data-subject-tag` / `data-subject-field`. Each required field carries its own message in `data-error="…"`.
-- **Careers form:** first and last name, email, phone (country code + number, same picker as Let's Connect), primary skill, preferred location and résumé. Required: names, email, primary skill. The subject is "Candidate profile: <primary skill>". A file can't travel in a `mailto:` link, so if a résumé is chosen the confirmation asks the visitor to attach it in their email app.
+- **How they send:** both forms post to `send-form.php`, which emails the submission through the hosting account's own mail server (cPanel's Exim, via PHP `mail()`). With JavaScript the form is checked first, then sent in the background: the button shows "Sending…" and the answer appears under it, and the form clears on success. Without JavaScript the form posts normally and `send-form.php` shows a small thank-you page with a link back.
+- **Recipients:** `hello@aqyra.com` (in `FORM_RECIPIENTS` at the top of `send-form.php`), **plus every address in `aqyra-form-recipients.txt`**, a plain text file in the folder *above* the web root, i.e. `/home/<cpanel-user>/aqyra-form-recipients.txt`. One address per line; lines starting with `#` are ignored. It lives outside the website and outside this public repository, so personal addresses are never published, and deploys don't touch it. To add or remove a recipient, edit that file in cPanel File Manager (no deploy needed).
+- **The email:** from "AQYRA Website" `<hello@aqyra.com>` (`MAIL_FROM`; it must be an aqyra.com address so it isn't marked as spam), with **Reply-To set to the visitor**, so pressing Reply answers them. Subjects: Let's Connect `[Area] Subject` (or `[Area] Message from <name>`); Careers `Candidate profile: <primary skill> (<name>)`. The body lists every filled field ("Phone number: +91 98765 43210") and the message.
+- **Careers résumé:** attached to the email. PDF, DOC, DOCX, RTF or TXT, up to 5 MB (checked in the browser and again on the server). If the host's PHP upload limit is lower than 5 MB, raise `upload_max_filesize` and `post_max_size` in cPanel **MultiPHP INI Editor**.
+- **Spam protection:** a hidden "website" field that only bots fill in (they get a fake "thank you" and nothing is sent), and at most 5 submissions per visitor every 10 minutes. Header injection is blocked (the visitor's email must be a single valid address).
+- **Configured in the HTML:** `action="send-form.php"`, `method="post"`, `enctype="multipart/form-data"`, a hidden `<input name="form" value="contact|careers">`, and `data-email-form` to turn on the JavaScript. Each required field carries its own message in `data-error="…"`; the résumé input sets `data-max-bytes`. Field names (`first_name`, `email`, …) must match the `FORMS` list in `send-form.php`: when adding a field, add it to both.
+- **Careers form:** first and last name, email, phone (country code + number, same picker as Let's Connect), primary skill, preferred location and résumé. Required: names, email, primary skill.
 
 **Let's Connect form** (`contact.html`):
 
@@ -191,7 +186,6 @@ The page hero (`.page-hero`) is a **compact banner, not a full screen** (only th
   - the email shows "Phone number: +91 98765 43210"; no phone line is sent when the number is empty
   - the countries live in the `<select id="phone-country">` (each `<option value="ISO" data-dial="+code">`); without JavaScript that native dropdown is shown instead. The same list is copied into `contact.html` and `careers.html`: to add or fix a country, edit its `<option>` in both.
 - **Validation:** submitting shows a red message under each missing or invalid field (`.field__error`), marks it `aria-invalid`, and moves focus to the first problem. Messages clear as the visitor fixes each field.
-- **Sending:** the site is static, so a valid form opens the visitor's **email app** with a message to `hello@aqyra.com` already filled in (subject `[Area] Subject`, plus name, email, phone and message), and a confirmation note appears. Without JavaScript, the form's `mailto:` action does the same, unformatted. To send straight from the page instead, point the form's `action` at a form service or a server script and remove the handler in `main.js`.
 - **Preselected area:** `contact.html?area=alliances` (used by "Request Our Partner Agreement") preselects "Request Partner Agreement" and fills the subject. `contact.html?area=talent` (used by "Let's Talk" on Global Talent) preselects "Global Talent". The Solutions pages' buttons use `?area=business`, `?area=data`, `?area=technology` and `?area=focus` (Our Focus Areas' "Talk Through the Work").
 - **Area options** live in the `<select id="area">` in `contact.html`. If you change an option's text, update the `AREA_PRESETS` mapping in `main.js` too.
 - Every "Let's Connect" and "Start a conversation" link on the site points to `contact.html`.
@@ -230,7 +224,7 @@ All content lives directly in `index.html`:
 
 ### Legal pop-up (Privacy Policy and Disclaimer)
 
-- **Where the text lives:** only in `legal.html`, as two `<article data-legal-doc="privacy|disclaimer">` blocks. They were converted word for word from `docs/Privacy Policy CONTENT.docx` and `docs/Disclaimer CONTENT.docx` (headings, sub-headings, bullet lists, the contact block). To change the text, edit those articles; every page picks the change up.
+- **Where the text lives:** only in `legal.html`, as two `<article data-legal-doc="privacy|disclaimer">` blocks. They were converted word for word from the client's Word files `Privacy Policy CONTENT.docx` and `Disclaimer CONTENT.docx`, which are no longer in the project but remain in the git history before 1.0.0 (headings, sub-headings, bullet lists, the contact block). To change the text, edit those articles; every page picks the change up.
 - **Links:** any link with `data-legal-open="privacy"` or `data-legal-open="disclaimer"` and `href="legal.html#privacy-policy"` / `#disclaimer`. Today: the footer links on every page and the note under the Let's Connect form.
 - **Pop-up (section 5 of `main.js`):** on the first click (prefetched on hover / focus) `legal.html` is fetched and both documents go into a `<dialog>`: company name, title and "Last updated" in the header, **Privacy Policy | Disclaimer** tabs side by side (arrow keys switch), a scrolling body with the collapsible "In this document" contents, and a Close button. Escape, the ✕, Close or a click on the dimmed backdrop close it, and focus returns to the link. The page behind doesn't scroll. The Privacy Policy link inside the Disclaimer switches tabs; "Section 17" links jump to the contact section.
 - **Fallback:** without JavaScript, or if the fetch fails, the links open `legal.html`, a normal page with both documents.
@@ -450,7 +444,7 @@ Pages are separate HTML files. The header and footer are **copied into each page
 
 ## Deploying to cPanel
 
-The site is first deployed to **https://aqyra.com/testing/** for review. The main site at aqyra.com is not touched. Once approved, it moves to the domain root.
+The site is served from the root of **https://aqyra.com/**. (Until version 1.0.0 it was deployed to a review copy at aqyra.com/testing/.)
 
 ### Where aqyra.com lives on the server
 
@@ -463,23 +457,15 @@ On this hosting account, **aqyra.com is an addon domain**. Its web root (documen
 
 All deployment paths below use `aqyra.com/`, never `public_html/`. To confirm a domain's web root, open cPanel **Domains** and look at the *Document Root* column.
 
-### Testing copy: what is different
-
-- When the site is served under `/testing/`, `.htaccess` sends an `X-Robots-Tag: noindex, nofollow` header, so search engines don't index it. It uses an Apache `<If>` on the request path.
-- Served from the domain root, the header is not sent, so going live needs **no code change**.
-- All asset paths are relative, so the same files work in `/testing/` and at the root.
-- The `testing/` folder has its own `.htaccess`. Its rewrite rules replace the parent's, so the main site's `.htaccess` does not interfere.
-
 ### Option A: cPanel Git Version Control (recommended)
 
 The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells cPanel which files to copy:
 
-- **Copied:** `index.html`, `.htaccess`, `assets/`
-- **Target folder:** `$HOME/aqyra.com/testing/`
-- **Never copied:** docs, `.git` and anything else not listed
-- **Cleaned up:** each deploy also deletes `index.php` and `includes/` left in `aqyra.com/testing/` by the old PHP version. This step is hard-coded to the testing folder only.
+- **Copied:** the eleven `.html` pages, `send-form.php`, `.htaccess` and `assets/`
+- **Target folder:** `$HOME/aqyra.com/`
+- **Never copied:** README, CHANGELOG, LICENSE, `.git` and anything else not listed
 
-**First-time setup**
+**First-time setup** (skip if the repository already exists in cPanel)
 
 1. In cPanel, open **Git™ Version Control** and click **Create**.
 2. Fill in the form:
@@ -488,8 +474,7 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
    - **Repository Path:** `repositories/aqyra`. This must be outside any web root (`aqyra.com/`, `public_html/`), so the source files are never public.
    - **Repository Name:** `aqyra`
 3. Click **Create**.
-4. Click **Manage** next to the repository, open the **Pull or Deploy** tab, and click **Deploy HEAD Commit**. This creates `aqyra.com/testing/` and copies the site into it.
-5. Visit **https://aqyra.com/testing/**.
+4. Click **Manage** next to the repository, open the **Pull or Deploy** tab, and click **Deploy HEAD Commit**.
 
 **Publishing later changes**
 
@@ -497,42 +482,41 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 2. In cPanel, go to **Git Version Control → Manage → Pull or Deploy**.
 3. Click **Update from Remote**, then **Deploy HEAD Commit**.
 
-> The deploy copies and overwrites files, but it does not delete files that were removed from the repository. If you delete or rename a file in the repo, delete the old copy in `aqyra.com/testing/` with File Manager.
+> The deploy copies and overwrites files, but it does not delete files that were removed from the repository. If you delete or rename a file in the repo, delete the old copy in `aqyra.com/` with File Manager.
 
 ### Option B: Manual upload (File Manager)
 
 1. On GitHub, click **Code → Download ZIP** and extract it on your computer.
 2. Make a ZIP containing only the `.html` pages (all `.html` pages in the project root), `.htaccess` and `assets/`. Make sure `.htaccess` is included, since hidden files are easy to miss.
-3. In cPanel **File Manager**, create `aqyra.com/testing/`, upload the ZIP into it, then right-click it, choose **Extract**, and delete the ZIP.
+3. In cPanel **File Manager**, upload the ZIP into `aqyra.com/`, then right-click it, choose **Extract**, and delete the ZIP.
 4. If you can't see `.htaccess`, open **Settings** and turn on **Show Hidden Files (dotfiles)**.
-5. If the folder still has `index.php` or `includes/` from the old PHP version, delete them.
+
+### Going live on aqyra.com (one time)
+
+1. **Back up** the current contents of `aqyra.com/` (cPanel **Backup**, or select everything in File Manager and **Compress** it, then download the ZIP).
+2. **Clear out the old site** in `aqyra.com/`: delete or move the old main-site files and folders (`index.php`, old `.html` pages, the old `.htaccess`, old `includes/`, `css/`, `js/`, `images/` folders, and so on). Keep `testing/` for now, plus anything the host needs (`.well-known/`, `cgi-bin/`).
+3. **Deploy:** in cPanel Git Version Control, click **Update from Remote**, then **Deploy HEAD Commit**. Because `.cpanel.yml` now targets `$HOME/aqyra.com/`, the site is copied to the root.
+4. **Add the form recipients file:** in File Manager, open your home folder (the one that *contains* `aqyra.com/`, not inside it), create `aqyra-form-recipients.txt`, and put the extra recipient address in it (one per line). `hello@aqyra.com` always receives the forms without it.
+5. **Check** https://aqyra.com/ (see the checks below), including sending a test message from Let's Connect and Careers.
+6. **Delete `aqyra.com/testing/`.** Once it is gone, the root `.htaccess` sends any old `aqyra.com/testing/…` link to the same page on the live site with a permanent (301) redirect. (While the folder exists, its own `.htaccess` takes over and the redirect does not run.)
 
 ### After deploying: checks
 
-- Open https://aqyra.com/testing/ (cPanel adds the trailing slash automatically). Check:
+- Open https://aqyra.com/ and click through every page. Check:
   - the theme toggle and both logos
-  - the mobile menu
-  - in the browser dev tools Network tab, the page response includes `X-Robots-Tag: noindex, nofollow`
-- **Optional, to keep the testing copy private:** use cPanel **Directory Privacy** on `aqyra.com/testing` to add a password. Directory Privacy writes its rules into `testing/.htaccess`, and each deploy overwrites that file, so open Directory Privacy and save again after every deploy.
-
-### Going live on aqyra.com
-
-1. Back up the current contents of `aqyra.com/` (cPanel **Backup**, or download a copy in File Manager).
-2. Remove or move the old main-site files that would conflict: `index.html` / `index.php`, the old `.htaccess`, and so on.
-3. In `.cpanel.yml`, change `DEPLOYPATH` to `$HOME/aqyra.com/`, then commit and push.
-4. In cPanel, click **Update from Remote**, then **Deploy HEAD Commit**.
-5. Check https://aqyra.com/: no `X-Robots-Tag` header should be present.
-6. Delete `aqyra.com/testing/`, or keep it as a staging copy. It stays hidden from search engines automatically.
+  - the mobile menu, the header Solutions menu and the footer Solutions drop-up
+  - the hero photos
+  - send a test from Let's Connect and from Careers (with a small PDF): both addresses should receive it, and Reply should go to the address typed in the form. If nothing arrives, check spam, then cPanel **Track Delivery**.
+  - in the browser dev tools Network tab, the page response has **no** `X-Robots-Tag` header
+- Open https://aqyra.com/testing/: it should land on https://aqyra.com/.
 
 ### Troubleshooting
 
-- **500 Internal Server Error right after upload:** the host may not allow some `.htaccess` directives:
-  - remove the `Options -Indexes` line first
-  - if the error continues, the server may be older than Apache 2.4 (no `<If>` support). Remove the `<If …> … </If>` block.
+- **500 Internal Server Error right after upload:** the host may not allow some `.htaccess` directives. Remove the `Options -Indexes` line first.
 - **Deploy button greyed out in cPanel:** cPanel deploys only when the repository has a committed `.cpanel.yml` and a clean working tree. Click **Update from Remote** first.
-- **Old CSS/JS still showing:** check that the `?v=` version in `index.html` was bumped (see [Cache-busting versions](#cache-busting-versions)), then hard-refresh (Ctrl+F5).
-- **The old PHP site still appears:** `index.php` is still in the folder. Deploy again (the deploy removes it), or delete it in File Manager. `.htaccess` serves `index.html` first in any case.
-- **aqyra.com/testing/ shows a 404 or an endless loading screen:** the files are not in aqyra.com's web root. The old site's 404 page loads its scripts with relative paths, which break under `/testing/`, so its loading screen never hides. Check that `aqyra.com/testing/index.html` exists. If the files ended up in `public_html/testing/` instead, that is the wrong domain's folder: delete it, check `DEPLOYPATH` in `.cpanel.yml`, and deploy again.
+- **Old CSS/JS still showing:** check that the `?v=` version in every page was bumped (see [Cache-busting versions](#cache-busting-versions)), then hard-refresh (Ctrl+F5).
+- **The old site still appears:** an old `index.php` (or other index file) is still in `aqyra.com/`. Delete it in File Manager. `.htaccess` serves `index.html` first in any case.
+- **The site ended up in `public_html/`:** that is the wrong domain's folder. Delete the copy there, check `DEPLOYPATH` in `.cpanel.yml`, and deploy again.
 
 ## Conventions
 
@@ -547,15 +531,14 @@ The repository is public, so cPanel can clone it directly. `.cpanel.yml` tells c
 ## Known placeholders / to do
 
 - [ ] The hero cards point to `#`. Update the `href`s in every page once the targets exist.
-- [ ] The scenic backgrounds are inline SVG/CSS illustrations, not photos: the dawn scenes in the four inner-page heroes, the About Us CTA (sea) and the Alliances CTA (mountain ridges). To use photos, replace the `scene` element with an image and keep text contrast in both themes.
-- [ ] The footer LinkedIn badge points to `#`. Add the AQYRA LinkedIn page URL (every page's footer).
+- [x] The footer LinkedIn badge links to the AQYRA LinkedIn page (new tab).
 - [ ] No favicon yet.
-- [ ] Go live at the domain root: see [Going live on aqyra.com](#going-live-on-aqyracom).
+- [ ] Go live at the domain root: see [Going live on aqyra.com](#going-live-on-aqyracom) (the code side is done in 1.0.0).
 - [x] About Us, Alliances, Global Talent, Let's Connect and Careers pages.
 - [x] Solutions menu and the four Solutions pages; all four are complete.
 - [x] Privacy Policy and Disclaimer (pop-up + `legal.html`).
-- [ ] Both forms send through the visitor's email app, and the Careers résumé has to be attached by hand. For direct sending and file uploads, connect a form service or a server script.
-- [ ] Confirm the email address for candidate profiles. The Careers form uses `hello@aqyra.com`, as the design gave none.
+- [x] Both forms send straight from the site through cPanel's mail server (`send-form.php`), with the résumé attached.
+- [x] Recipients confirmed: `hello@aqyra.com` plus a second address, which goes in `aqyra-form-recipients.txt` on the server (see Forms).
 - [ ] Confirm the "How can we help?" options. They weren't in the design, so they currently use the site's service areas.
 
 ## Changelog

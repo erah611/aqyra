@@ -2,20 +2,14 @@
 # cPanel Git Version Control deployment
 # (cPanel → Git Version Control → Manage → Pull or Deploy → "Deploy HEAD Commit")
 #
-# Copies only the files the website needs to the web folder.
-# Docs and .git are never deployed.
+# Copies only the files the website needs to the live site, https://aqyra.com/.
+# README, CHANGELOG, LICENSE and .git are never deployed.
 #
 # aqyra.com is an addon domain: its web root is $HOME/aqyra.com/ (NOT public_html,
 # which belongs to the account's primary domain).
-#
-# TESTING:  $HOME/aqyra.com/testing/   → https://aqyra.com/testing/
-# GO LIVE:  change DEPLOYPATH to $HOME/aqyra.com/  (see README → Deploying to cPanel)
+# Before the first deploy here, back up and clear the old site (README → Going live).
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/aqyra.com/testing/
-    - /bin/mkdir -p $DEPLOYPATH
-    # Remove files left over from the old PHP version of the testing copy.
-    # Deliberately hard-coded to the testing folder, so it can never touch the domain root.
-    - /bin/rm -rf $HOME/aqyra.com/testing/includes $HOME/aqyra.com/testing/index.php
+    - export DEPLOYPATH=$HOME/aqyra.com/
     # Every page must be listed here, or it will not be deployed.
-    - /bin/cp -R index.html about.html alliances.html global-talent.html business-consulting.html data-insight.html technology-delivery.html focus-area.html careers.html contact.html legal.html .htaccess assets $DEPLOYPATH
+    - /bin/cp -R index.html about.html alliances.html global-talent.html business-consulting.html data-insight.html technology-delivery.html focus-area.html careers.html contact.html legal.html send-form.php .htaccess assets $DEPLOYPATH

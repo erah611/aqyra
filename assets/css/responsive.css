@@ -124,14 +124,6 @@
     .expect-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    /* Global Talent: second flock in the open sky above the headline */
-    .dawn-birds--right {
-        display: block;
-        top: 9%;
-        right: 10%;
-        width: clamp(4rem, 9vw, 6rem);
-    }
 }
 
 /* ---------- ≥ 900px: steps become a horizontal timeline ----------------- */
@@ -311,19 +303,6 @@
 }
 
 @media (min-width: 1100px) {
-    /* Global Talent: flocks either side of the headline, as in the mockup */
-    .dawn-birds--left {
-        top: 36%;
-        left: 4%;
-        width: clamp(9rem, 20vw, 19rem);
-    }
-
-    .dawn-birds--right {
-        top: 31%;
-        right: 12%;
-        width: clamp(4rem, 7.5vw, 7rem);
-    }
-
     :root {
         --fs-h1: clamp(2.75rem, min(0.9rem + 3.4vw, 9vh), 4rem);
         --header-bar: 3.5rem;   /* pill nav: 0.375rem padding x2 + 2.75rem CTA */
