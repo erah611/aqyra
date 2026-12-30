@@ -13,9 +13,9 @@
        full-height one). It slides up under the transparent sticky header
        (negative margin of --header-h), so the photo fills the space behind
        the navbar too; the extra top padding keeps the copy centred in the
-       area below the navbar. On phones the height follows the copy; this
-       padding makes it about 20% taller than the copy alone needs. */
-    --page-hero-pad: clamp(4.25rem, 10vh, 5.5rem);
+       area below the navbar. On phones the height follows the copy, with
+       this padding above and below it. */
+    --page-hero-pad: clamp(2rem, 6vh, 3.25rem);
 
     position: relative;
     isolation: isolate;
@@ -29,26 +29,13 @@
     text-align: center;
 }
 
-/* From 640px: about 450px below the navbar (the reference design's 375px
-   plus 20%), and never less than the photos' 2560×900 shape, so the whole
-   photo shows from top to bottom at every width (narrower screens trim the
-   sides instead). min-height, so taller copy still fits. */
+/* From 640px: 90% of the earlier banner, which was about 450px below the
+   navbar and never less than the photos' 2560×900 shape. The photo keeps
+   its bottom edge (object-position), so wide screens trim a little sky at
+   the top and narrower ones trim the sides. min-height, so taller copy
+   still fits. */
 @media (min-width: 640px) {
     .page-hero {
-        --page-hero-pad: 2.5rem;
-        min-height: max(28.2rem + var(--header-h), 100vw * 900 / 2560);
-    }
-}
-
-/* Shorter banner (trial on About Us): 10% less tall at every width.
-   The photo stays anchored to its bottom edge, so only its top is trimmed
-   on wide screens. Phones: less padding around the copy instead. */
-.page-hero--short {
-    --page-hero-pad: clamp(2rem, 6vh, 3.25rem);
-}
-
-@media (min-width: 640px) {
-    .page-hero--short {
         --page-hero-pad: 2rem;
         min-height: calc(0.9 * max(28.2rem + var(--header-h), 100vw * 900 / 2560));
     }

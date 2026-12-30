@@ -11,9 +11,9 @@ Add new entries under **[Unreleased]** as you make changes. When a set of change
 - **Forms send straight from the site** through cPanel's mail server: new `send-form.php` (added to the deploy in `.cpanel.yml`). Let's Connect and Careers no longer open the visitor's email app; the form is checked, sent in the background ("Sending…"), and a thank-you or error message appears under the button. The Careers résumé (PDF, Word, RTF or text, up to 5 MB) is attached to the email. Reply-To is the visitor. Works without JavaScript too (a small thank-you page).
   - **Recipients:** `hello@aqyra.com`, plus any address in `aqyra-form-recipients.txt` in the server's home folder (outside the website and the public repository; see README → Forms).
   - **Spam protection:** a hidden trap field, at most 5 submissions per visitor every 10 minutes, and header-injection checks.
-- **About Us: shorter banner (trial).** New `page-hero--short` modifier makes the hero 10% less tall at every width (e.g. 561 → 505px at 1440, 675 → 608px on a 390px phone); the photo keeps its bottom edge, trimming a little sky on wide screens. Only About Us uses it so far.
 
 ### Changed
+- **Shorter hero banners on every inner page** (About Us first as a trial, now all nine: About Us, Alliances, Global Talent, the four Solutions pages, Careers, Let's Connect). 10% less tall at every width: 561 → 505px at 1440, 675 → 608px at 1920, 541 → 487px at 1024, and about 10% less on phones (smaller padding around the copy). The photo keeps its bottom edge, so wide screens trim a little sky at the top. Careers at tablet width shrinks a little less (about 6%), because its "Get Started" button needs the room. This is now the default `.page-hero` rule; the trial `page-hero--short` class is gone. The homepage is unchanged. Asset version bumped to `?v=1.0.2`.
 - **Footer LinkedIn badge** now opens https://www.linkedin.com/company/aqyra in a new tab (`target="_blank" rel="noopener noreferrer"`, labelled "opens in a new tab"), on every page.
 - Asset version bumped to `?v=1.0.1`.
 
