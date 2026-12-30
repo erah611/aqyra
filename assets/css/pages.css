@@ -92,43 +92,7 @@
    inline SVG / child elements.
    ========================================================================== */
 
-.scene {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-/* Mountains: warm haze above layered, misty ridges ---------------------- */
-
-.scene--mountains {
-    background:
-        radial-gradient(ellipse 45% 35% at 12% 48%, var(--scene-glow), transparent 70%),
-        radial-gradient(ellipse 40% 32% at 88% 42%, var(--scene-glow), transparent 70%),
-        linear-gradient(180deg, transparent 22%, var(--scene-glow-soft) 48%, transparent 85%);
-}
-
-.scene__ridges {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: clamp(10rem, 45%, 26rem);  /* stays in the lower part of a full-screen hero */
-    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
-}
-
-/* Solid, clearly separated layers, each with a light crest line */
-.scene__ridges path {
-    stroke: var(--scene-ridge-crest);
-    stroke-width: 1.5;
-    vector-effect: non-scaling-stroke;   /* even line despite the stretched viewBox */
-}
-
-.scene__ridge--far  { fill: var(--scene-ridge-far); }
-.scene__ridge--mid  { fill: var(--scene-ridge-mid); }
-.scene__ridge--near { fill: var(--scene-ridge-near); }
+/* .scene and the waves (.scene--mountains) live in layout.css: shared with the homepage */
 
 /* Dawn scenes: the inner-page hero backgrounds ---------------------------
    One family of crisp vector landscapes at sunrise (About: alpine peaks,
@@ -197,6 +161,18 @@
     background:
         radial-gradient(ellipse 46% 36% at 50% 52%, var(--photo-veil-centre), transparent 100%),
         linear-gradient(180deg, var(--photo-veil-top) 0%, var(--photo-veil-mid) 55%, var(--photo-veil-bottom) 100%);
+}
+
+/* The veil is light, so the hero copy carries its own soft halo (theme colour)
+   to stay readable over bright or detailed parts of a photo. */
+.page-hero:has(.scene--photo) :is(.page-hero__kicker, .page-hero__title, .page-hero__lead) {
+    text-shadow: var(--photo-text-halo);
+}
+
+/* Over a photo the lead uses the full text colour (not the softer body grey) */
+.page-hero:has(.scene--photo) .page-hero__lead {
+    color: var(--color-text);
+    font-weight: 500;
 }
 
 /* ==========================================================================
@@ -564,44 +540,6 @@
     font-style: normal;
 }
 
-/* Sea: sunset glow on the horizon over streaked water -------------------- */
-
-.scene--sea {
-    --horizon: 66%;
-
-    background:
-        radial-gradient(ellipse 18% 9% at 30% var(--horizon), var(--scene-sun), transparent 75%),
-        radial-gradient(ellipse 70% 28% at 50% var(--horizon), var(--scene-glow), transparent 72%),
-        linear-gradient(180deg, transparent 25%, var(--scene-glow-soft) calc(var(--horizon) - 6%), transparent var(--horizon));
-}
-
-.scene__water {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: var(--horizon);
-    bottom: 0;
-    background:
-        repeating-linear-gradient(180deg, var(--scene-water-line) 0 1px, transparent 1px 5px),
-        linear-gradient(180deg, var(--scene-water) 0%, transparent 100%);
-    filter: blur(0.6px);
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
-}
-
-/* Sun glint on the water, under the glow */
-.scene__water::before {
-    content: "";
-    position: absolute;
-    left: 30%;
-    top: 0;
-    width: 16%;
-    height: 40%;
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse 50% 60% at 50% 0%, var(--scene-sun), transparent 70%);
-    opacity: 0.7;
-}
-
 /* ==========================================================================
    Sections: separated by a thin rule inside the container
    ========================================================================== */
@@ -609,6 +547,16 @@
 .page-section__inner {
     padding-block: clamp(3rem, 7vw, 5rem);
     border-top: 1px solid var(--color-line);
+}
+
+/* Solutions pages: the practice list already ends on a rule, so its section
+   adds no bottom padding and the next section needs no second rule */
+.page-section:has(.practice-list) .page-section__inner {
+    padding-bottom: 0;
+}
+
+.page-section:has(.practice-list) + .page-section .page-section__inner {
+    border-top: 0;
 }
 
 .section-intro {
@@ -696,6 +644,11 @@
 
 .models {
     margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+/* The last model ends the section: no extra padding stacked on the section's own */
+.model:last-child {
+    padding-bottom: 0;
 }
 
 .model {
@@ -822,13 +775,6 @@
     margin-top: var(--space-6);
 }
 
-.cta-band .scene--mountains .scene__ridges {
-    height: 55%;
-}
-
-.cta-band .scene--sea {
-    --horizon: 72%;
-}
 
 /* ==========================================================================
    Buttons used on inner pages
@@ -1070,7 +1016,7 @@
 
 /* CTA band without scenery: even padding, no top rule */
 .cta-band--plain .cta-band__inner {
-    padding-block: var(--space-4) clamp(3.5rem, 8vw, 5.5rem);
+    padding-block: var(--space-4) clamp(7rem, 16vw, 10rem);
     border-top: 0;
 }
 
@@ -1176,7 +1122,7 @@
 
 /* Red CTA card before the footer */
 .page-section--cta {
-    padding-bottom: clamp(3rem, 7vw, 5rem);
+    padding-bottom: clamp(7rem, 16vw, 10rem);   /* room for the waves (layout.css) */
 }
 
 .cta-card {

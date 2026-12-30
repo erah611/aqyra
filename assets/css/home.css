@@ -247,7 +247,7 @@
    ========================================================================== */
 
 .first-step {
-    padding-bottom: var(--space-9);
+    padding-bottom: clamp(7rem, 16vw, 10rem);   /* room for the waves (layout.css) */
 }
 
 /* Soft, raised card with a faint brand glow rising from the bottom */

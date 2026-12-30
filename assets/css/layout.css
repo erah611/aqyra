@@ -302,6 +302,7 @@
 
 .site-footer {
     padding-block: var(--space-9) var(--space-7);
+    overflow-x: clip;   /* the hidden Solutions panel never adds a sideways scroll */
 }
 
 .site-footer__inner {
@@ -341,6 +342,237 @@
 .footer-social__link:hover,
 .site-footer__legal-link:hover {
     color: var(--color-accent);
+}
+
+/* Footer Solutions: a small panel that opens upwards from "Solutions" ------
+   The four items sit side by side from 900px (2 × 2 below), split by thin rules;
+   a caret points down at the link; the items fade in one after another, a
+   red line grows under the hovered one and its arrow slides. Opens on hover (mouse), tap or keyboard via
+   .is-open (main.js section 2c); without JavaScript, on hover / focus.
+   --shift (set by main.js) nudges the panel inside narrow screens. */
+.footer-menu {
+    position: relative;
+}
+
+.footer-menu__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--fs-sm);
+    color: var(--color-text-body);
+    cursor: pointer;
+    transition: color var(--duration) var(--ease);
+}
+
+.footer-menu__toggle:hover,
+.footer-menu__toggle.is-current,
+.footer-menu.is-open > .footer-menu__toggle {
+    color: var(--color-accent);
+}
+
+.footer-menu__caret {
+    width: 0.5625rem;
+    height: 0.375rem;
+    fill: currentColor;
+    transition: rotate var(--duration) var(--ease);
+}
+
+.footer-menu.is-open .footer-menu__caret {
+    rotate: 180deg;
+}
+
+.footer-menu__panel {
+    --shift: 0px;
+
+    position: absolute;
+    z-index: 20;
+    bottom: calc(100% + 0.875rem);
+    left: 50%;
+    width: max-content;
+    max-width: calc(100vw - 1.5rem);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card-hover);
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(calc(-50% + var(--shift)), 0.5rem) scale(0.97);
+    transform-origin: 50% 100%;
+    transition: opacity 0.2s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s;
+}
+
+/* Caret under the panel, pointing at "Solutions" (stays on it when shifted) */
+.footer-menu__panel::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: calc(50% - var(--shift));
+    width: 0.75rem;
+    height: 0.75rem;
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Invisible bridge, so the pointer can travel from "Solutions" up to the panel */
+.footer-menu__panel::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 1rem;
+}
+
+.footer-menu.is-open > .footer-menu__panel,
+.no-js .footer-menu:hover > .footer-menu__panel,
+.no-js .footer-menu:focus-within > .footer-menu__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(calc(-50% + var(--shift)), 0) scale(1);
+    transition-delay: 0s;
+}
+
+.footer-menu__list {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+}
+
+/* 2 × 2: a rule between the columns and between the rows */
+.footer-menu__list > li:nth-child(even) {
+    border-left: 1px solid var(--color-line);
+}
+
+.footer-menu__list > li:nth-child(n + 3) {
+    border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 900px) {
+    .footer-menu__list {
+        display: flex;
+    }
+
+    .footer-menu__list > li:nth-child(n) {
+        border-top: 0;
+        border-left: 0;
+    }
+
+    .footer-menu__list > li + li {
+        border-left: 1px solid var(--color-line);
+    }
+}
+
+
+.footer-menu__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.75rem 1.125rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--color-text);
+    white-space: nowrap;
+    transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+/* A red line grows under the hovered (or current) item, from the centre */
+.footer-menu__link::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.3125rem;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-accent);
+    transform: translateX(-50%);
+    transition: width var(--duration) var(--ease);
+}
+
+.footer-menu__link:hover,
+.footer-menu__link:focus-visible {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+}
+
+.footer-menu__link:hover::before,
+.footer-menu__link:focus-visible::before,
+.footer-menu__link[aria-current="page"]::before {
+    width: calc(100% - 2.25rem);
+}
+
+.footer-menu__link[aria-current="page"] {
+    color: var(--color-accent);
+}
+
+.footer-menu__arrow {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    color: var(--color-accent);
+    opacity: 0.45;
+    transition: translate var(--duration) var(--ease), opacity var(--duration) var(--ease);
+}
+
+.footer-menu__link:hover .footer-menu__arrow,
+.footer-menu__link:focus-visible .footer-menu__arrow {
+    opacity: 1;
+    translate: 0.25rem 0;
+}
+
+/* Phones: the panel spans the screen and long titles may wrap */
+@media (max-width: 639px) {
+    .footer-menu__panel {
+        width: calc(100vw - 1.5rem);
+    }
+
+    .footer-menu__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-menu__link {
+        height: 100%;
+        padding: 0.75rem 0.875rem;
+        white-space: normal;
+        line-height: 1.35;
+    }
+}
+
+/* Items rise in one after another as the panel opens */
+.footer-menu__list > li {
+    opacity: 0;
+    translate: 0 0.375rem;
+    transition: opacity 0.25s var(--ease), translate 0.3s var(--ease);
+}
+
+.footer-menu.is-open .footer-menu__list > li,
+.no-js .footer-menu:hover .footer-menu__list > li,
+.no-js .footer-menu:focus-within .footer-menu__list > li {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.footer-menu.is-open .footer-menu__list > li:nth-child(2) { transition-delay: 0.04s; }
+.footer-menu.is-open .footer-menu__list > li:nth-child(3) { transition-delay: 0.08s; }
+.footer-menu.is-open .footer-menu__list > li:nth-child(4) { transition-delay: 0.12s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-menu__panel,
+    .footer-menu__list > li {
+        transition-duration: 0.01ms;
+        transition-delay: 0s !important;
+    }
 }
 
 /* LinkedIn: one small badge (icon + name), centred */
@@ -705,4 +937,65 @@ html.has-legal-modal {
 html.is-loading-legal,
 html.is-loading-legal * {
     cursor: progress;
+}
+
+/* ==========================================================================
+   Waves: the layered-ridge background of the closing sections (shared)
+   Markup: <div class="scene scene--mountains" aria-hidden="true"><svg class="scene__ridges">…3 paths…</svg></div>
+   as the first child of a .cta-band or a .has-waves section.
+   Colours: --scene-* tokens (themes.css).
+   ========================================================================== */
+
+.scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Mountains: warm haze above layered, misty ridges ---------------------- */
+
+.scene--mountains {
+    background:
+        radial-gradient(ellipse 45% 35% at 12% 48%, var(--scene-glow), transparent 70%),
+        radial-gradient(ellipse 40% 32% at 88% 42%, var(--scene-glow), transparent 70%),
+        linear-gradient(180deg, transparent 22%, var(--scene-glow-soft) 48%, transparent 85%);
+}
+
+.scene__ridges {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: clamp(10rem, 45%, 26rem);  /* stays in the lower part of a full-screen hero */
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+/* Solid, clearly separated layers, each with a light crest line */
+.scene__ridges path {
+    stroke: var(--scene-ridge-crest);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;   /* even line despite the stretched viewBox */
+}
+
+.scene__ridge--far  { fill: var(--scene-ridge-far); }
+.scene__ridge--mid  { fill: var(--scene-ridge-mid); }
+.scene__ridge--near { fill: var(--scene-ridge-near); }
+
+/* In a closing section the ridges take the lower 55%, under the copy */
+.cta-band .scene--mountains .scene__ridges,
+.has-waves .scene--mountains .scene__ridges {
+    height: 55%;
+}
+
+/* A closing section with a card (Solutions pages, homepage): the waves show
+   below and just behind the card. Give the section a bottom padding of
+   clamp(7rem, 16vw, 10rem), the same room as the Alliances band
+   (.page-section--cta in pages.css, .first-step in home.css). */
+.has-waves {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
 }

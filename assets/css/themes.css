@@ -90,11 +90,14 @@
     --header-scrolled-shadow: 0 10px 30px -14px rgba(17, 19, 24, 0.22);
     --header-bar-border: rgba(255, 255, 255, 0.6);
 
-    /* Photo hero veils (About Us, pages.css) */
-    --photo-veil-top: rgba(243, 244, 246, 0.5);
-    --photo-veil-mid: rgba(243, 244, 246, 0.5);
-    --photo-veil-bottom: rgba(243, 244, 246, 0.12);
-    --photo-veil-centre: rgba(243, 244, 246, 0.72);
+    /* Photo hero veils (inner-page heroes, pages.css): light overall so the
+       photos stay clear; the centre glow keeps the headline readable */
+    --photo-veil-top: rgba(243, 244, 246, 0.25);
+    --photo-veil-mid: rgba(243, 244, 246, 0.25);
+    --photo-veil-bottom: rgba(243, 244, 246, 0.06);
+    --photo-veil-centre: rgba(243, 244, 246, 0.68);
+    /* Soft halo around the hero copy, so it reads over bright or busy photos */
+    --photo-text-halo: 0 0 2px rgba(243, 244, 246, 0.85), 0 0 14px rgba(243, 244, 246, 0.9), 0 0 32px rgba(243, 244, 246, 0.6);
 }
 
 [data-theme="dark"] {
@@ -169,8 +172,9 @@
     --header-scrolled-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.75);
     --header-bar-border: rgba(255, 255, 255, 0.08);
 
-    --photo-veil-top: rgba(13, 14, 17, 0.6);
-    --photo-veil-mid: rgba(13, 14, 17, 0.6);
-    --photo-veil-bottom: rgba(13, 14, 17, 0.3);
-    --photo-veil-centre: rgba(13, 14, 17, 0.62);
+    --photo-veil-top: rgba(13, 14, 17, 0.3);
+    --photo-veil-mid: rgba(13, 14, 17, 0.3);
+    --photo-veil-bottom: rgba(13, 14, 17, 0.15);
+    --photo-veil-centre: rgba(13, 14, 17, 0.6);
+    --photo-text-halo: 0 1px 2px rgba(13, 14, 17, 0.6), 0 0 14px rgba(13, 14, 17, 0.75), 0 0 32px rgba(13, 14, 17, 0.55);
 }

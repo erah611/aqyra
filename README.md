@@ -123,14 +123,13 @@ The project holds only the images the site uses. Source files (the original artw
 
 ### Inner pages: `about.html` and `alliances.html`
 
-**Scenic backgrounds** (`.scene` in `pages.css`, colours in `themes.css` so both themes work):
+**Scenic backgrounds** (`.scene` and the waves in `layout.css`, the others in `pages.css`; colours in `themes.css` so both themes work):
 
 | Scene | Used in | What it is |
 | --- | --- | --- |
 | `scene--photo` | Every inner-page hero | A full-bleed photo under a theme-aware veil (details below). |
 | `scene--dawn` | Not used (kept for reuse) | A family of crisp vector landscapes at sunrise (details below). |
-| `scene--mountains` | Alliances CTA | Three solid layered ridges with light crest lines (`--scene-ridge-*` tokens). |
-| `scene--sea` | About Us CTA | A sunset glow over streaked water. |
+| `scene--mountains` ("waves") | The closing section of every page that has one: Alliances, About Us and Global Talent CTA bands, the four Solutions pages' red CTA card, and the homepage "first step" card | Three solid layered ridges with light crest lines and a warm haze (`--scene-ridge-*` tokens), taking the lower 55% of the section. In a `.cta-band` it sits behind the copy; a section with a card gets `.has-waves` and a `clamp(7rem, 16vw, 10rem)` bottom padding so the waves show below and just behind the card. To add it to another section, copy the `<div class="scene scene--mountains">` block (with its SVG) from `alliances.html` as the section's first child. |
 
 **Photo heroes (every inner page)** (`.scene--photo` + `img.scene__photo` in `pages.css`):
 
@@ -144,11 +143,11 @@ The project holds only the images the site uses. Source files (the original artw
   - Data & Clear Insight: a calm lake with a misty shoreline
   - Technology & Delivery: a misty farmland view at sunrise
   - Our Focus Areas: a peak above a sea of clouds
-- **Files:** `assets/images/heroes/<page>-hero-{960,1600,2560}.{webp,jpg}`, made from those originals, one set per page (`about`, `alliances`, `business-consulting`, `careers`, `contact`, `data-insight`, `focus-area`, `global-talent`, `technology-delivery`), at JPEG 80 / WebP 78 (the 2560px files are about 15–290 KB). A `<picture>` lets the browser pick the width, WebP first with JPEG as the fallback.
+- **Files:** `assets/images/heroes/<page>-hero-{960,1600,2560}.{webp,jpg}`, made from those originals, one set per page (`about`, `alliances`, `business-consulting`, `careers`, `contact`, `data-insight`, `focus-area`, `global-talent`, `technology-delivery`), saved for full clarity: the 2560px JPEG is the supplied original, unchanged; the 2560px WebP is quality 92; the 1600 and 960px sizes are resized with Lanczos, lightly sharpened (unsharp mask 0.6px / 45%) and saved at JPEG 90 (no colour subsampling) / WebP 90. The WebP files browsers load are about 90–390 KB at 2560px. A `<picture>` lets the browser pick the width, WebP first with JPEG as the fallback.
 - **`sizes`:** `(max-width: 639px) 1900px, (max-width: 1599px) 1600px, 100vw`, not `100vw`. Because the photo covers the banner, it's drawn wider than the screen whenever the banner is relatively tall: up to about 1900px wide on phones (banner up to ~675px tall with the navbar) and about 1600px from 640px up (~560px tall × the 2.84 shape). This keeps it sharp on phones and tablets, which load the 2560px file.
 - **Fit:** `object-fit: cover`, anchored to the bottom (`object-position: var(--photo-pos, 50% 100%)`). The banner is never wider than the photo's shape, so the full height always shows; on narrower screens only the sides are trimmed. To shift a photo, set `style="--photo-pos: X% Y%"` on its `.scene--photo`.
-- **Readable text:** `.scene--photo::after` lays a light veil of the page colour over the photo: even from the top (no dark band under the header, so the sky shows), a little stronger behind the centred copy, and thinning towards the bottom so the scenery shows through. The veil colours are `--photo-veil-top`, `-mid`, `-bottom` and `-centre` in `themes.css` (light and dark).
-- **To use another photo:** make it 2560×900 (subject near the centre), export it at 960, 1600 and 2560px wide in WebP and JPEG, replace that page's files, set the `<img>` `width`/`height` if the shape differs, and bump `?v=`.
+- **Readable text:** `.scene--photo::after` lays a light veil of the page colour over the photo (about 30% in dark mode, 25% in light, thinning towards the bottom), with a stronger soft glow behind the centred copy, so the photos stay clear and bright. The hero kicker, title and lead also get a soft halo in the page colour (`--photo-text-halo`), and over a photo the lead uses the full text colour at weight 500, so the copy reads over bright or busy parts of a photo. The veil colours are `--photo-veil-top`, `-mid`, `-bottom` and `-centre` in `themes.css` (light and dark).
+- **To use another photo:** make it 2560×900 (subject near the centre), export it at 960, 1600 and 2560px wide in WebP and JPEG with the settings above, replace that page's files, set the `<img>` `width`/`height` if the shape differs, and bump `?v=`.
 
 **Dawn hero scenes** (`.scene--dawn` + `svg.dawn`, `--dawn-*` tokens). **No page uses them any more**: every inner-page hero switched to a photo. The styles are kept in `pages.css` and `themes.css` so a scene can be brought back. The extras were: shaded dune faces (`.dawn-shade`), a mirrored lake (`.dawn-reflection`, `.dawn-glint`, `.dawn-ripple`), wave contour lines (`.dawn-contour`), sun rays (`.dawn-ray`), snow caps (`.dawn-snow`) and flocks of birds (`svg.dawn-birds`). Earlier versions of each page in git history have the SVG markup.
 
@@ -203,6 +202,7 @@ The current page's link carries `aria-current="page"`, which shows it in red, in
 
 - **Desktop (from 1100px):** hovering "Solutions" (or clicking it, or pressing Enter on it) opens a four-column panel under the header with a red top edge: title, short text and "Explore →" for Business Consulting, Data & Clear Insight, Technology & Delivery and Our Focus Areas (no numbers). The caret flips and "Solutions" turns red with an underline while it's open. It closes shortly after the pointer leaves, on Escape, on a click outside or when focus moves away. On touch screens a tap toggles it.
 - **Mobile menu:** "Solutions" expands a sub-list of the four titles.
+- **Footer:** "Solutions" opens a small panel **upwards** (`.footer-menu` in `layout.css`, `main.js` section 2c): a frosted card with a red top edge and a caret pointing at the link, with the four Solutions pages **side by side** from 900px wide (split by thin rules; a 2 × 2 grid below 900px, spanning the screen on phones where long titles wrap). A red line grows under the hovered item and marks the current page. With a mouse it opens on hover and closes shortly after the pointer leaves; a tap, Enter or Space toggles it; Escape, a tap outside or tabbing away closes it. The items rise in one after another and each arrow slides on hover. On narrow screens the panel shifts to stay inside the window (the caret stays on "Solutions"). Without JavaScript it opens on hover and focus.
 - **Without JavaScript:** the panel opens on hover / focus on desktop, and the sub-list is always shown in the mobile menu.
 - **Markup:** `<li class="site-nav__item site-nav__item--menu" data-submenu>` with the `data-submenu-toggle` button and `div.mega-menu`. Styles: `layout.css` (mobile) and the 1100px block of `responsive.css` (panel). On a Solutions page, the button gets `site-nav__toggle--current` and that page's menu link `aria-current="page"`.
 - **Footer:** the "Solutions" footer link points to `business-consulting.html` (the first solution).
@@ -226,7 +226,7 @@ All content lives directly in `index.html`:
 | Alliances models | `<article class="model">` items in `THREE MODELS`: kicker, title, tagline, intro and `bullet-list` |
 | About values | `<li class="value">` items in `WHAT MAKES US DIFFERENT` |
 | Social media links | `<ul class="footer-social__list">` in `SITE FOOTER`. Replace each `href="#"` with the profile URL. For an external link, add `target="_blank" rel="noopener"`. |
-| Footer copyright, Disclaimer, Privacy Policy | `site-footer__bottom` in `SITE FOOTER`. The year updates itself through `main.js`. The two legal links open the pop-up (see [Legal pop-up](#legal-pop-up-privacy-policy-and-disclaimer)). |
+| Footer copyright, Disclaimer, Privacy Policy | `site-footer__bottom` in `SITE FOOTER`. The copyright reads "© 2019 AQYRA" (fixed, the year AQYRA was founded). The two legal links open the pop-up (see [Legal pop-up](#legal-pop-up-privacy-policy-and-disclaimer)). |
 
 ### Legal pop-up (Privacy Policy and Disclaimer)
 
@@ -417,7 +417,6 @@ The star's look and hover animation live in the shared `.sparkle` component in `
   - Escape closes it and returns focus to the button
   - it also closes on an outside click, when a link is followed, or when the viewport widens to desktop
 - **Solutions menu:** hover / click / keyboard / touch behaviour described in [Inner pages](#inner-pages-abouthtml-and-allianceshtml); it toggles `.is-open` on the item and `aria-expanded` on the button.
-- **Footer year:** fills every `[data-current-year]` element with the current year. The year written in the HTML is the fallback when JavaScript is off.
 - **Legal pop-up:** see [Legal pop-up](#legal-pop-up-privacy-policy-and-disclaimer).
 - **Email forms (Let's Connect, Careers):** validation, pre-filled email, résumé reminder and the `?area=` preselection (see [Inner pages](#inner-pages-abouthtml-and-allianceshtml)).
 

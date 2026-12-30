@@ -29,11 +29,11 @@
     <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/source-serif-4-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.22">
-    <link rel="stylesheet" href="assets/css/base.css?v=0.3.22">
-    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.22">
-    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.22">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.22">
+    <link rel="stylesheet" href="assets/css/themes.css?v=0.3.26">
+    <link rel="stylesheet" href="assets/css/base.css?v=0.3.26">
+    <link rel="stylesheet" href="assets/css/layout.css?v=0.3.26">
+    <link rel="stylesheet" href="assets/css/pages.css?v=0.3.26">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=0.3.26">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -43,10 +43,10 @@
         <div class="container site-header__inner">
             <a class="brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.22"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.26"
                      width="960" height="176" alt="AQYRA Consulting">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.22"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.26"
                      width="960" height="176" alt="AQYRA Consulting">
             </a>
 
@@ -117,8 +117,8 @@
             <!-- Photo background (2560×900 banner, runs under the transparent navbar), under a theme-aware veil that keeps the text readable -->
             <div class="scene scene--photo" aria-hidden="true">
                 <picture>
-                    <source type="image/webp" srcset="assets/images/heroes/data-insight-hero-960.webp?v=0.3.22 960w, assets/images/heroes/data-insight-hero-1600.webp?v=0.3.22 1600w, assets/images/heroes/data-insight-hero-2560.webp?v=0.3.22 2560w" sizes="(max-width: 639px) 1900px, (max-width: 1599px) 1600px, 100vw">
-                    <img class="scene__photo" src="assets/images/heroes/data-insight-hero-1600.jpg?v=0.3.22" srcset="assets/images/heroes/data-insight-hero-960.jpg?v=0.3.22 960w, assets/images/heroes/data-insight-hero-1600.jpg?v=0.3.22 1600w, assets/images/heroes/data-insight-hero-2560.jpg?v=0.3.22 2560w" sizes="(max-width: 639px) 1900px, (max-width: 1599px) 1600px, 100vw" width="2560" height="900" alt="" decoding="async" fetchpriority="high">
+                    <source type="image/webp" srcset="assets/images/heroes/data-insight-hero-960.webp?v=0.3.26 960w, assets/images/heroes/data-insight-hero-1600.webp?v=0.3.26 1600w, assets/images/heroes/data-insight-hero-2560.webp?v=0.3.26 2560w" sizes="(max-width: 639px) 1900px, (max-width: 1599px) 1600px, 100vw">
+                    <img class="scene__photo" src="assets/images/heroes/data-insight-hero-1600.jpg?v=0.3.26" srcset="assets/images/heroes/data-insight-hero-960.jpg?v=0.3.26 960w, assets/images/heroes/data-insight-hero-1600.jpg?v=0.3.26 1600w, assets/images/heroes/data-insight-hero-2560.jpg?v=0.3.26 2560w" sizes="(max-width: 639px) 1900px, (max-width: 1599px) 1600px, 100vw" width="2560" height="900" alt="" decoding="async" fetchpriority="high">
                 </picture>
             </div>
             <div class="container page-hero__inner">
@@ -129,7 +129,7 @@
                 </h1>
                 <p class="page-hero__lead">Most businesses already have more information than they can comfortably use. We connect the right data to the questions you need answered.</p>
                     <span class="sparkle page-hero__star" aria-hidden="true">
-                        <img class="sparkle__img" src="assets/images/star-sparkle.png?v=0.3.22" width="320" height="320" alt="" decoding="async">
+                        <img class="sparkle__img" src="assets/images/star-sparkle.png?v=0.3.26" width="320" height="320" alt="" decoding="async">
                     </span>
             </div>
         </section>
@@ -221,7 +221,14 @@
         </section>
 
         <!-- ============ CTA (red band) ============ -->
-        <section class="page-section page-section--cta" aria-labelledby="cta-title">
+        <section class="page-section page-section--cta has-waves" aria-labelledby="cta-title">
+            <div class="scene scene--mountains" aria-hidden="true">
+                <svg class="scene__ridges" viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
+                    <path class="scene__ridge--far" d="M0 170C120 120 200 150 300 110C380 80 460 120 560 95C660 70 740 115 840 90C960 60 1040 105 1140 80C1240 58 1340 95 1440 75V320H0Z"/>
+                    <path class="scene__ridge--mid" d="M0 215C90 180 180 205 280 170C360 145 450 190 560 160C680 128 760 182 880 150C990 122 1080 170 1190 140C1290 115 1370 150 1440 132V320H0Z"/>
+                    <path class="scene__ridge--near" d="M0 260C110 230 220 255 340 222C450 195 560 240 690 210C810 184 920 232 1050 205C1170 182 1290 222 1440 196V320H0Z"/>
+                </svg>
+            </div>
             <div class="container">
                 <div class="cta-card">
                     <h2 class="cta-card__title" id="cta-title">Bring us the question. We&rsquo;ll help find the answer.</h2>
@@ -239,10 +246,10 @@
 
             <a class="site-footer__brand" href="./" aria-label="AQYRA Consulting, home">
                 <img class="brand__logo brand__logo--light"
-                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.22"
+                     src="assets/images/logos/aqyra-logo-light-theme.png?v=0.3.26"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
                 <img class="brand__logo brand__logo--dark"
-                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.22"
+                     src="assets/images/logos/aqyra-logo-dark-theme.png?v=0.3.26"
                      width="960" height="176" alt="AQYRA Consulting" loading="lazy">
             </a>
 
@@ -250,7 +257,18 @@
             <nav class="footer-nav" aria-label="Footer">
                 <ul class="footer-nav__list" role="list">
                     <li><a class="footer-nav__link" href="about.html">About Us</a></li>
-                    <li><a class="footer-nav__link" href="business-consulting.html" aria-current="page">Solutions</a></li>
+                    <!-- Solutions: a small panel that opens upwards (hover, tap or keyboard; main.js section 2c) -->
+                    <li class="footer-menu" data-footer-menu>
+                        <button class="footer-nav__link footer-menu__toggle is-current" type="button" aria-expanded="false" aria-controls="footer-solutions">Solutions <svg class="footer-menu__caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M0 6h10L5 0z"/></svg></button>
+                        <div class="footer-menu__panel" id="footer-solutions">
+                            <ul class="footer-menu__list" role="list">
+                                <li><a class="footer-menu__link" href="business-consulting.html"><span class="footer-menu__title">Business Consulting</span><svg class="footer-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+                                <li><a class="footer-menu__link" href="data-insight.html" aria-current="page"><span class="footer-menu__title">Data &amp; Clear Insight</span><svg class="footer-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+                                <li><a class="footer-menu__link" href="technology-delivery.html"><span class="footer-menu__title">Technology &amp; Delivery</span><svg class="footer-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+                                <li><a class="footer-menu__link" href="focus-area.html"><span class="footer-menu__title">Our Focus Areas</span><svg class="footer-menu__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+                            </ul>
+                        </div>
+                    </li>
                     <li><a class="footer-nav__link" href="global-talent.html">Global Talent</a></li>
                     <li><a class="footer-nav__link" href="alliances.html">Alliances</a></li>
                     <li><a class="footer-nav__link" href="careers.html">Careers</a></li>
@@ -267,7 +285,7 @@
             </div>
 
             <div class="site-footer__bottom">
-                <p class="site-footer__copy">&copy; <span data-current-year>2026</span> AQYRA</p>
+                <p class="site-footer__copy">&copy; 2019 AQYRA</p>
                 <ul class="site-footer__legal" role="list">
                     <li><a class="site-footer__legal-link" href="legal.html#disclaimer" data-legal-open="disclaimer">Disclaimer</a></li>
                     <li><a class="site-footer__legal-link" href="legal.html#privacy-policy" data-legal-open="privacy">Privacy Policy</a></li>
@@ -276,6 +294,6 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=0.3.22" defer></script>
+    <script src="assets/js/main.js?v=0.3.26" defer></script>
 </body>
 </html>

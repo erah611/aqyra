@@ -6,7 +6,7 @@
  *     grows as a circle from the button until it covers the screen.
  *  1b. Sticky header: turns translucent once the page is scrolled.
  *  2. Mobile navigation menu, and the Solutions menu (hover / click).
- *  3. Current year in the footer.
+ *  2c. Footer Solutions panel: opens upwards (hover / tap / keyboard).
  *  4. Email forms (Let's Connect, Careers): validation, then the visitor's
  *     email app opens with the message pre-filled (static site: no
  *     server-side sending).
@@ -17,15 +17,6 @@
     'use strict';
 
     var root = document.documentElement;
-
-    /* ------------------------------------------------------------------
-       3. Footer year (static HTML fallback is the year it was written)
-       ------------------------------------------------------------------ */
-
-    var yearEls = document.querySelectorAll('[data-current-year]');
-    for (var i = 0; i < yearEls.length; i++) {
-        yearEls[i].textContent = String(new Date().getFullYear());
-    }
 
     /* ------------------------------------------------------------------
        1. Theme
@@ -339,6 +330,93 @@
             desktopQuery.addListener(closeSubmenus);
         }
     }
+
+    /* ------------------------------------------------------------------
+       2c. Footer Solutions panel (opens upwards from "Solutions")
+       With a mouse: opens on hover, closes shortly after the pointer
+       leaves. Everywhere: the button toggles it (tap, Enter / Space).
+       Escape, a tap outside or tabbing away closes it. On narrow screens
+       --shift nudges the panel back inside the window (the caret stays
+       on "Solutions").
+       ------------------------------------------------------------------ */
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-footer-menu]'), function (item) {
+        var toggle = item.querySelector('.footer-menu__toggle');
+        var panel = item.querySelector('.footer-menu__panel');
+        if (!toggle || !panel) {
+            return;
+        }
+        var closeTimer = null;
+        var EDGE = 12;   // minimum gap to the window edge, px
+
+        // Untransformed geometry (the panel is scaled while it animates in)
+        var fitPanel = function () {
+            var box = item.getBoundingClientRect();
+            var width = panel.offsetWidth;
+            var vw = document.documentElement.clientWidth;
+            var left = box.left + box.width / 2 - width / 2;
+            var shift = 0;
+            if (left < EDGE) {
+                shift = EDGE - left;
+            } else if (left + width > vw - EDGE) {
+                shift = vw - EDGE - (left + width);
+            }
+            panel.style.setProperty('--shift', Math.round(shift) + 'px');
+        };
+        fitPanel();
+        var isOpen = function () {
+            return item.classList.contains('is-open');
+        };
+        var setOpen = function (open) {
+            window.clearTimeout(closeTimer);
+            if (open) {
+                fitPanel();
+            }
+            item.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        var canHover = function () {
+            return hoverQuery && hoverQuery.matches;
+        };
+
+        toggle.addEventListener('click', function (event) {
+            // A mouse click keeps the hover-opened panel open; keyboard and touch toggle it.
+            if (canHover() && event.detail > 0) {
+                setOpen(true);
+                return;
+            }
+            setOpen(!isOpen());
+        });
+        item.addEventListener('mouseenter', function () {
+            if (canHover()) {
+                setOpen(true);
+            }
+        });
+        item.addEventListener('mouseleave', function () {
+            if (canHover()) {
+                closeTimer = window.setTimeout(function () {
+                    setOpen(false);
+                }, 200);
+            }
+        });
+        item.addEventListener('focusout', function (event) {
+            if (event.relatedTarget && !item.contains(event.relatedTarget)) {
+                setOpen(false);
+            }
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && isOpen()) {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+        document.addEventListener('click', function (event) {
+            if (isOpen() && !item.contains(event.target)) {
+                setOpen(false);
+            }
+        });
+        window.addEventListener('resize', fitPanel);
+    });
 
     /* ------------------------------------------------------------------
        4. Email forms (Let's Connect, Careers)
