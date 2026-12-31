@@ -545,3 +545,28 @@
         padding-inline: 0.875rem;
     }
 }
+
+/* ---------- Desktop proportions (≥ 1280px) -----------------------------
+   The design is drawn for a 1920px-wide window. The same 1920×1080 monitor
+   gives Chrome a narrower window when Windows display scaling is above
+   100% (125% → 1536px, 150% → 1280px), and fixed rem sizes then fill more
+   of the screen: bigger type, a wider content column, taller sections.
+   Almost every size on the site is in rem, so scaling the root font size
+   with the window width keeps the 1920px proportions on any desktop
+   width: 16px at 1920px and wider (nothing changes there), 1/120 of the width below.
+   Floors keep the text readable: 14px on ordinary screens (reached at
+   1680px, so 1366–1600px laptops get 14px), 12px on scaled Windows
+   displays (125%), where each CSS pixel is drawn larger anyway, so
+   1920×1080 at 125% matches 1920×1080 at 100% exactly. Mobile and
+   tablet sizes (below 1280px) are untouched. */
+@media (min-width: 1280px) {
+    html {
+        font-size: clamp(87.5%, 100vw / 120, 100%);
+    }
+}
+
+@media (min-width: 1280px) and (min-resolution: 1.2dppx) and (max-resolution: 1.3dppx) {
+    html {
+        font-size: clamp(75%, 100vw / 120, 100%);
+    }
+}
