@@ -18,7 +18,6 @@ The marketing website for **AQYRA Consulting**, built as a **static site** in pl
 - [Styling and CSS architecture](#styling-and-css-architecture)
 - [Light and dark themes](#light-and-dark-themes)
 - [Responsive breakpoints](#responsive-breakpoints)
-  - [Desktop proportions (Windows display scaling)](#desktop-proportions-windows-display-scaling)
 - [JavaScript](#javascript)
 - [Assets: logos and fonts](#assets-logos-and-fonts)
 - [Adding a new page](#adding-a-new-page)
@@ -351,25 +350,7 @@ localStorage.removeItem('aqyra-theme');
 | **≥ 640px** | Wider gutters, larger lead text, roomier card padding. |
 | **≥ 900px** | Two-column hero (copy left, cards right), so landscape tablets fit on one screen. "How AQYRA Works" becomes a 3-column horizontal timeline. Inner pages: `.split` sections go side by side (2 : 3, with a dividing line on the Alliances models), values become 4 columns, and the page-hero star moves to the right of the text. |
 | **≥ 1100px** | Desktop pill navigation (menu button hidden). Hero at its design sizes: one-line headline sized to the copy column, 22px statement, 13.5px card headings and 16.5px descriptions. |
-| **≥ 1280px** | Widest gutters, and [desktop proportions](#desktop-proportions-windows-display-scaling): the whole layout scales with the window width so it keeps its 1920px look. |
-
-### Desktop proportions (Windows display scaling)
-
-The design is drawn for a **1920px-wide** Chrome window. The same 1920×1080 monitor does **not** always give a 1920px window: with Windows display scaling above 100% (Settings → System → Display → Scale), Chrome lays the page out in a smaller window and draws each pixel larger. 125% gives about 1536×730, 150% about 1280×570. Before this fix, every size on the site was a fixed `rem`, so on a scaled screen the type, the content column (which went from 69% to 86% of the width) and the sections all came out 25% larger. Zooming out to 75% "fixed" it because it undid the 125%.
-
-The fix is in `responsive.css` (end of the file): from 1280px the root font size follows the window width, `font-size: clamp(87.5%, 100vw / 120, 100%)`. Since almost every size is in `rem`, the whole layout scales with it:
-
-| Window | Root size | Effect |
-| --- | --- | --- |
-| 1920px and wider | 16px | unchanged (the reference) |
-| 1680–1920px | 14–16px | the 1920px proportions |
-| 1280–1680px (1366, 1440, 1600 laptops) | 14px floor | a little roomier than 1920, still readable |
-| Scaled Windows screen at 125% (1.2–1.3 dppx) | down to 12px | 1920×1080 at 125% looks exactly like 1920×1080 at 100% |
-| below 1280px (tablets, phones) | 16px | untouched |
-
-To check what a computer gives Chrome, open DevTools (F12) → Console and run `[innerWidth, innerHeight, devicePixelRatio]`.
-
-**Trade-off:** on a 1920px screen, Chrome zoom between 100% and about 125% now changes the text size only a little, because the layout re-scales to the narrower window (from 150% zoom the text grows again, and 200% zoom doubles it as required by accessibility guidelines). The browser's own text-size setting is respected at the floors and the 16px cap.
+| **≥ 1280px** | Widest gutters. |
 
 The desktop-nav breakpoint (`1100px`) is defined in **two places**: `responsive.css` and `desktopQuery` in `main.js`. Keep them in sync.
 
